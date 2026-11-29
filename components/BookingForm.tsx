@@ -7,10 +7,12 @@ import { trackLead, WHATSAPP_NUMBER } from '@/lib/leads';
 
 interface BookingFormProps {
   dark?: boolean;
+  /** Two-column layout for narrow containers (e.g. a sidebar next to page content). */
+  compact?: boolean;
   title?: string;
 }
 
-export default function BookingForm({ dark = false, title = "General Inquiry" }: BookingFormProps) {
+export default function BookingForm({ dark = false, compact = false, title = "General Inquiry" }: BookingFormProps) {
   const [formData, setFormData] = useState({
     pickup: '', drop: '', date: '', time: '', passengers: '5', luggage: '1', vehicle: 'GMC Yukon XL'
   });
@@ -59,7 +61,7 @@ export default function BookingForm({ dark = false, title = "General Inquiry" }:
 
   return (
     <form onSubmit={handleSubmit}>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
+      <div className={`grid grid-cols-1 gap-5 mb-5 ${compact ? 'sm:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3'}`}>
         <div>
           <label htmlFor={fid('pickup')} className={labelClass}>Pickup Location</label>
           <div className="relative">
@@ -85,7 +87,7 @@ export default function BookingForm({ dark = false, title = "General Inquiry" }:
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 mb-8">
+      <div className={`grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8 ${compact ? '' : 'md:grid-cols-4'}`}>
         <div>
           <label htmlFor={fid('date')} className={labelClass}>Date</label>
           <div className="relative">

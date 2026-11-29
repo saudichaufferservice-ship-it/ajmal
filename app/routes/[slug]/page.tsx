@@ -11,7 +11,11 @@ import ExecutiveSummary from '@/components/ExecutiveSummary';
 import ServiceClustering from '@/components/ServiceClustering';
 import ContentStructureTOC from '@/components/ContentStructureTOC';
 import RouteGuide from '@/components/RouteGuide';
+import SeasonalTrips from '@/components/SeasonalTrips';
 import { allRouteFaqs } from '@/data/routeGuide';
+
+/** Rebuild daily so seasonal sections appear and expire on schedule. */
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   return routes.map((route) => ({
@@ -197,11 +201,13 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               </div>
             </div>
             <div id="book" className="lg:w-2/5 w-full bg-slate-900 md:bg-transparent -mx-4 md:mx-0 px-4 md:px-0 py-8 md:py-0 rounded-none md:rounded-3xl mt-8 lg:mt-0">
-              <BookingForm title={`${route.from} to ${route.to} Transfer`} dark />
+              <BookingForm title={`${route.from} to ${route.to} Transfer`} dark compact />
             </div>
           </div>
         </div>
       </section>
+
+      <SeasonalTrips route={route} />
 
       <section id="included" className="py-24 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

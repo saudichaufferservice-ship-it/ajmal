@@ -11,8 +11,12 @@ import TrustSignals from '@/components/TrustSignals';
 import AuthorAuthority from '@/components/AuthorAuthority';
 import { services } from '@/data/services';
 import PopularRoutes from '@/components/PopularRoutes';
+import SeasonalHighlights from '@/components/SeasonalHighlights';
 
 import HeroSlider from '@/components/HeroSlider';
+
+/** Rebuild daily so the holiday strip stays current. */
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: { absolute: 'Chauffeur Service Riyadh & Car with Driver Saudi Arabia' },
@@ -351,6 +355,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <SeasonalHighlights />
 
       <PopularRoutes />
 
