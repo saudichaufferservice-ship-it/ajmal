@@ -21,7 +21,7 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   title: { absolute: 'Chauffeur Service Riyadh & Car with Driver Saudi Arabia' },
   description: 'Private chauffeur & car with driver in Riyadh and Al Khobar: airport transfers, hourly hire and trips to Dubai, Qatar, Bahrain & Jeddah. Quote in 2 min.',
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', languages: { en: '/', ar: '/ar/', 'x-default': '/' } },
 };
 
 export default function Home() {

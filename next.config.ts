@@ -14,6 +14,10 @@ const RETIRED_ROUTES: Record<string, string> = {
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
+  experimental: {
+    // Two root layouts (English + Arabic) → app/global-not-found.tsx handles unmatched URLs.
+    globalNotFound: true,
+  },
   async redirects() {
     return Object.entries(RETIRED_ROUTES).map(([from, to]) => ({
       source: `/routes/${from}/`,

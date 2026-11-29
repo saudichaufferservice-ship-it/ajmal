@@ -41,8 +41,9 @@ export function currentPageName(): string {
 /** WhatsApp link with a message that tells us which page the visitor came from. */
 export function whatsappLinkForCurrentPage(): string {
   const page = currentPageName();
-  const text = page
-    ? `Hello! I would like a quote for: ${page}.`
-    : 'Hello! I would like to book a chauffeur service.';
+  const arabic = document.documentElement.lang === 'ar';
+  const text = arabic
+    ? (page ? `مرحبًا، أرغب في عرض سعر لـ: ${page}` : 'مرحبًا، أرغب في حجز سائق خاص.')
+    : (page ? `Hello! I would like a quote for: ${page}.` : 'Hello! I would like to book a chauffeur service.');
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }

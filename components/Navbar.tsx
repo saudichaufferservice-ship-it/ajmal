@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import { Menu, X, ChevronRight, PhoneCall } from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import Image from 'next/image';
+import LanguageSwitch from '@/components/LanguageSwitch';
 
 const navLinks = [
   { name: 'Home', href: '/' },
@@ -66,6 +67,7 @@ export default function Navbar() {
 
           {/* CTA */}
           <div className="hidden xl:flex items-center gap-4 shrink-0">
+            <LanguageSwitch to="ar" className="text-xs font-bold text-slate-600 hover:text-[#701D45]" />
             <Link href="tel:+966549100151" className="flex items-center gap-2 px-4 py-2 text-[11px] font-black text-slate-900 hover:text-[#C49A6C] transition-colors uppercase tracking-widest border border-slate-200 rounded-lg">
               <PhoneCall size={14} className="text-[#C49A6C]" />
               <span>Call Now</span>
@@ -80,6 +82,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Toggle */}
+          <LanguageSwitch to="ar" className="xl:hidden ms-auto me-3 text-xs font-bold text-[#701D45]" />
           <button onClick={() => setIsOpen(!isOpen)} className="xl:hidden p-2 text-slate-900 focus:outline-none" aria-label="Menu">
             {isOpen ? <X size={26} /> : <Menu size={26} />}
           </button>
@@ -101,6 +104,7 @@ export default function Navbar() {
             </Link>
           ))}
           <div className="pt-6 pb-2 space-y-3 px-2">
+            <LanguageSwitch to="ar" className="w-full justify-center py-3 text-sm font-bold text-[#701D45] border border-slate-100 rounded-xl" />
             <Link href="tel:+966549100151" onClick={() => setIsOpen(false)} className="flex items-center justify-center gap-3 py-4 border-2 border-slate-100 rounded-xl text-lg font-bold text-slate-900">
               <PhoneCall size={20} className="text-[#701D45]" />
               +966 54 910 0151

@@ -5,6 +5,7 @@ import { routes } from '@/data/routes';
 import { services } from '@/data/services';
 import { blogPosts } from '@/data/blog';
 import { localServices, cityHubs } from '@/data/localServices';
+import { AR_ROUTE_SLUGS, hasArabicRoute } from '@/data/ar/slugs';
 
 const BASE_URL = 'https://saudichauffeurservice.com';
 
@@ -31,16 +32,27 @@ const entry = (path: string, priority: number, changeFrequency: Entry['changeFre
   priority,
 });
 
+/** hreflang alternates for an English/Arabic page pair. */
+const pairLangs = (en: string, ar: string) => ({ languages: { en: `${BASE_URL}${en}`, ar: `${BASE_URL}${ar}` } });
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    entry('/', 1, 'weekly'),
+    { ...entry('/', 1, 'weekly'), alternates: pairLangs('/', '/ar/') },
+    { ...entry('/ar/', 0.9, 'weekly'), alternates: pairLangs('/', '/ar/') },
+    ...AR_ROUTE_SLUGS.map(slug => ({
+      ...entry(`/ar/routes/${slug}/`, 0.9, 'monthly'),
+      alternates: pairLangs(`/routes/${slug}/`, `/ar/routes/${slug}/`),
+    })),
 
     ...cities.map(c => {
       const slug = `${c.slug}-chauffeur-service`;
       return entry(`/${slug}/`, PRIORITY_HUBS.has(slug) ? 0.9 : 0.6, 'monthly');
     }),
     ...localServices.map(s => entry(`/${s.slug}/`, 0.9, 'monthly')),
-    ...routes.map(r => entry(`/routes/${r.slug}/`, PRIORITY_ROUTES.has(r.slug) ? 0.9 : 0.6, 'monthly')),
+    ...routes.map(r => ({
+      ...entry(`/routes/${r.slug}/`, PRIORITY_ROUTES.has(r.slug) ? 0.9 : 0.6, 'monthly'),
+      ...(hasArabicRoute(r.slug) ? { alternates: pairLangs(`/routes/${r.slug}/`, `/ar/routes/${r.slug}/`) } : {}),
+    })),
     ...airports.map(a => entry(`/airport-transfer/${a.slug}/`, PRIORITY_AIRPORTS.has(a.slug) ? 0.9 : 0.6, 'monthly')),
     ...services.map(s => entry(`/${s.slug}/`, 0.7, 'monthly')),
 

@@ -13,6 +13,7 @@ import ContentStructureTOC from '@/components/ContentStructureTOC';
 import RouteGuide from '@/components/RouteGuide';
 import SeasonalTrips from '@/components/SeasonalTrips';
 import { allRouteFaqs } from '@/data/routeGuide';
+import { hasArabicRoute } from '@/data/ar/slugs';
 
 /** Rebuild daily so seasonal sections appear and expire on schedule. */
 export const revalidate = 86400;
@@ -36,6 +37,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       : `Private car with driver & transfer from ${route.from} to ${route.to}, a premium taxi alternative. Door to door, ${route.distance}, about ${route.time}. Quote in 2 min.`,
     alternates: {
       canonical: `/routes/${route.slug}/`,
+      ...(hasArabicRoute(route.slug) ? {
+        languages: { en: `/routes/${route.slug}/`, ar: `/ar/routes/${route.slug}/`, 'x-default': `/routes/${route.slug}/` },
+      } : {}),
     },
   };
 }
@@ -120,6 +124,11 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                   <Navigation size={16} className="mr-2" />
                   Popular Route
                 </span>
+                {hasArabicRoute(route.slug) && (
+                  <Link href={`/ar/routes/${route.slug}/`} hrefLang="ar" lang="ar" className="text-sm font-bold text-[#701D45] underline underline-offset-4">
+                    اقرأ بالعربية
+                  </Link>
+                )}
               </div>
               
               <h1 className="text-[32px] font-normal leading-tight text-black uppercase md:capitalize">
