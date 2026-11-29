@@ -56,52 +56,82 @@ interface CrossBorderRoute {
   faqs: RouteFAQ[];
 }
 
-const RIYADH = "Riyadh";
+/** A Saudi city that routes start from (Riyadh, Al Khobar, Dammam…). */
+interface Origin {
+  name: string;
+  /** Slug fragment, e.g. "riyadh". */
+  key: string;
+  areas: string[];
+  stage: RouteStage;
+  /** Completes "Pickup from …" / "drop-off at …". */
+  addresses: string;
+}
 
-const RIYADH_AREAS = [
-  "Olaya & King Fahd Road",
-  "King Abdullah Financial District (KAFD)",
-  "Diplomatic Quarter",
-  "Al Malqa, Hittin & Al Nakheel",
-  "Riyadh hotels and residences",
-  "King Khalid International Airport (RUH)",
-];
-
-const RIYADH_STAGE: RouteStage = {
+const RIYADH_ORIGIN: Origin = {
   name: "Riyadh",
-  detail: "Collection or drop-off at any home, hotel, office or King Khalid International Airport (RUH).",
+  key: "riyadh",
+  areas: [
+    "Olaya & King Fahd Road",
+    "King Abdullah Financial District (KAFD)",
+    "Diplomatic Quarter",
+    "Al Malqa, Hittin & Al Nakheel",
+    "Riyadh hotels and residences",
+    "King Khalid International Airport (RUH)",
+  ],
+  stage: { name: "Riyadh", detail: "Collection or drop-off at any home, hotel, office or King Khalid International Airport (RUH)." },
+  addresses: "any Riyadh home, hotel, office or King Khalid International Airport (RUH)",
 };
 
-function riyadhPair(r: CrossBorderRoute): Route[] {
+const KHOBAR_ORIGIN: Origin = {
+  name: "Al Khobar",
+  key: "khobar",
+  areas: ["Al Khobar Corniche & Al Rakah", "Al Olaya & Al Aqrabiyah", "Al Thuqbah", "Dhahran & Saudi Aramco", "Half Moon Bay", "Khobar hotels and residences"],
+  stage: { name: "Al Khobar", detail: "Collection or drop-off at any home, hotel, office or compound in Al Khobar or Dhahran." },
+  addresses: "any home, hotel, office or compound in Al Khobar or Dhahran",
+};
+
+const DAMMAM_ORIGIN: Origin = {
+  name: "Dammam",
+  key: "dammam",
+  areas: ["Dammam city centre & Corniche", "Al Faisaliyah & Al Shati", "Al Muraikabat & Al Jalawiyah", "Dammam railway station", "Dammam hotels and residences", "King Fahd International Airport (DMM)"],
+  stage: { name: "Dammam", detail: "Collection or drop-off at any home, hotel or office in Dammam, Dammam railway station or King Fahd International Airport (DMM)." },
+  addresses: "any Dammam home, hotel, office, the railway station or King Fahd International Airport (DMM)",
+};
+
+/** Builds the outbound and return pages for an origin ⇄ destination pair. */
+function pair(o: Origin, r: CrossBorderRoute): Route[] {
   const shared = { distance: r.distance, time: r.time, border: r.border, notes: r.notes, faqs: r.faqs };
-  const outboundSlug = `riyadh-to-${r.key}`;
-  const returnSlug = `${r.key}-to-riyadh`;
-  const stages = [RIYADH_STAGE, ...r.stages];
+  const outboundSlug = `${o.key}-to-${r.key}`;
+  const returnSlug = `${r.key}-to-${o.key}`;
+  const via = r.border ? ` via the ${r.border} border crossing` : '';
+  const stages = [o.stage, ...r.stages];
   return [
     {
       ...shared,
-      from: RIYADH,
+      from: o.name,
       to: r.place,
       slug: outboundSlug,
       reverseSlug: returnSlug,
       stages,
-      pickupAreas: RIYADH_AREAS,
+      pickupAreas: o.areas,
       dropoffAreas: r.areas,
-      intro: `Private, door-to-door car with driver from Riyadh to ${r.place}${r.border ? ` via the ${r.border} border crossing` : ''}. Pickup from any Riyadh home, hotel, office or King Khalid International Airport (RUH), with drop-off at ${r.destinations}.`,
+      intro: `Private, door-to-door car with driver from ${o.name} to ${r.place}${via}. Pickup from ${o.addresses}, with drop-off at ${r.destinations}.`,
     },
     {
       ...shared,
       from: r.place,
-      to: RIYADH,
+      to: o.name,
       slug: returnSlug,
       reverseSlug: outboundSlug,
       stages: [...stages].reverse(),
       pickupAreas: r.areas,
-      dropoffAreas: RIYADH_AREAS,
-      intro: `Private, door-to-door car with driver from ${r.place} to Riyadh${r.border ? ` via the ${r.border} border crossing` : ''}. Pickup from ${r.destinations}, with drop-off at any Riyadh home, hotel, office or King Khalid International Airport (RUH).`,
+      dropoffAreas: o.areas,
+      intro: `Private, door-to-door car with driver from ${r.place} to ${o.name}${via}. Pickup from ${r.destinations}, with drop-off at ${o.addresses}.`,
     },
   ];
 }
+
+const riyadhPair = (r: CrossBorderRoute) => pair(RIYADH_ORIGIN, r);
 
 const DOCUMENTS_NOTE =
   "Entry rules depend on your nationality and change from time to time, so please confirm your visa requirements before you travel — our team can advise when you book.";
@@ -320,6 +350,57 @@ export const crossBorderRoutes: Route[] = [
       },
     ],
   }),
+  // Eastern Province ⇄ Bahrain (the shortest and busiest cross-border trips)
+  ...pair(KHOBAR_ORIGIN, {
+    place: "Bahrain",
+    key: "bahrain",
+    distance: "50 km",
+    time: "1 hour",
+    border: "King Fahd Causeway",
+    destinations: "any address in Bahrain, including Manama, Seef, Juffair, Amwaj and Bahrain International Airport (BAH)",
+    areas: ["Manama & Bahrain Bay", "Seef & Sanabis", "Juffair & Adliya", "Amwaj Islands & Muharraq", "Bahrain hotels and residences", "Bahrain International Airport (BAH)"],
+    stages: [
+      { name: "King Fahd Causeway entrance", detail: "Just minutes from Al Khobar — the causeway starts on the city's western edge." },
+      { name: "Causeway border island", detail: "Saudi and Bahraini passport, customs and vehicle-insurance checks all happen on the island in the middle of the 25 km causeway." },
+      { name: "Bahrain", detail: "Around 20–30 minutes from the causeway to Manama, Seef, Juffair, Amwaj or Bahrain International Airport (BAH)." },
+    ],
+    notes: [
+      "Al Khobar is the closest Saudi city to Bahrain: the King Fahd Causeway begins just outside the city, so the drive itself takes about an hour.",
+      "Border time is the main variable. Weekday mornings are usually quick; Thursday evenings, Fridays and holidays can mean long queues, so we plan your departure around them.",
+      "Popular for weekend breaks, business meetings in Manama, flights from Bahrain International Airport and Formula 1 weekends at the Bahrain International Circuit.",
+      "Same-day return trips are easy — we can wait for you in Bahrain or collect you later in the day.",
+    ],
+    faqs: [
+      { question: "How long does it take to drive from Al Khobar to Bahrain?", answer: "About an hour of driving for roughly 50 km to Manama, plus time at the King Fahd Causeway border — from a few minutes to over an hour at peak times." },
+      { question: "Is a private car with driver better than a taxi to Bahrain?", answer: "A pre-booked chauffeur collects you from your door, stays with you through the causeway checkpoints and drops you at your exact address in Bahrain, in a premium car with a professional driver. You agree your quote before you travel." },
+      { question: "Can I do a same-day return between Al Khobar and Bahrain?", answer: "Yes. Many clients book a same-day return for meetings or shopping in Manama. Your chauffeur can wait, or collect you at an agreed time." },
+    ],
+  }),
+  ...pair(DAMMAM_ORIGIN, {
+    place: "Bahrain",
+    key: "bahrain",
+    distance: "75 km",
+    time: "1 hour 15 min",
+    border: "King Fahd Causeway",
+    destinations: "any address in Bahrain, including Manama, Seef, Juffair, Amwaj and Bahrain International Airport (BAH)",
+    areas: ["Manama & Bahrain Bay", "Seef & Sanabis", "Juffair & Adliya", "Amwaj Islands & Muharraq", "Bahrain hotels and residences", "Bahrain International Airport (BAH)"],
+    stages: [
+      { name: "Dammam–Khobar highway", detail: "A short drive south through Dammam towards Al Khobar and the causeway." },
+      { name: "King Fahd Causeway border island", detail: "Saudi and Bahraini passport, customs and vehicle-insurance checks all take place on the island in the middle of the causeway." },
+      { name: "Bahrain", detail: "Around 20–30 minutes from the causeway to Manama, Seef, Juffair, Amwaj or Bahrain International Airport (BAH)." },
+    ],
+    notes: [
+      "From central Dammam the drive to the King Fahd Causeway takes around 30–40 minutes, then 25 km across the causeway into Bahrain.",
+      "Flying into King Fahd International Airport (DMM) and heading straight to Bahrain? We can meet you at arrivals and drive you directly across the causeway.",
+      "Arriving by train from Riyadh? We can collect you at Dammam railway station and continue to Bahrain.",
+      "Causeway queues peak on Thursday evenings, Fridays and public holidays; we time your departure to avoid them where possible.",
+    ],
+    faqs: [
+      { question: "How long does it take from Dammam to Bahrain by car?", answer: "About 1 hour 15 minutes of driving for roughly 75 km to Manama, plus time at the King Fahd Causeway border, which varies with the day and time." },
+      { question: "Can you take me from Dammam airport (DMM) to Bahrain?", answer: "Yes. We meet you in arrivals at King Fahd International Airport and drive you straight across the causeway to your address in Bahrain." },
+      { question: "Can you collect me from Dammam railway station?", answer: "Yes. If you are arriving by train from Riyadh, your chauffeur can meet you at Dammam station and drive you on to Bahrain." },
+    ],
+  }),
 ];
 
 /** Riyadh ⇄ major Saudi cities (no border). */
@@ -413,14 +494,7 @@ export const routes: Route[] = [
   { from: "Dubai", to: "Madinah", slug: "dubai-to-madinah", distance: "1,580 km", time: "16 hours" },
   { from: "Makkah", to: "Dubai", slug: "makkah-to-dubai", distance: "1,600 km", time: "16 hours" },
   { from: "Madinah", to: "Dubai", slug: "madinah-to-dubai", distance: "1,580 km", time: "16 hours" },
-  { from: "Kuwait City", to: "Jeddah", slug: "kuwait-to-jeddah", distance: "1,300 km", time: "13 hours" },
-
-  // Specific Border Hubs
-  { from: "Al Nuwaiseeb", to: "Kuwait Border", slug: "al-nuwaiseeb-saudi-kuwait", distance: "Border Point", time: "Fast Clearance" },
-  { from: "Al Khafji", to: "Kuwait City", slug: "al-khafji-saudi-kuwait", distance: "Border Hub", time: "Direct Access" },
-  { from: "Salwa", to: "Doha Border", slug: "salwa-saudi-qatar", distance: "Border Point", time: "Cross-Border" },
-  { from: "Al Batha", to: "Dubai Border", slug: "al-batha-saudi-uae", distance: "Border Point", time: "GCC Link" },
-  { from: "King Fahd Causeway", to: "Manama, Bahrain", slug: "king-fahd-causeway-saudi-bahrain", distance: "25 km", time: "0.5 hours" }
+  { from: "Kuwait City", to: "Jeddah", slug: "kuwait-to-jeddah", distance: "1,300 km", time: "13 hours" }
 ];
 
 /** Routes that share a city with the given route, then the rest, excluding the route itself. */

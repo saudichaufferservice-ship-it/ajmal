@@ -209,7 +209,7 @@ export const cityHubs: CityHub[] = [
       'Book a car with driver by the hour, a point-to-point ride, a meet-and-greet transfer at King Fahd International Airport (DMM), or a trip to Riyadh or across the King Fahd Causeway to Bahrain.',
     ],
     airport: { name: 'Dammam Airport (DMM) Transfers', href: '/airport-transfer/dammam-airport/' },
-    routeSlugs: ['khobar-to-riyadh', 'riyadh-to-khobar', 'riyadh-to-bahrain', 'bahrain-to-riyadh'],
+    routeSlugs: ['khobar-to-bahrain', 'bahrain-to-khobar', 'dammam-to-bahrain', 'khobar-to-riyadh', 'riyadh-to-khobar'],
     faqs: [
       { question: 'What chauffeur services do you offer in Al Khobar?', answer: 'Hourly chauffeur hire, point-to-point transfers across Al Khobar, Dhahran and Dammam, transfers at King Fahd International Airport (DMM), and long-distance trips to Riyadh and Bahrain.' },
       { question: 'Which airport serves Al Khobar?', answer: 'King Fahd International Airport (DMM), north-west of Dammam. The drive to Al Khobar takes around 45–50 minutes depending on traffic.' },

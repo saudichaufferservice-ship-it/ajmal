@@ -19,6 +19,12 @@ export function generalRouteFaqs(route: Route): RouteFAQ[] {
       answer: `Yes. This is a private, door-to-door transfer: your chauffeur collects you in ${route.from}, drives you${route.border ? ` through the ${route.border} border` : ''} and drops you at your address in ${route.to}, without changing vehicles.`,
     },
     {
+      question: `Is this the same as a taxi from ${route.from} to ${route.to}?`,
+      answer: route.border
+        ? `No. It is a private, pre-booked chauffeur transfer, a premium alternative to a cross-border taxi. Your quote is agreed before you travel, the car is reserved for you alone, and the same chauffeur stays with you through the ${route.border} border to your door in ${route.to}.`
+        : `No. It is a private, pre-booked chauffeur transfer, a premium alternative to a taxi or shared ride. Your quote is agreed before you travel, the car is reserved for you alone, and your chauffeur drives you door to door.`,
+    },
+    {
       question: `How much luggage can I bring?`,
       answer: `It depends on the vehicle. ${yukon ? `Our ${yukon.name} takes up to ${yukon.passengers} passengers and around ${yukon.luggage} large suitcases` : 'Our SUVs take a family and their suitcases'}${sprinter ? `, while the ${sprinter.name} carries up to ${sprinter.passengers} passengers and ${sprinter.luggage} cases` : ''}. Tell us your bag count when booking and we will match the vehicle to it. This is a passenger service, so we cannot carry furniture or household moves.`,
     },

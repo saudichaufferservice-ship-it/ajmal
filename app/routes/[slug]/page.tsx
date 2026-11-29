@@ -8,7 +8,6 @@ import Link from 'next/link';
 import Schema from '@/components/Schema';
 import { notFound } from 'next/navigation';
 import ExecutiveSummary from '@/components/ExecutiveSummary';
-import FreshnessBadge from '@/components/FreshnessBadge';
 import ServiceClustering from '@/components/ServiceClustering';
 import ContentStructureTOC from '@/components/ContentStructureTOC';
 import RouteGuide from '@/components/RouteGuide';
@@ -27,10 +26,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!route) return {};
 
   return {
-    title: `${route.from} to ${route.to} Car with Driver`,
+    title: { absolute: `${route.from} to ${route.to} Car with Driver & Private Transfer` },
     description: route.border
-      ? `Private car with driver from ${route.from} to ${route.to} via the ${route.border} border. Door-to-door chauffeur, ${route.distance}, ${route.time}. WhatsApp quote in 2 min.`
-      : `Private car with driver from ${route.from} to ${route.to}. Door-to-door chauffeur, ${route.distance}, about ${route.time}. Get a WhatsApp quote in 2 minutes.`,
+      ? `Private car with driver & transfer from ${route.from} to ${route.to}: the same chauffeur through the ${route.border} border. ${route.distance}, ${route.time}. Quote in 2 min.`
+      : `Private car with driver & transfer from ${route.from} to ${route.to}, a premium taxi alternative. Door to door, ${route.distance}, about ${route.time}. Quote in 2 min.`,
     alternates: {
       canonical: `/routes/${route.slug}/`,
     },
@@ -108,8 +107,8 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         <section className="bg-white pt-24 pb-32 border-b border-gray-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center gap-20">
-            <div className="lg:w-3/5 space-y-10 animate-in slide-in-from-left duration-700">
-              <div className="flex items-center space-x-4">
+            <div className="w-full min-w-0 lg:w-3/5 space-y-10 animate-in slide-in-from-left duration-700">
+              <div className="flex flex-wrap items-center gap-4">
                 <span className="px-5 py-2 bg-black text-white rounded-full text-sm font-bold tracking-widest uppercase">
                   {route.border ? 'Cross-Border' : 'City-to-City'}
                 </span>
@@ -119,12 +118,25 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                 </span>
               </div>
               
-              <FreshnessBadge />
-
               <h1 className="text-[32px] font-normal leading-tight text-black uppercase md:capitalize">
                 {route.from} to {route.to} Car with Driver
-                <span className="block text-lg md:text-xl text-gray-500 normal-case mt-2">Private chauffeur service, door to door</span>
+                <span className="block text-lg md:text-xl text-gray-500 normal-case mt-2">{route.border ? 'Private transfer: the same car & chauffeur door to door, through the border' : 'Private transfer & chauffeur service, door to door'}</span>
               </h1>
+
+              <ul className="space-y-3">
+                {[
+                  route.border
+                    ? 'Same car and chauffeur all the way. No changing vehicles at the border.'
+                    : 'Door to door. No stations, airport queues or taxi ranks.',
+                  'Quote in 2 minutes on WhatsApp, agreed before you travel.',
+                  'Pickup from your door 24/7, with flight tracking for airport pickups.',
+                ].map(point => (
+                  <li key={point} className="flex items-start gap-3 text-base md:text-lg text-slate-700">
+                    <CheckCircle size={22} className="text-[#25D366] shrink-0 mt-0.5" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
 
               <ExecutiveSummary 
                 intent={`Booking a car from ${route.from} to ${route.to}?`}

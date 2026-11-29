@@ -98,7 +98,7 @@ export const airports: Airport[] = [
         { place: "Dhahran & Saudi Aramco", distance: "≈ 45 km", time: "40–50 min" },
         { place: "Al Khobar", distance: "≈ 50 km", time: "45–55 min", href: "/khobar-chauffeur-service/" },
         { place: "Half Moon Bay", distance: "≈ 70 km", time: "≈ 1 hour" },
-        { place: "Bahrain via King Fahd Causeway", distance: "≈ 80 km", time: "≈ 1 hour + border", href: "/routes/riyadh-to-bahrain/" },
+        { place: "Bahrain via King Fahd Causeway", distance: "≈ 80 km", time: "≈ 1 hour + border", href: "/routes/dammam-to-bahrain/" },
         { place: "Riyadh (intercity)", distance: "≈ 400 km", time: "≈ 4 hours", href: "/routes/khobar-to-riyadh/" },
       ],
       tips: [
@@ -120,7 +120,8 @@ export const airports: Airport[] = [
         { name: "Hourly chauffeur in Al Khobar", href: "/hourly-chauffeur-khobar/" },
         { name: "Point-to-point transfers in Al Khobar", href: "/point-to-point-chauffeur-khobar/" },
         { name: "Al Khobar to Riyadh car with driver", href: "/routes/khobar-to-riyadh/" },
-        { name: "Riyadh to Bahrain car with driver", href: "/routes/riyadh-to-bahrain/" },
+        { name: "Dammam to Bahrain car with driver", href: "/routes/dammam-to-bahrain/" },
+        { name: "Al Khobar to Bahrain car with driver", href: "/routes/khobar-to-bahrain/" },
       ],
     },
   },

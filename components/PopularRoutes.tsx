@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Clock, Navigation, Plane, Globe, MapPin } from 'lucide-react';
 import { routes } from '@/data/routes';
 
-const FEATURED_ROUTES = ['riyadh-to-dubai', 'riyadh-to-doha', 'riyadh-to-bahrain', 'riyadh-to-khobar', 'riyadh-to-jeddah', 'dubai-to-riyadh', 'doha-to-riyadh', 'bahrain-to-riyadh', 'khobar-to-riyadh', 'jeddah-to-riyadh'];
+const FEATURED_ROUTES = ['riyadh-to-dubai', 'riyadh-to-doha', 'riyadh-to-bahrain', 'riyadh-to-khobar', 'riyadh-to-jeddah', 'khobar-to-bahrain', 'dammam-to-bahrain', 'dubai-to-riyadh', 'doha-to-riyadh', 'bahrain-to-riyadh', 'khobar-to-riyadh', 'jeddah-to-riyadh', 'bahrain-to-khobar', 'bahrain-to-dammam'];
 
 const CITY_SERVICES = [
   { city: 'Riyadh', links: [

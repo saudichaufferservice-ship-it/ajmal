@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 import { Calendar, Clock, Users, MapPin, Briefcase, Navigation, Car } from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
+import { trackLead, WHATSAPP_NUMBER } from '@/lib/leads';
 
 interface BookingFormProps {
   dark?: boolean;
@@ -40,7 +41,8 @@ export default function BookingForm({ dark = false, title = "General Inquiry" }:
       `🚗 *Vehicle:* ${formData.vehicle}\n\n` +
       `_Please provide a quote for this journey._`;
     
-    window.open(`https://wa.me/966549100151?text=${encodeURIComponent(message)}`, '_blank');
+    trackLead('booking_form', `${title}: ${formData.pickup} → ${formData.drop}`);
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   const inputClass = dark

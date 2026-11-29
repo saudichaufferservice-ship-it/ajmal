@@ -4,6 +4,8 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
+import MobileCTABar from '@/components/MobileCTABar';
+import LeadTracking from '@/components/LeadTracking';
 import Schema from '@/components/Schema';
 import EntityMarkup from '@/components/EntityMarkup';
 import ScrollProgress from '@/components/ScrollProgress';
@@ -94,7 +96,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${roboto.variable} scroll-smooth`} suppressHydrationWarning>
-      <body className={`antialiased min-h-screen flex flex-col bg-white text-black`} suppressHydrationWarning>
+      <body className={`antialiased min-h-screen flex flex-col bg-white text-black pb-16 md:pb-0`} suppressHydrationWarning>
         <ScrollProgress />
         <Navbar />
         <main className="flex-grow pt-20">
@@ -103,6 +105,8 @@ export default function RootLayout({
         </main>
         <Footer />
         <FloatingWhatsApp />
+        <MobileCTABar />
+        <LeadTracking />
         <Schema 
           type="LocalBusiness"
           data={{

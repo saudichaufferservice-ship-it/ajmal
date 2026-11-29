@@ -93,6 +93,7 @@ export default function Footer() {
                 { name: 'Riyadh to Dubai', href: '/routes/riyadh-to-dubai/' },
                 { name: 'Riyadh to Qatar (Doha)', href: '/routes/riyadh-to-doha/' },
                 { name: 'Riyadh to Bahrain', href: '/routes/riyadh-to-bahrain/' },
+                { name: 'Khobar to Bahrain', href: '/routes/khobar-to-bahrain/' },
                 { name: 'Riyadh to Khobar', href: '/routes/riyadh-to-khobar/' },
                 { name: 'Riyadh to Jeddah', href: '/routes/riyadh-to-jeddah/' },
                 { name: 'Dubai to Riyadh', href: '/routes/dubai-to-riyadh/' },

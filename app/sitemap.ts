@@ -18,6 +18,7 @@ const CONTENT_UPDATED = new Date('2026-11-29');
 const PRIORITY_ROUTES = new Set([
   'riyadh-to-dubai', 'dubai-to-riyadh', 'riyadh-to-doha', 'doha-to-riyadh', 'riyadh-to-bahrain', 'bahrain-to-riyadh',
   'riyadh-to-khobar', 'khobar-to-riyadh', 'riyadh-to-jeddah', 'jeddah-to-riyadh',
+  'khobar-to-bahrain', 'bahrain-to-khobar', 'dammam-to-bahrain', 'bahrain-to-dammam',
 ]);
 const PRIORITY_AIRPORTS = new Set(['riyadh-airport', 'dammam-airport']);
 const PRIORITY_HUBS = new Set(cityHubs.map(h => h.citySlug));
