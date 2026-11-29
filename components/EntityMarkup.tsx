@@ -1,7 +1,7 @@
 import React from 'react';
 import Schema from '@/components/Schema';
 
-export default function EntityMarkup({ pageType = "WebPage" }: { pageType?: string }) {
+export default function EntityMarkup() {
   return (
     <Schema 
       type="WebPage"

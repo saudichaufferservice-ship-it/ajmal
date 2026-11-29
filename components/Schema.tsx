@@ -1,6 +1,17 @@
 import React from 'react';
 
-export default function Schema({ type, data }: { type: 'LocalBusiness' | 'TaxiService' | 'TransportationService' | 'FAQPage' | 'BreadcrumbList' | 'Person' | 'Organization' | 'WebPage' | 'Airport', data: any }) {
+type SchemaType =
+  | 'LocalBusiness'
+  | 'TaxiService'
+  | 'Service'
+  | 'FAQPage'
+  | 'BreadcrumbList'
+  | 'BlogPosting'
+  | 'Person'
+  | 'Organization'
+  | 'WebPage';
+
+export default function Schema({ type, data }: { type: SchemaType; data: Record<string, unknown> }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": type,

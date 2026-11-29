@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Home, MessageCircle } from 'lucide-react';
+import { Home } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -34,7 +35,7 @@ export default function NotFound() {
             href="https://wa.me/966549100151?text=Hello%20I%20am%20having%20trouble%20finding%20a%20page" 
             className="px-10 py-5 border-2 border-black font-bold rounded-xl hover:bg-black hover:text-white transition-all flex items-center justify-center"
           >
-            <MessageCircle size={20} className="mr-3" />
+            <WhatsAppIcon size={20} className="mr-3" />
             Help via WhatsApp
           </Link>
         </div>

@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Menu, X, MessageCircle, ChevronRight, PhoneCall } from 'lucide-react';
+import { Menu, X, ChevronRight, PhoneCall } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 import Image from 'next/image';
 
 const navLinks = [
@@ -73,7 +74,7 @@ export default function Navbar() {
               href="https://wa.me/966549100151?text=Hello%21%20I%20would%20like%20to%20book%20a%20chauffeur%20service."
               className="flex items-center gap-2 px-6 py-3 bg-[#0c1320] text-white text-[11px] font-black rounded-lg hover:bg-black transition-all uppercase tracking-widest shadow-lg shadow-black/10"
             >
-              <MessageCircle size={14} className="text-[#25D366]" />
+              <WhatsAppIcon size={14} className="text-[#25D366]" />
               Book in 2 Mins
             </Link>
           </div>
@@ -109,7 +110,7 @@ export default function Navbar() {
               onClick={() => setIsOpen(false)}
               className="flex items-center justify-center gap-2 w-full py-4 bg-[#701D45] text-white font-bold rounded-xl text-sm shadow-lg shadow-[#701D45]/20"
             >
-              <MessageCircle size={18} />
+              <WhatsAppIcon size={18} />
               Book Now via WhatsApp
             </Link>
           </div>

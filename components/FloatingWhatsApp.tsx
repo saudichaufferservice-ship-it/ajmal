@@ -1,7 +1,7 @@
 "use client";
 
-import { MessageCircle } from 'lucide-react';
 import Link from 'next/link';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 
 export default function FloatingWhatsApp() {
   return (
@@ -13,7 +13,7 @@ export default function FloatingWhatsApp() {
       aria-label="WhatsApp Contact"
     >
       <div className="absolute inset-0 rounded-full animate-ping-slow bg-[#25D366] opacity-20 pointer-events-none" />
-      <MessageCircle size={32} strokeWidth={2.5} className="relative z-10" />
+      <WhatsAppIcon size={32} strokeWidth={2.5} className="relative z-10" />
       <span className="max-w-0 group-hover:max-w-xs group-hover:ml-3 overflow-hidden transition-all duration-500 font-bold whitespace-nowrap text-base relative z-10">
         Book on WhatsApp
       </span>

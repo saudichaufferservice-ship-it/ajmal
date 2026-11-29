@@ -3,17 +3,14 @@ import Image from 'next/image';
 import { cities } from '@/data/cities';
 import { services } from '@/data/services';
 import BookingForm from '@/components/BookingForm';
-import { ChevronRight, Plane, Building2, MapPin, Milestone, Star, MessageCircle, Clock, Calendar, CheckCircle, ShieldCheck, Globe, Map, Navigation, ArrowRight, Shield, Users, Briefcase, Snowflake } from 'lucide-react';
+import { Plane, Building2, Clock, ShieldCheck, Map, Shield, Users, Snowflake } from 'lucide-react';
 import Link from 'next/link';
 import Schema from '@/components/Schema';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { notFound } from 'next/navigation';
-import ExecutiveSummary from '@/components/ExecutiveSummary';
-import FreshnessBadge from '@/components/FreshnessBadge';
 import ServiceClustering from '@/components/ServiceClustering';
-import ContentStructureTOC from '@/components/ContentStructureTOC';
 import TrustSignals from '@/components/TrustSignals';
 import KnowledgeBlock from '@/components/KnowledgeBlock';
-import SatisfactionFeedback from '@/components/SatisfactionFeedback';
 
 export async function generateStaticParams() {
   const cityParams = cities.map((city) => ({
@@ -31,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const city = cities.find(c => c.slug === citySlug);
   if (city && slug.endsWith('-chauffeur-service')) {
     return {
-      title: `Chauffeur Service in ${city.name} | Saudi Chauffeur Service`,
+      title: `Chauffeur Service in ${city.name}`,
       description: `Book chauffeur transportation in ${city.name} including airport transfers, city travel, tourist rides, and event transportation with professional GMC SUVs.`,
       alternates: { canonical: `/${slug}/` },
     };
@@ -39,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const service = services.find(s => s.slug === slug);
   if (service) {
     return {
-      title: `${service.title} in Saudi Arabia | Saudi Chauffeur Service`,
+      title: `${service.title} in Saudi Arabia`,
       description: `${service.description} ${service.longDescription}`,
       alternates: { canonical: `/${slug}/` },
     };
@@ -56,13 +53,14 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
   if (city) {
     return (
       <>
-        <Schema 
-          type="LocalBusiness"
+        <Schema
+          type="Service"
           data={{
-            name: `Saudi Chauffeur Service ${city.name}`,
+            name: `Chauffeur Service in ${city.name}`,
+            serviceType: "Chauffeur Service",
             description: `Professional chauffeur service in ${city.name}, Saudi Arabia.`,
-            address: { "@type": "PostalAddress", "addressLocality": city.name, "addressCountry": "SA" },
-            telephone: "+966549100151",
+            provider: { "@id": "https://saudichauffeurservice.com" },
+            areaServed: { "@type": "City", "name": city.name, "containedInPlace": { "@type": "Country", "name": "Saudi Arabia" } },
             url: `https://saudichauffeurservice.com/${slug}/`
           }}
         />
@@ -101,7 +99,7 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
 
                 <div className="flex justify-center pt-12 sm:pt-20 px-6">
                    <Link href="#book" className="w-full sm:w-auto px-12 sm:px-16 py-5 sm:py-6 bg-white text-slate-900 font-bold rounded-full hover:bg-gold-accent hover:text-white shadow-2xl tracking-[0.3em] uppercase text-[10px] sm:text-xs transition-all active:scale-95 text-center">
-                     Get Quote
+                     Get a Quote in 2 Minutes
                    </Link>
                 </div>
              </div>
@@ -198,11 +196,13 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
     return (
       <>
         <Schema 
-          type="TransportationService"
+          type="Service"
           data={{
             name: `${service.title} Saudi Arabia`,
+            serviceType: service.title,
             description: service.description,
-            provider: { "@type": "LocalBusiness", "name": "Saudi Chauffeur Service" },
+            provider: { "@id": "https://saudichauffeurservice.com" },
+            areaServed: { "@type": "Country", "name": "Saudi Arabia" },
             url: `https://saudichauffeurservice.com/${slug}/`
           }}
         />
@@ -232,7 +232,7 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
                 </p>
                 <div className="flex justify-center pt-12 sm:pt-20 px-6">
                    <Link href="#book" className="w-full sm:w-auto px-12 sm:px-16 py-5 sm:py-6 bg-white text-slate-900 font-bold rounded-full hover:bg-gold-accent hover:text-white shadow-2xl tracking-[0.3em] uppercase text-[10px] sm:text-xs transition-all active:scale-95 text-center">
-                     Get Quote
+                     Get a Quote in 2 Minutes
                    </Link>
                 </div>
              </div>
@@ -279,8 +279,9 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
                    <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity" />
                    <h3 className="text-4xl font-black font-heading uppercase">Elite <br /> <span className="text-gold-accent"> Concierge.</span></h3>
                    <p className="text-slate-400 font-light leading-relaxed">Need a customized itinerary for multiple cities? Support for flight changes or embassy protocols?</p>
-                   <Link href="https://wa.me/966549100151" className="inline-block px-12 py-5 border border-white/20 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-slate-900 transition-all">
-                      Connect via WhatsApp
+                   <Link href="https://wa.me/966549100151" className="inline-flex items-center gap-3 px-12 py-5 border border-white/20 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-slate-900 transition-all">
+                      <WhatsAppIcon size={18} />
+                      Get a WhatsApp Quote Now
                    </Link>
                 </div>
              </div>

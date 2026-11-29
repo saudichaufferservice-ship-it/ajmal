@@ -42,7 +42,7 @@ export default function ConciergeDialogue() {
                   <User size={18} />
                 </div>
                 <div className="bg-gray-50 text-gray-700 p-5 rounded-2xl rounded-tl-sm w-full md:w-3/4 shadow-sm border border-gray-100">
-                  <p className="font-medium text-lg italic">"{chat.prompt}"</p>
+                  <p className="font-medium text-lg italic">&quot;{chat.prompt}&quot;</p>
                 </div>
               </div>
 

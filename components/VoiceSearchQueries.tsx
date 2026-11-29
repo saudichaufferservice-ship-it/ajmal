@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mic, Search, MessageSquareQuote } from 'lucide-react';
+import { Mic, MessageSquareQuote } from 'lucide-react';
 
 export default function VoiceSearchQueries() {
   const queries = [
@@ -54,7 +54,7 @@ export default function VoiceSearchQueries() {
                 </span>
               </div>
               <p className="text-2xl font-medium text-white mb-4 leading-relaxed group-hover:text-gold-accent transition-colors">
-                "{q.query}"
+                &quot;{q.query}&quot;
               </p>
               <div className="h-px w-12 bg-gold-accent/50 mb-4" />
               <p className="text-gray-400 leading-relaxed text-lg">

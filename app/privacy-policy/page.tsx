@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Saudi Chauffeur Service',
+  title: 'Privacy Policy',
   description: 'Our privacy policy outlines how Saudi Chauffeur Service collects, uses, and protects your personal information.',
   alternates: { canonical: '/privacy-policy/' },
 };

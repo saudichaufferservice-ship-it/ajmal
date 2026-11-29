@@ -1,5 +1,6 @@
 import React from 'react';
-import { MessageCircle, Globe, ChevronRight, Facebook, Instagram, Twitter } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -30,12 +31,9 @@ export default function Footer() {
             </p>
             <div className="flex gap-4">
                {[
-                 { id: 'wa', icon: MessageCircle, url: 'https://wa.me/966549100151' },
-                 { id: 'ig', icon: Instagram, url: '#' },
-                 { id: 'fb', icon: Facebook, url: '#' },
-                 { id: 'tw', icon: Twitter, url: '#' }
+                 { id: 'wa', label: 'WhatsApp', icon: WhatsAppIcon, url: 'https://wa.me/966549100151' },
                ].map((social) => (
-                 <Link key={social.id} href={social.url} className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-gold-accent hover:border-gold-accent transition-all cursor-pointer group">
+                 <Link key={social.id} href={social.url} aria-label={social.label} className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-gold-accent hover:border-gold-accent transition-all cursor-pointer group">
                    <social.icon size={14} className="text-slate-400 group-hover:text-white" />
                  </Link>
                ))}
@@ -97,7 +95,7 @@ export default function Footer() {
                 href="https://wa.me/966549100151" 
                 className="flex items-center justify-center gap-3 w-full py-4 bg-primary rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-primary-hover transition-all shadow-xl"
                >
-                 <MessageCircle size={18} />
+                 <WhatsAppIcon size={18} />
                  Live WhatsApp Help
                </Link>
             </div>

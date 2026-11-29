@@ -1,21 +1,10 @@
-import { 
-  Plane, 
-  MapPin, 
-  Map, 
-  Milestone, 
-  Globe, 
-  Calendar,
-  Building2,
-  Users,
-  Clock,
-  Compass
-} from 'lucide-react';
+import { Plane, MapPin, Map, Milestone, Globe, Calendar, Clock, Compass, type LucideIcon } from 'lucide-react';
 
 export interface Service {
   title: string;
   slug: string;
   description: string;
-  icon: any;
+  icon: LucideIcon;
   longDescription: string;
 }
 

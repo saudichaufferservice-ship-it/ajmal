@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Booking Policy | Saudi Chauffeur Service',
+  title: 'Booking Policy',
   description: 'Our booking policy outlines the procedures, timelines, and terms for booking a ride with Saudi Chauffeur Service.',
   alternates: { canonical: '/booking-policy/' },
 };
@@ -19,7 +19,7 @@ export default function BookingPolicy() {
 
           <section className="space-y-4">
             <h2 className="text-2xl font-bold text-black uppercase tracking-widest border-l-4 border-gold-accent pl-4">Wait Times</h2>
-            <p>For airport pickups, a complimentary wait time of 60 minutes is included, starting from your flight's arrival. For other pickups, a complimentary wait time of 15 minutes is provided.</p>
+            <p>For airport pickups, a complimentary wait time of 60 minutes is included, starting from your flight&apos;s arrival. For other pickups, a complimentary wait time of 15 minutes is provided.</p>
           </section>
 
           <section className="space-y-4">

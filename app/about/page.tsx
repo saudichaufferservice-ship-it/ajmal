@@ -1,12 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { ShieldCheck, UserCheck, Star, Globe, Clock, MessageCircle, ChevronRight, Briefcase } from 'lucide-react';
+import { ShieldCheck, UserCheck, Star, Globe, Clock } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 import TrustSignals from '@/components/TrustSignals';
 import AuthorAuthority from '@/components/AuthorAuthority';
 
 export const metadata: Metadata = {
-  title: 'Our Heritage & Mission | Saudi Chauffeur Service',
+  title: 'Our Heritage & Mission',
   description: 'Founded with a vision for executive protocol, Saudi Chauffeur Service provides elite ground transportation across the Kingdom and GCC borders.',
   alternates: {
     canonical: '/about/',
@@ -49,7 +50,7 @@ export default function AboutPage() {
 
             <div className="flex justify-center pt-8">
                <Link href="/#book" className="w-full sm:w-auto px-12 py-5 bg-white text-slate-900 font-bold rounded-full hover:bg-gold-accent hover:text-white shadow-2xl tracking-[0.3em] uppercase text-xs transition-all active:scale-95">
-                 Get Quote
+                 Get a Quote in 2 Minutes
                </Link>
             </div>
           </div>
@@ -153,7 +154,7 @@ export default function AboutPage() {
                  Contact Concierge
               </Link>
               <Link href="https://wa.me/966549100151" className="w-full sm:w-auto flex items-center justify-center gap-3 px-12 py-5 sm:py-6 bg-primary text-white font-bold rounded-full hover:bg-primary-hover shadow-2xl tracking-[0.3em] uppercase text-[10px] sm:text-xs transition-all">
-                 <MessageCircle size={20} />
+                 <WhatsAppIcon size={20} />
                  WhatsApp Protocol
               </Link>
            </div>

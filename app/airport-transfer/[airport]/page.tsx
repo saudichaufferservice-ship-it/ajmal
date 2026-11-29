@@ -1,7 +1,8 @@
 import Image from 'next/image';
-import { airports, Airport } from '@/data/airports';
+import { airports } from '@/data/airports';
 import BookingForm from '@/components/BookingForm';
-import { ChevronRight, Plane, Building2, MapPin, Milestone, Star, MessageCircle, Clock, Calendar, CheckCircle, ShieldCheck, Globe, UserCheck, Briefcase, Snowflake, Users } from 'lucide-react';
+import { Star, Clock, ShieldCheck, Globe, UserCheck, Briefcase, Snowflake, Users } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 import Link from 'next/link';
 import Schema from '@/components/Schema';
 import { notFound } from 'next/navigation';
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ airport: 
   if (!airport) return {};
 
   return {
-    title: `Airport Transfer at ${airport.name} (${airport.code}) | Saudi Chauffeur Service`,
+    title: `Airport Transfer at ${airport.name} (${airport.code})`,
     description: `Book premium GMC chauffeur transfers at ${airport.name}. Professional meet and greet, luggage assistance, and executive protocol for all international and domestic terminals.`,
     alternates: {
       canonical: `/airport-transfer/${airport.slug}/`,
@@ -40,11 +41,18 @@ export default async function AirportPage({ params }: { params: Promise<{ airpor
   return (
     <>
       <Schema 
-        type="Airport"
+        type="Service"
         data={{
-          name: airport.name,
-          iataCode: airport.code,
-          address: { "@type": "PostalAddress", "addressLocality": airport.name, "addressCountry": "SA" }
+          name: `Airport Transfer at ${airport.name}`,
+          serviceType: "Airport Transfer",
+          provider: { "@id": "https://saudichauffeurservice.com" },
+          areaServed: {
+            "@type": "Airport",
+            name: airport.name,
+            ...(/^[A-Z]{3}$/.test(airport.code) ? { iataCode: airport.code } : {}),
+            address: { "@type": "PostalAddress", "addressLocality": airport.city }
+          },
+          url: `https://saudichauffeurservice.com/airport-transfer/${airport.slug}/`
         }}
       />
 
@@ -81,7 +89,7 @@ export default async function AirportPage({ params }: { params: Promise<{ airpor
 
             <div className="flex justify-center pt-12 sm:pt-20 px-6">
                <Link href="#book" className="w-full sm:w-auto px-12 sm:px-16 py-5 sm:py-6 bg-primary text-white font-bold rounded-full hover:bg-primary-hover shadow-2xl tracking-[0.3em] uppercase text-[10px] sm:text-xs transition-all active:scale-95 text-center">
-                 Get Quote
+                 Get a Quote in 2 Minutes
                </Link>
             </div>
           </div>
@@ -141,7 +149,7 @@ export default async function AirportPage({ params }: { params: Promise<{ airpor
                  <p className="text-slate-400 font-light leading-relaxed text-lg">Supporting groups, VIP delegations, and solo executive travelers across all terminals.</p>
                  <div className="flex flex-col gap-4">
                     <Link href="https://wa.me/966549100151" className="inline-flex justify-center items-center gap-3 py-6 px-10 bg-primary rounded-full font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-slate-900 transition-all">
-                       <MessageCircle size={20} />
+                       <WhatsAppIcon size={20} />
                        Instant WhatsApp Quote
                     </Link>
                     <Link href="tel:+966549100151" className="text-center font-bold text-lg hover:text-gold-accent transition-colors">+966 54 910 0151</Link>
@@ -159,7 +167,7 @@ export default async function AirportPage({ params }: { params: Promise<{ airpor
                {[
                  { img: "/gmc-fleet/luxury-gmc-yukon-xl-saudi-arabia.webp", name: "GMC YUKON XL", class: "ELITE" },
                  { img: "/gmc-fleet/premium-gmc-fleet-riyadh.webp", name: "GMC YUKON DENALI", class: "FIRST" },
-                 { img: "/gmc-fleet/black-gmc-chauffeur-service-ksa.webp", name: "CHEVROLET SUBURBAN", class: "BUSINESS" }
+                 { img: "/gmc-fleet/black-gmc-chauffeur-service-ksa.webp", name: "GMC YUKON", class: "BUSINESS" }
                ].map((car, i) => (
                  <div key={i} className="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-xl transition-all">
                     <div className="relative h-48 w-full mb-6">

@@ -5,7 +5,7 @@ import { ChevronRight, Calendar, User } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Blog | Saudi Chauffeur Service',
+  title: 'Blog',
   description: 'Expert travel tips, guides, and news for transportation across Saudi Arabia, including Hajj, Umrah, and airport transfer guides.',
   alternates: { canonical: '/blog/' },
 };

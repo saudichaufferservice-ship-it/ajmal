@@ -1,5 +1,6 @@
 import React from 'react';
-import { Users, Briefcase, MessageCircle, ShieldCheck, ChevronRight } from 'lucide-react';
+import { Users, Briefcase, ShieldCheck, ChevronRight } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 import Link from 'next/link';
 import Image from 'next/image';
 import { vehicles } from '@/data/fleet';
@@ -19,14 +20,14 @@ export default function VIPCars() {
               <div className="h-px w-8 bg-[#C49A6C]" />
               <p className="text-[11px] uppercase tracking-[0.4em] text-[#C49A6C] font-black">Elite Fleet Collection</p>
             </div>
-            <h2 className="text-4xl md:text-6xl font-black text-white leading-[1.1]">The Kingdom's Premier<br /><span className="text-gold-accent">Luxury Fleet.</span></h2>
+            <h2 className="text-4xl md:text-6xl font-black text-white leading-[1.1]">The Kingdom&apos;s Premier<br /><span className="text-gold-accent">Luxury Fleet.</span></h2>
           </div>
           <div className="max-w-xs">
             <p className="text-slate-400 text-sm leading-relaxed mb-6 font-light">
               From executive sedans to VIP coaches, every vehicle is maintained to a 5-star protocol standard for discerning clients.
             </p>
             <Link href="https://wa.me/966549100151" className="inline-flex items-center gap-2 text-[#C49A6C] text-xs font-bold uppercase tracking-widest hover:gap-4 transition-all group">
-              View All Specs <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+              <WhatsAppIcon size={14} /> Ask for Full Specs <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         </div>
@@ -100,8 +101,8 @@ export default function VIPCars() {
                   href="https://wa.me/966549100151"
                   className="group/btn flex items-center justify-center gap-3 w-full py-4 bg-white/5 border border-white/10 text-white text-xs font-black rounded-2xl hover:bg-[#C49A6C] hover:border-[#C49A6C] hover:text-[#0c1320] transition-all duration-300 uppercase tracking-widest"
                 >
-                  <MessageCircle size={16} className="group-hover/btn:scale-110 transition-transform" />
-                  Get Quote
+                  <WhatsAppIcon size={16} className="group-hover/btn:scale-110 transition-transform" />
+                  Get Instant Quote
                 </Link>
               </div>
             </div>

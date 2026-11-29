@@ -47,7 +47,7 @@ export default function ServiceExpertiseMap() {
           </div>
           <h2 className="text-3xl md:text-5xl font-normal mb-6 text-black">Regional Chauffeur Expertise</h2>
           <p className="text-gray-500 text-lg max-w-3xl mx-auto leading-relaxed">
-            We don't just provide rides; we own the specialized knowledge surrounding VIP transportation in Saudi Arabia. Discover our service depth across key operational domains.
+            We don&apos;t just provide rides; we own the specialized knowledge surrounding VIP transportation in Saudi Arabia. Discover our service depth across key operational domains.
           </p>
         </div>
 

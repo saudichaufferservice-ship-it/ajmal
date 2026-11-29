@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronRight, ChevronLeft, Users, Briefcase } from 'lucide-react';
-import { vehicles, Vehicle } from '@/data/fleet';
+import { vehicles } from '@/data/fleet';
 
 export default function HeroSlider() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -19,8 +19,9 @@ export default function HeroSlider() {
   };
 
   useEffect(() => {
-    if (selectedVehicles.length === 0) return;
-    const timer = setInterval(nextSlide, 5000);
+    const count = selectedVehicles.length;
+    if (count === 0) return;
+    const timer = setInterval(() => setCurrentIndex((prev) => (prev + 1) % count), 5000);
     return () => clearInterval(timer);
   }, [selectedVehicles.length]);
 

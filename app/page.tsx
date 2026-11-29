@@ -1,11 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { 
-  MessageCircle, Star, CheckCircle,
-  Shield, Briefcase, Users, Snowflake, Wifi, Coffee,
-  Plane, PhoneCall, MapPin, ArrowRight
-} from 'lucide-react';
+import { Star, CheckCircle, Shield, Briefcase, Users, Snowflake, Wifi, Coffee, Plane, PhoneCall, MapPin, ArrowRight } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 import BookingForm from '@/components/BookingForm';
 import { cities } from '@/data/cities';
 import VIPCars from '@/components/VIPCars';
@@ -17,14 +14,14 @@ import { services } from '@/data/services';
 import HeroSlider from '@/components/HeroSlider';
 
 export const metadata: Metadata = {
-  title: 'Saudi Chauffeur Service | Premium GMC Fleet Across KSA',
+  title: { absolute: 'Saudi Chauffeur Service | Premium GMC Fleet Across KSA' },
   description: 'Professional GMC chauffeur service across Saudi Arabia. Airport transfers, Hajj & Umrah transport, city-to-city travel, and GCC border crossing. Book via WhatsApp.',
   alternates: { canonical: '/' },
 };
 
 export default function Home() {
   return (
-    <main className="overflow-hidden">
+    <div className="overflow-hidden">
 
       {/* ═══════════════════════════════════════════
           HERO — Cinematic Slider Layout
@@ -42,7 +39,7 @@ export default function Home() {
               {/* Eyebrow */}
               <div className="flex items-center gap-4 mb-8">
                 <div className="h-px w-12 bg-[#C49A6C]" />
-                <span className="text-[11px] font-black tracking-[0.3em] uppercase text-[#C49A6C]">Kingdom's Premier Chauffeur Service · Since 2018</span>
+                <span className="text-[11px] font-black tracking-[0.3em] uppercase text-[#C49A6C]">Kingdom&apos;s Premier Chauffeur Service · Since 2018</span>
               </div>
 
               {/* Main headline */}
@@ -63,7 +60,7 @@ export default function Home() {
                   href="#book"
                   className="group inline-flex items-center justify-center sm:justify-start gap-3 px-8 py-5 sm:py-4 bg-[#C49A6C] text-[#0c1320] font-black text-sm rounded-lg hover:bg-[#e8c98f] transition-all duration-300 shadow-lg shadow-[#C49A6C]/20 uppercase tracking-widest"
                 >
-                  <MessageCircle size={18} />
+                  <WhatsAppIcon size={18} />
                   Book via WhatsApp
                   <ArrowRight size={16} className="opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all" />
                 </Link>
@@ -193,7 +190,7 @@ export default function Home() {
                     href={`https://wa.me/966549100151?text=Hello! I would like to get a quote for ${service.title} service.`}
                     className="flex items-center justify-center gap-3 w-full py-4 bg-slate-900 text-white font-bold rounded-xl hover:bg-gold-accent transition-all duration-300 shadow-lg text-sm uppercase tracking-widest"
                   >
-                    <MessageCircle size={18} className="text-green-400" />
+                    <WhatsAppIcon size={18} className="text-green-400" />
                     Request Quote
                   </Link>
                 </div>
@@ -301,7 +298,7 @@ export default function Home() {
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="https://wa.me/966549100151" className="inline-flex items-center gap-3 px-8 py-4 bg-[#C49A6C] text-[#0c1320] font-black text-sm rounded-lg hover:bg-[#e8c98f] transition-colors">
-                <MessageCircle size={18} />
+                <WhatsAppIcon size={18} />
                 Book Airport Transfer
               </Link>
               <Link href="tel:+966549100151" className="inline-flex items-center gap-3 px-8 py-4 border border-white/20 text-white font-bold text-sm rounded-lg hover:bg-white/10 transition-colors">
@@ -411,7 +408,7 @@ export default function Home() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="https://wa.me/966549100151" className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-[#25D366] text-white font-black rounded-xl hover:bg-[#128C7E] transition-colors shadow-2xl text-sm">
-              <MessageCircle size={20} />
+              <WhatsAppIcon size={20} />
               Book Now on WhatsApp
             </Link>
             <Link href="tel:+966549100151" className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-white/10 border border-white/30 text-white font-bold rounded-xl hover:bg-white/20 transition-all text-sm">
@@ -434,6 +431,6 @@ export default function Home() {
           "contactPoint": { "@type": "ContactPoint", "telephone": "+966549100151", "contactType": "customer service" }
         }) }}
       />
-    </main>
+    </div>
   );
 }

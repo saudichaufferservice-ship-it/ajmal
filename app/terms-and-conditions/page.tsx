@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Terms and Conditions | Saudi Chauffeur Service',
+  title: 'Terms and Conditions',
   description: 'Our terms and conditions govern the use of Saudi Chauffeur Service website and chauffeur services.',
   alternates: { canonical: '/terms-and-conditions/' },
 };

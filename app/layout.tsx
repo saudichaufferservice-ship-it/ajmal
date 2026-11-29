@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Roboto, Noto_Naskh_Arabic } from 'next/font/google';
+import { Roboto } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -7,17 +7,12 @@ import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import Schema from '@/components/Schema';
 import EntityMarkup from '@/components/EntityMarkup';
 import ScrollProgress from '@/components/ScrollProgress';
-import KnowledgeGraph from '@/components/KnowledgeGraph';
 
 const roboto = Roboto({
-  weight: ['400', '500', '700'],
+  weight: ['300', '400', '500', '700', '900'],
+  display: 'swap',
   subsets: ['latin'],
   variable: '--font-roboto',
-});
-
-const notoArabic = Noto_Naskh_Arabic({
-  subsets: ['arabic'],
-  variable: '--font-noto-arabic',
 });
 
 export const metadata: Metadata = {
@@ -51,9 +46,6 @@ export const metadata: Metadata = {
     url: true,
   },
   metadataBase: new URL('https://saudichauffeurservice.com'),
-  alternates: {
-    canonical: '/',
-  },
   robots: {
     index: true,
     follow: true,
@@ -101,9 +93,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <body className={`${roboto.variable} ${notoArabic.variable} antialiased min-h-screen flex flex-col bg-white text-black`} suppressHydrationWarning>
-        <KnowledgeGraph />
+    <html lang="en" className={`${roboto.variable} scroll-smooth`} suppressHydrationWarning>
+      <body className={`antialiased min-h-screen flex flex-col bg-white text-black`} suppressHydrationWarning>
         <ScrollProgress />
         <Navbar />
         <main className="flex-grow pt-20">
@@ -116,16 +107,14 @@ export default function RootLayout({
           type="LocalBusiness"
           data={{
             name: "Saudi Chauffeur Service",
-            image: "https://saudichauffeurservice.com/logo.png",
+            image: "https://saudichauffeurservice.com/og-image.webp",
             logo: "https://saudichauffeurservice.com/logo.png",
             "@id": "https://saudichauffeurservice.com",
             url: "https://saudichauffeurservice.com",
             telephone: "+966549100151",
             priceRange: "$$$",
-            sameAs: [
-              "https://wa.me/966549100151",
-              "https://www.google.com/search?q=Saudi+Chauffeur+Service"
-            ],
+            // TODO: add real profile URLs here (Google Business Profile, Instagram, LinkedIn…)
+            // sameAs: [],
             contactPoint: {
               "@type": "ContactPoint",
               "telephone": "+966549100151",

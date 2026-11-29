@@ -1,11 +1,12 @@
-import { Mail, Phone, MapPin, MessageCircle, Clock, Globe, Shield } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Metadata } from 'next';
 import Schema from '@/components/Schema';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | Saudi Chauffeur Service',
+  title: 'Contact Us',
   description: 'Get in touch with Saudi Chauffeur Service for quotes, bookings, and inquiries regarding chauffeur transportation in Saudi Arabia and GCC.',
   alternates: { canonical: '/contact/' },
 };
@@ -38,7 +39,7 @@ export default function ContactPage() {
             <div className="space-y-4 px-4 overflow-hidden">
               <h1 className="text-3xl md:text-[32px] font-black leading-tight uppercase font-heading">Contact the Protocol Team</h1>
               <p className="text-base md:text-lg text-slate-500 leading-relaxed font-light max-w-lg">
-                We're here 24/7 to assist you with your transportation needs across Saudi Arabia and the GCC region. Reach out for a free quote.
+                We&apos;re here 24/7 to assist you with your transportation needs across Saudi Arabia and the GCC region. Reach out for a free quote.
               </p>
             </div>
 
@@ -46,8 +47,8 @@ export default function ContactPage() {
               {[
                 { icon: Phone, title: "Our Phone", value: "+966 54 910 0151", href: "tel:+966549100151" },
                 { icon: Mail, title: "Our Email", value: "info@saudichauffeurservice.com", href: "mailto:info@saudichauffeurservice.com" },
-                { icon: MapPin, title: "Office Location", value: "Riyadh, Kingdom of Saudi Arabia", href: "https://maps.google.com" },
-                { icon: Clock, title: "Working Hours", value: "24 Hours Service / 7 Days a Week", href: "#" }
+                { icon: MapPin, title: "Office Location", value: "Riyadh, Kingdom of Saudi Arabia", href: "https://www.google.com/maps/search/?api=1&query=Riyadh%2C+Saudi+Arabia" },
+                { icon: Clock, title: "Working Hours", value: "24 Hours Service / 7 Days a Week", href: null }
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start group">
                   <div className="p-4 bg-slate-50 rounded-xl mr-4 md:mr-6 group-hover:bg-gold-light transition-colors shrink-0">
@@ -55,13 +56,17 @@ export default function ContactPage() {
                   </div>
                   <div className="space-y-1">
                     <p className="text-xs uppercase font-bold tracking-widest text-gray-400">{item.title}</p>
-                    <Link 
-                      href={item.href} 
-                      className="text-lg md:text-xl font-bold text-slate-900 group-hover:text-gold-accent transition-colors"
-                      rel={item.href.startsWith('http') ? "nofollow" : undefined}
-                    >
-                      {item.value}
-                    </Link>
+                    {item.href ? (
+                      <Link 
+                        href={item.href} 
+                        className="text-lg md:text-xl font-bold text-slate-900 group-hover:text-gold-accent transition-colors"
+                        rel={item.href.startsWith('http') ? "nofollow" : undefined}
+                      >
+                        {item.value}
+                      </Link>
+                    ) : (
+                      <p className="text-lg md:text-xl font-bold text-slate-900">{item.value}</p>
+                    )}
                   </div>
                 </div>
               ))}
@@ -72,7 +77,7 @@ export default function ContactPage() {
                <h3 className="text-3xl font-normal">Need an instant quote?</h3>
                <p className="text-gray-400 leading-relaxed">Our support team is active on WhatsApp and typically responds within minutes.</p>
                 <Link href="https://wa.me/966549100151" className="inline-flex items-center px-6 md:px-8 py-4 bg-gold-accent text-white font-bold rounded-xl hover:bg-white hover:text-black transition-all group shadow-lg text-sm md:text-base uppercase tracking-widest" rel="nofollow">
-                 <MessageCircle className="mr-3 group-hover:animate-bounce" />
+                 <WhatsAppIcon className="mr-3 group-hover:animate-bounce" />
                  Chat with Us Now
                 </Link>
             </div>

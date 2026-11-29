@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
-@theme {
-  --font-heading: "Google Sans", "Noto Sans", "Noto Sans JP", "Noto Sans KR", "Noto Naskh Arabic", "Noto Sans Thai", "Noto Sans Hebrew", "Noto Sans Bengali", sans-serif;
-  --font-paragraph: "Google Sans", "Noto Sans", "Noto Sans JP", "Noto Sans KR", "Noto Naskh Arabic", "Noto Sans Thai", "Noto Sans Hebrew", "Noto Sans Bengali", sans-serif;
+@theme inline {
+  --font-heading: var(--font-roboto), "Helvetica Neue", Arial, sans-serif;
+  --font-paragraph: var(--font-roboto), "Helvetica Neue", Arial, sans-serif;
   
   --color-primary: #701D45;
   --color-primary-hover: #5A1737;
