@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!r) return {};
   return {
     title: { absolute: `توصيل من ${r.from} إلى ${r.to} | سائق خاص وسيارة مع سائق` },
-    description: `سائق خاص من ${r.from} إلى ${r.to} عبر ${r.border}: نفس السيارة ونفس السائق من الباب إلى الباب. ${r.distance}، ${r.time}. عرض سعر خلال دقيقتين عبر واتساب.`,
+    description: `سائق خاص من ${r.from} إلى ${r.to} عبر ${r.border.length > 30 ? 'الحدود' : r.border}: نفس السيارة ونفس السائق من الباب إلى الباب. ${r.distance}، ${r.time}. عرض سعر خلال دقيقتين عبر واتساب.`,
     alternates: {
       canonical: `/ar/routes/${slug}/`,
       languages: { ar: `/ar/routes/${slug}/`, en: `/routes/${slug}/`, 'x-default': `/routes/${slug}/` },

@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ airport: 
   if (!airport) return {};
 
   return {
-    title: airport.seo ? { absolute: airport.seo.title } : `${airport.city} Airport Transfer (${airport.code}) – Car with Driver`,
+    title: { absolute: airport.seo ? airport.seo.title : `${airport.city} Airport Transfer (${airport.code}) – Car with Driver` },
     description: airport.seo?.metaDescription ?? `Private airport transfer at ${airport.name} (${airport.code}): meet & greet, flight tracking and a professional chauffeur. WhatsApp quote in 2 min.`,
     alternates: {
       canonical: `/airport-transfer/${airport.slug}/`,
@@ -190,7 +190,7 @@ export default async function AirportPage({ params }: { params: Promise<{ airpor
                {[
                  { icon: ShieldCheck, label: "LATEST MODELS", desc: "Pristine Luxury" },
                  { icon: Globe, label: "GCC WIDE", desc: "Regional Network" },
-                 { icon: Star, label: "4.9 RATING", desc: "Top Operations" },
+                 { icon: Star, label: "SINCE 2018", desc: "Trusted Operator" },
                  { icon: Snowflake, label: "CHILL CABIN", desc: "Climate Choice" },
                  { icon: Users, label: "CAPTAINS", desc: "Elite Drivers" }
                ].map((item, i) => (

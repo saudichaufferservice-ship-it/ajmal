@@ -118,14 +118,14 @@ export default function VIPCars() {
               </div>
               <div>
                 <p className="text-white font-black text-lg uppercase tracking-wider">Operational Integrity</p>
-                <p className="text-slate-500 text-sm font-light">Every vehicle is GPS-monitored, fully insured, and routinely sanitized for VIP protocol.</p>
+                <p className="text-slate-500 text-sm font-light">Every vehicle is fully insured, professionally maintained and cleaned before every trip.</p>
               </div>
             </div>
             <div className="flex justify-between md:justify-end gap-12 lg:gap-20">
               {[
-                ['100%', 'Safety Record'],
-                ['4.9/5', 'Client Reviews'],
-                ['24/7', 'Protocol Ops']
+                ['2018', 'Operating Since'],
+                ['Licensed', 'Transport Operator'],
+                ['24/7', 'Support']
               ].map(([val, label]) => (
                 <div key={label} className="text-left md:text-center">
                   <p className="text-[#C49A6C] text-2xl font-black">{val}</p>

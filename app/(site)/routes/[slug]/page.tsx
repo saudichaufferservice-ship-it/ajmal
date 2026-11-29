@@ -33,7 +33,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: { absolute: `${route.from} to ${route.to} Car with Driver & Private Transfer` },
     description: route.border
-      ? `Private car with driver & transfer from ${route.from} to ${route.to}: the same chauffeur through the ${route.border} border. ${route.distance}, ${route.time}. Quote in 2 min.`
+      ? (route.border.length > 30
+        ? `Private car with driver & transfer from ${route.from} to ${route.to}: the same chauffeur door to door across the border. ${route.distance}, ${route.time}. Quote in 2 min.`
+        : `Private car with driver & transfer from ${route.from} to ${route.to}: the same chauffeur through the ${route.border} border. ${route.distance}, ${route.time}. Quote in 2 min.`)
       : `Private car with driver & transfer from ${route.from} to ${route.to}, a premium taxi alternative. Door to door, ${route.distance}, about ${route.time}. Quote in 2 min.`,
     alternates: {
       canonical: `/routes/${route.slug}/`,

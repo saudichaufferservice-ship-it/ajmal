@@ -139,7 +139,7 @@ export default function Footer() {
              <Link href="/terms-and-conditions/" className="text-slate-500 hover:text-white text-[10px] font-bold tracking-widest uppercase transition-colors">Terms of Service</Link>
              <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-primary" />
-                <span className="text-[10px] font-bold tracking-[0.2em] text-white uppercase">Licensed Protocol</span>
+                <span className="text-[10px] font-bold tracking-[0.2em] text-white uppercase">Licensed Operator · Since 2018</span>
              </div>
           </div>
         </div>

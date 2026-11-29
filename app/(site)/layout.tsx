@@ -116,7 +116,8 @@ export default function RootLayout({
             "@id": "https://saudichauffeurservice.com",
             url: "https://saudichauffeurservice.com",
             telephone: "+966549100151",
-            priceRange: "$$$",
+            priceRange: "$$",
+            foundingDate: "2018",
             // TODO: add real profile URLs here (Google Business Profile, Instagram, LinkedIn…)
             // sameAs: [],
             contactPoint: {

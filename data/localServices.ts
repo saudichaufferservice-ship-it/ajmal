@@ -110,7 +110,7 @@ export const localServices: LocalService[] = [
     faqs: [
       { question: 'What is a point-to-point transfer?', answer: 'A private, one-way ride from one address to another in Riyadh. The chauffeur drops you off at your destination and the booking ends there.' },
       { question: 'What is the difference between point-to-point and hourly hire?', answer: 'Point-to-point is best for a single journey. If you have several stops, or need the driver to wait, hourly hire is usually better value — see our hourly chauffeur service in Riyadh.' },
-      { question: 'Can I book a same-day ride?', answer: 'Often, yes. Message us on WhatsApp with your pickup time and address and we will confirm availability right away. Booking ahead guarantees your preferred vehicle.' },
+      { question: 'Can I book a same-day ride?', answer: 'Often, yes. Message us on WhatsApp with your pickup time and address and we will confirm availability right away. Booking ahead is the best way to secure your preferred vehicle.' },
       { question: 'Can I add a stop on the way?', answer: 'A short stop can usually be added — mention it when you book so it is included in your quote.' },
       { question: 'Is this more expensive than a taxi?', answer: 'It is a premium, pre-booked service with a professional chauffeur and luxury vehicle. Your quote depends on the vehicle and distance — message us on WhatsApp for a quote in minutes.' },
     ],

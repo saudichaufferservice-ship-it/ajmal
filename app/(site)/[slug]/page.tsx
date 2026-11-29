@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (city && slug.endsWith('-chauffeur-service')) {
     const hub = findCityHub(slug);
     return {
-      title: hub ? { absolute: hub.title } : `Chauffeur Service in ${city.name} – Car with Driver`,
+      title: { absolute: hub ? hub.title : `Chauffeur Service in ${city.name} – Car with Driver` },
       description: hub?.metaDescription ?? `Private chauffeur & car with driver in ${city.name}: airport transfers, hourly hire, city rides and intercity trips. Get a WhatsApp quote in 2 minutes.`,
       alternates: { canonical: `/${slug}/` },
     };
@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (service) {
     return {
       title: `${service.title} in Saudi Arabia`,
-      description: `${service.description} ${service.longDescription}`,
+      description: `${service.description} Professional chauffeur in a GMC SUV or luxury car. Get a WhatsApp quote in 2 minutes.`,
       alternates: { canonical: `/${slug}/` },
     };
   }
@@ -229,7 +229,7 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
           context={`Operational protocols for ${city.name} executive ground travel.`}
           structuredAnswer={`Our ${city.name} operations prioritize absolute discretion and punctuality. We provide specialized bypass paths for airport arrivals and hotel-to-hub executive shuttles.`}
           bulletPoints={[
-             `15-minute early arrival guarantee for all ${city.name} collections.`,
+             `Chauffeurs plan to arrive 15 minutes early for every ${city.name} pickup.`,
              `Bilingual protocol drivers with deep local navigation knowledge.`,
              `Latest model GMC Yukon XL fleet with privacy-suite interiors.`
           ]}
@@ -305,9 +305,9 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
                    </p>
                    <div className="grid grid-cols-2 gap-8">
                       {[
-                        { icon: Shield, label: "Insurance", text: "Full GCC Coverage" },
+                        { icon: Shield, label: "Licensed", text: "Licensed & Insured" },
                         { icon: Clock, label: "Wait Time", text: "60 Mins Inc." },
-                        { icon: Users, label: "Drivers", text: "Elite Certified" },
+                        { icon: Users, label: "Drivers", text: "Professional Chauffeurs" },
                         { icon: Snowflake, label: "Fleet", text: "Latest Models" }
                       ].map((spec, i) => (
                         <div key={i} className="flex flex-col gap-2">

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { Star, CheckCircle, Shield, Briefcase, Users, Snowflake, Wifi, Coffee, Plane, PhoneCall, MapPin, ArrowRight } from 'lucide-react';
+import { Shield, Briefcase, Users, Snowflake, Wifi, Coffee, Plane, PhoneCall, ArrowRight } from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import BookingForm from '@/components/BookingForm';
 import { cities } from '@/data/cities';
@@ -94,7 +94,7 @@ export default function Home() {
               {[
                 { val: '6+', label: 'Years Operating' },
                 { val: '24/7', label: 'Concierge Support' },
-                { val: '5★', label: 'Client Rating' },
+                { val: 'Licensed', label: 'Transport Operator' },
               ].map((s, i) => (
                 <div key={i} className="py-4 sm:py-5 text-center px-4">
                   <p className="text-[#C49A6C] text-xl sm:text-2xl font-black">{s.val}</p>
@@ -143,7 +143,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-slate-100 rounded-2xl overflow-hidden shadow-sm">
             {[
               { num: '01', img: "/fleet/cadillac-escalade-chauffeur-service-ksa.webp", title: "Elite Chauffeurs", desc: "Vetted, bilingual professionals trained in diplomatic protocols and VIP discretion." },
-              { num: '02', img: "/fleet/mercedes-s-class-vip-chauffeur-service-saudi.webp", title: "Always Punctual", desc: "We arrive 15 minutes early. No exceptions — your time is the priority." },
+              { num: '02', img: "/fleet/mercedes-s-class-vip-chauffeur-service-saudi.webp", title: "Always Punctual", desc: "Our chauffeurs plan to arrive 15 minutes early, because your time is the priority." },
               { num: '03', img: "/fleet/gmc-yukon-xl-premium-chauffeur-saudi.webp", title: "5-Star Cabin", desc: "Latest-model GMC Yukons with leather, climate zones, wifi, and refreshments." }
             ].map((f, i) => (
               <div key={i} className="bg-white group p-10 hover:bg-[#0c1320] transition-all duration-500 overflow-hidden relative">
@@ -320,41 +320,6 @@ export default function Home() {
       ═══════════════════════════════════════════ */}
       <TrustSignals />
 
-      {/* ═══════════════════════════════════════════
-          TESTIMONIALS
-      ═══════════════════════════════════════════ */}
-      <section className="py-20 bg-slate-950">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="text-center mb-14">
-            <p className="text-[11px] uppercase tracking-[0.3em] text-[#C49A6C] font-bold mb-3">Client Reviews</p>
-            <h2 className="text-3xl md:text-5xl font-black text-white">The Gold Standard.<br /><span className="text-[#C49A6C]">Proven.</span></h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              { name: "Corporate Delegation", city: "Riyadh → Jeddah", text: "The chauffeur was impeccably dressed, on time, and drove magnificently. Our delegation was extremely impressed.", rating: 5 },
-              { name: "Family — Hajj Season", city: "Jeddah → Makkah", text: "Stress-free and comfortable. The vehicle was spotless, cool, and the driver was respectful and professional.", rating: 5 },
-              { name: "Business Executive", city: "King Fahd Causeway", text: "Seamless border crossing. Better than any service I've used in Europe. This is truly world-class.", rating: 5 }
-            ].map((r, i) => (
-              <div key={i} className="bg-slate-900 border border-slate-800 p-8 rounded-2xl hover:border-[#C49A6C]/40 transition-all">
-                <div className="flex gap-1 text-[#C49A6C] mb-5">
-                  {[...Array(r.rating)].map((_, j) => <Star key={j} size={14} fill="currentColor" />)}
-                </div>
-                <p className="text-slate-300 text-sm leading-relaxed mb-6">&ldquo;{r.text}&rdquo;</p>
-                <div className="flex items-center justify-between pt-4 border-t border-slate-800">
-                  <div>
-                    <p className="font-bold text-white text-sm">{r.name}</p>
-                    <div className="flex items-center gap-1 mt-1">
-                      <MapPin size={11} className="text-slate-500" />
-                      <p className="text-xs text-slate-500">{r.city}</p>
-                    </div>
-                  </div>
-                  <CheckCircle size={18} className="text-[#C49A6C]" />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <SeasonalHighlights />
 

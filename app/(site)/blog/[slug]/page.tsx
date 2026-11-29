@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post) return {};
   return {
-    title: post.title,
+    title: post.title.length > 35 ? { absolute: post.title } : post.title,
     description: post.excerpt,
     alternates: {
       canonical: `/blog/${post.slug}/`,
