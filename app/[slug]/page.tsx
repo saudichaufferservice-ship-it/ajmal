@@ -315,13 +315,16 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
           </div>
         </section>
 
-        <ServiceClustering 
-          title={`Regional Footprint for ${service.title}`}
-          items={cities.map(c => ({
-            name: `${service.title} in ${c.name}`,
-            url: `/${c.slug}-chauffeur-service/`
-          }))}
-        />
+        {/* "<Service> in <City>" links don't make sense for border-crossing services */}
+        {!(service.slug in BORDER_SERVICE_PLACES) && (
+          <ServiceClustering
+            title={`Regional Footprint for ${service.title}`}
+            items={cities.map(c => ({
+              name: `${service.title} in ${c.name}`,
+              url: `/${c.slug}-chauffeur-service/`
+            }))}
+          />
+        )}
 
         {(() => {
           const borderRoutes = crossBorderRoutesFor(service.slug);
