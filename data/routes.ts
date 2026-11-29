@@ -17,6 +17,20 @@ export interface Route {
   notes?: string[];
   /** Route-specific FAQs (also emitted as FAQPage structured data). */
   faqs?: RouteFAQ[];
+  /** Waypoints in travel order (cross-border routes only). */
+  stages?: RouteStage[];
+  /** Areas we collect from at the start of the trip. */
+  pickupAreas?: string[];
+  /** Areas we drop off at the end of the trip. */
+  dropoffAreas?: string[];
+  /** Slug of the same trip in the opposite direction. */
+  reverseSlug?: string;
+}
+
+export interface RouteStage {
+  name: string;
+  /** Direction-neutral description of this point on the route. */
+  detail: string;
 }
 
 /**
@@ -33,27 +47,56 @@ interface CrossBorderRoute {
   border: string;
   /** Where you are dropped off / picked up on the far side of the border. */
   destinations: string;
+  /** Pickup / drop-off areas on the far side of the border. */
+  areas: string[];
+  /** Waypoints from Riyadh to the destination (reversed automatically for the return page). */
+  stages: RouteStage[];
   notes: string[];
   faqs: RouteFAQ[];
 }
 
 const RIYADH = "Riyadh";
 
+const RIYADH_AREAS = [
+  "Olaya & King Fahd Road",
+  "King Abdullah Financial District (KAFD)",
+  "Diplomatic Quarter",
+  "Al Malqa, Hittin & Al Nakheel",
+  "Riyadh hotels and residences",
+  "King Khalid International Airport (RUH)",
+];
+
+const RIYADH_STAGE: RouteStage = {
+  name: "Riyadh",
+  detail: "Collection or drop-off at any home, hotel, office or King Khalid International Airport (RUH).",
+};
+
 function riyadhPair(r: CrossBorderRoute): Route[] {
   const shared = { distance: r.distance, time: r.time, border: r.border, notes: r.notes, faqs: r.faqs };
+  const outboundSlug = `riyadh-to-${r.key}`;
+  const returnSlug = `${r.key}-to-riyadh`;
+  const stages = [RIYADH_STAGE, ...r.stages];
   return [
     {
       ...shared,
       from: RIYADH,
       to: r.place,
-      slug: `riyadh-to-${r.key}`,
+      slug: outboundSlug,
+      reverseSlug: returnSlug,
+      stages,
+      pickupAreas: RIYADH_AREAS,
+      dropoffAreas: r.areas,
       intro: `Private, door-to-door chauffeur service from Riyadh to ${r.place} via the ${r.border} border crossing. Pickup from any Riyadh home, hotel, office or King Khalid International Airport (RUH), with drop-off at ${r.destinations}.`,
     },
     {
       ...shared,
       from: r.place,
       to: RIYADH,
-      slug: `${r.key}-to-riyadh`,
+      slug: returnSlug,
+      reverseSlug: outboundSlug,
+      stages: [...stages].reverse(),
+      pickupAreas: r.areas,
+      dropoffAreas: RIYADH_AREAS,
       intro: `Private, door-to-door chauffeur service from ${r.place} to Riyadh via the ${r.border} border crossing. Pickup from ${r.destinations}, with drop-off at any Riyadh home, hotel, office or King Khalid International Airport (RUH).`,
     },
   ];
@@ -66,6 +109,13 @@ export const crossBorderRoutes: Route[] = [
   ...riyadhPair({
     place: "Bahrain",
     key: "bahrain",
+    areas: ["Manama & Bahrain Bay","Seef & Sanabis","Juffair & Adliya","Amwaj Islands & Muharraq","Bahrain hotels and residences","Bahrain International Airport (BAH)"],
+    stages: [
+      { name: "Riyadh–Dammam Highway", detail: "The main east–west highway between the capital and the Eastern Province, with fuel stations and rest areas along the way." },
+      { name: "Dammam & Al Khobar", detail: "Roughly four hours from Riyadh and the usual place for a rest, prayer or meal stop before the causeway." },
+      { name: "King Fahd Causeway border", detail: "Saudi and Bahraini passport and customs checks both take place on the island in the middle of the 25 km causeway." },
+      { name: "Bahrain", detail: "Around 20–30 minutes from the causeway to Manama, Seef, Juffair or Bahrain International Airport (BAH)." },
+    ],
     distance: "500 km",
     time: "5 hours",
     border: "King Fahd Causeway",
@@ -94,6 +144,13 @@ export const crossBorderRoutes: Route[] = [
   ...riyadhPair({
     place: "Doha",
     key: "doha",
+    areas: ["West Bay & Corniche","The Pearl-Qatar","Lusail","Msheireb & Souq Waqif","Doha hotels and residences","Hamad International Airport (DOH)"],
+    stages: [
+      { name: "Al Hofuf (Al Ahsa)", detail: "The main town on the way and the usual halfway stop for rest, prayer and meals." },
+      { name: "Salwa border (Saudi Arabia)", detail: "Saudi exit or entry formalities at the Salwa border post." },
+      { name: "Abu Samra border (Qatar)", detail: "Qatari entry or exit formalities on the other side of the crossing." },
+      { name: "Doha", detail: "Roughly an hour from Abu Samra to West Bay, The Pearl, Lusail or Hamad International Airport (DOH)." },
+    ],
     distance: "600 km",
     time: "6 hours",
     border: "Salwa – Abu Samra",
@@ -122,6 +179,14 @@ export const crossBorderRoutes: Route[] = [
   ...riyadhPair({
     place: "Dubai",
     key: "dubai",
+    areas: ["Downtown Dubai & Business Bay","Dubai Marina & JBR","Palm Jumeirah","Deira & Bur Dubai","Dubai hotels and residences","Dubai International (DXB) & Al Maktoum (DWC) airports"],
+    stages: [
+      { name: "Eastern Province", detail: "A long highway stretch southeast across the Kingdom, with planned rest and prayer stops." },
+      { name: "Al Batha border (Saudi Arabia)", detail: "Saudi exit or entry formalities at the Al Batha border post." },
+      { name: "Ghuwaifat border (UAE)", detail: "UAE entry or exit formalities on the other side of the crossing." },
+      { name: "E11 coastal highway via Abu Dhabi", detail: "A long coastal drive through the emirate of Abu Dhabi — a good place for a final break." },
+      { name: "Dubai", detail: "Drop-off or collection anywhere in Dubai, including DXB and DWC airports." },
+    ],
     distance: "1,000 km",
     time: "10 hours",
     border: "Al Batha – Ghuwaifat",
@@ -150,6 +215,14 @@ export const crossBorderRoutes: Route[] = [
   ...riyadhPair({
     place: "Abu Dhabi",
     key: "abu-dhabi",
+    areas: ["Abu Dhabi Corniche & Al Maryah Island","Yas Island","Saadiyat Island","Khalifa City & Mohammed Bin Zayed City","Abu Dhabi hotels and residences","Zayed International Airport (AUH)"],
+    stages: [
+      { name: "Eastern Province", detail: "A long highway stretch southeast across the Kingdom, with planned rest and prayer stops." },
+      { name: "Al Batha border (Saudi Arabia)", detail: "Saudi exit or entry formalities at the Al Batha border post." },
+      { name: "Ghuwaifat border (UAE)", detail: "UAE entry or exit formalities on the other side of the crossing." },
+      { name: "E11 coastal highway", detail: "A straight coastal drive between the border and the capital of the UAE." },
+      { name: "Abu Dhabi", detail: "Drop-off or collection anywhere in Abu Dhabi, including Zayed International Airport (AUH)." },
+    ],
     distance: "950 km",
     time: "9 hours",
     border: "Al Batha – Ghuwaifat",
@@ -178,6 +251,13 @@ export const crossBorderRoutes: Route[] = [
   ...riyadhPair({
     place: "Kuwait City",
     key: "kuwait",
+    areas: ["Kuwait City & Sharq","Salmiya & Hawalli","Mangaf & Fintas","Kuwait hotels and residences","Kuwait International Airport (KWI)"],
+    stages: [
+      { name: "Hafar Al Batin or Dammam", detail: "The rest-stop town depends on the crossing: Hafar Al Batin on the inland route, Dammam on the coastal route." },
+      { name: "Saudi border post", detail: "Saudi exit or entry formalities at Al Ruqi (inland) or Al Khafji (coastal)." },
+      { name: "Kuwaiti border post", detail: "Kuwaiti entry or exit formalities at Al Salmi (inland) or Al Nuwaiseeb (coastal)." },
+      { name: "Kuwait City", detail: "Roughly an hour and a half from the border to central Kuwait City, Salmiya or Kuwait International Airport (KWI)." },
+    ],
     distance: "700–800 km",
     time: "7–8 hours",
     border: "Al Ruqi – Al Salmi or Al Khafji – Al Nuwaiseeb",
@@ -206,6 +286,14 @@ export const crossBorderRoutes: Route[] = [
   ...riyadhPair({
     place: "Jordan",
     key: "jordan",
+    areas: ["Amman — Abdali, Jabal Amman & Sweifieh","Dead Sea hotels","Madaba","Jordan hotels and residences","Queen Alia International Airport (AMM)"],
+    stages: [
+      { name: "Northern Saudi Arabia", detail: "A long northbound highway journey; many travellers break it with an overnight stop." },
+      { name: "Al Qurayyat", detail: "The last Saudi town before the border and a natural place to rest." },
+      { name: "Al Haditha border (Saudi Arabia)", detail: "Saudi exit or entry formalities at the Al Haditha border post." },
+      { name: "Al Omari border (Jordan)", detail: "Jordanian entry or exit formalities, including visa on arrival for eligible nationalities." },
+      { name: "Amman", detail: "Roughly 1.5–2 hours from Al Omari to Amman, the Dead Sea or Queen Alia International Airport (AMM)." },
+    ],
     distance: "1,400 km",
     time: "14–15 hours",
     border: "Al Haditha – Al Omari",

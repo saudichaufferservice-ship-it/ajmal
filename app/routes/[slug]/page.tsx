@@ -11,6 +11,8 @@ import ExecutiveSummary from '@/components/ExecutiveSummary';
 import FreshnessBadge from '@/components/FreshnessBadge';
 import ServiceClustering from '@/components/ServiceClustering';
 import ContentStructureTOC from '@/components/ContentStructureTOC';
+import CrossBorderGuide from '@/components/CrossBorderGuide';
+import { allRouteFaqs } from '@/data/routeGuide';
 
 export async function generateStaticParams() {
   return routes.map((route) => ({
@@ -25,10 +27,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!route) return {};
 
   return {
-    title: `Chauffeur Service from ${route.from} to ${route.to}`,
+    title: `${route.from} to ${route.to} Car with Driver`,
     description: route.border
-      ? `Private chauffeur from ${route.from} to ${route.to} via the ${route.border} border. Door-to-door GMC SUV transfer, about ${route.distance} and ${route.time} plus border time. Get a quote on WhatsApp.`
-      : `Book a professional chauffeur transfer from ${route.from} to ${route.to}. Reliable GMC SUV transport with a journey time of approx ${route.time}.`,
+      ? `Private car with driver from ${route.from} to ${route.to} via the ${route.border} border. Door-to-door chauffeur in a GMC SUV or luxury car, about ${route.distance} and ${route.time} plus border time. Get a quote on WhatsApp.`
+      : `Book a private car with driver from ${route.from} to ${route.to}. Professional chauffeur, door-to-door GMC SUV transfer, about ${route.distance} and ${route.time}. Get a quote on WhatsApp.`,
     alternates: {
       canonical: `/routes/${route.slug}/`,
     },
@@ -43,12 +45,14 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
     notFound();
   }
 
+  const faqs = allRouteFaqs(route);
+
   return (
     <>
       <Schema 
         type="Service"
         data={{
-          name: `Chauffeur Transfer ${route.from} to ${route.to}`,
+          name: `${route.from} to ${route.to} Car with Driver`,
           serviceType: "Chauffeur Transfer",
           description: `Professional inter-city chauffeur service from ${route.from} to ${route.to}.`,
           areaServed: [
@@ -60,11 +64,11 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         }}
       />
 
-      {route.faqs && (
+      {faqs.length > 0 && (
         <Schema
           type="FAQPage"
           data={{
-            mainEntity: route.faqs.map(f => ({
+            mainEntity: faqs.map(f => ({
               "@type": "Question",
               name: f.question,
               acceptedAnswer: { "@type": "Answer", text: f.answer }
@@ -94,7 +98,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               {
                 "@type": "ListItem",
                 "position": 3,
-                "name": `${route.from} to ${route.to}`,
+                "name": `${route.from} to ${route.to} Car with Driver`,
                 "item": `https://saudichauffeurservice.com/routes/${route.slug}/`
               }
             ]
@@ -118,7 +122,8 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               <FreshnessBadge />
 
               <h1 className="text-[32px] font-normal leading-tight text-black uppercase md:capitalize">
-                Chauffeur Service from {route.from} to {route.to}
+                {route.from} to {route.to} Car with Driver
+                <span className="block text-lg md:text-xl text-gray-500 normal-case mt-2">Private chauffeur service, door to door</span>
               </h1>
 
               <ExecutiveSummary 
@@ -132,7 +137,14 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                   { id: "overview", title: `Route Overview & Details` },
                   { id: "included", title: `What's Included in Your Trip` },
                   { id: "fleet", title: route.notes ? `Route Guide: ${route.from} to ${route.to}` : `Premium Intercity Fleet` },
-                  ...(route.faqs ? [{ id: "faq", title: `${route.from} to ${route.to}: FAQs` }] : [])
+                  ...(route.border ? [
+                    { id: "vehicles", title: "Choose Your Vehicle" },
+                    { id: "road", title: `${route.from} to ${route.to} by Road` },
+                    { id: "border", title: `Crossing the ${route.border} Border` },
+                    { id: "areas", title: "Pickup & Drop-off Areas" },
+                    { id: "booking", title: "How to Book & Get a Quote" },
+                  ] : []),
+                  ...(faqs.length > 0 ? [{ id: "faq", title: `${route.from} to ${route.to}: FAQs` }] : [])
                 ]}
               />
 
@@ -166,7 +178,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                 <Link href="#book" className="w-full sm:w-auto px-10 py-5 bg-[#C49A6C] text-white font-bold rounded-xl hover:bg-black transition-all shadow-lg active:scale-95 text-center uppercase tracking-widest">
                   Get a Quote in 2 Minutes
                 </Link>
-                <Link href={`https://wa.me/966549100151?text=${encodeURIComponent(`Hello! I would like a quote for a chauffeur from ${route.from} to ${route.to}.`)}`} className="w-full sm:w-auto px-10 py-5 bg-white border-2 border-black text-black font-bold rounded-xl hover:bg-black hover:text-white transition-all flex items-center justify-center">
+                <Link href={`https://wa.me/966549100151?text=${encodeURIComponent(`Hello! I would like a quote for a car with driver from ${route.from} to ${route.to}.`)}`} className="w-full sm:w-auto px-10 py-5 bg-white border-2 border-black text-black font-bold rounded-xl hover:bg-black hover:text-white transition-all flex items-center justify-center">
                   <WhatsAppIcon size={20} className="mr-3 text-[#25D366]" />
                   Book on WhatsApp Now
                 </Link>
@@ -261,7 +273,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                   </p>
                 </div>
               </div>
-              <Link href={`https://wa.me/966549100151?text=${encodeURIComponent(`Hello! I would like a quote for a chauffeur from ${route.from} to ${route.to}.`)}`} className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-bold rounded-xl hover:bg-gold-accent transition-all ring-offset-2 hover:ring-2 ring-gold-accent" rel="nofollow">
+              <Link href={`https://wa.me/966549100151?text=${encodeURIComponent(`Hello! I would like a quote for a car with driver from ${route.from} to ${route.to}.`)}`} className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-bold rounded-xl hover:bg-gold-accent transition-all ring-offset-2 hover:ring-2 ring-gold-accent" rel="nofollow">
                 <WhatsAppIcon size={20} />
                 Book Your Ride to {route.to} Now
               </Link>
@@ -270,12 +282,14 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         </div>
       </section>
 
-      {route.faqs && (
+      {route.border && <CrossBorderGuide route={route} />}
+
+      {faqs.length > 0 && (
         <section id="faq" className="py-24 bg-white border-t border-gray-100">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-[32px] font-normal mb-10 text-center">{route.from} to {route.to} Chauffeur: FAQs</h2>
+            <h2 className="text-[32px] font-normal mb-10 text-center">{route.from} to {route.to} Car with Driver: FAQs</h2>
             <div className="space-y-4">
-              {route.faqs.map((faq, i) => (
+              {faqs.map((faq, i) => (
                 <details key={i} className="group bg-gray-50 rounded-2xl p-6 open:bg-white open:shadow-lg open:border open:border-gold-light transition-all" open={i === 0}>
                   <summary className="cursor-pointer list-none flex justify-between items-start gap-4 font-bold text-lg text-slate-900">
                     {faq.question}
@@ -295,7 +309,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           <p className="text-gray-500 text-lg mb-12">
             Experience the comfort and reliability of our professional chauffeur service from {route.from} to {route.to} today.
           </p>
-          <Link href={`https://wa.me/966549100151?text=${encodeURIComponent(`Hello! I would like a quote for a chauffeur from ${route.from} to ${route.to}.`)}`} className="px-10 py-5 bg-gold-accent text-white font-bold rounded-xl hover:bg-black transition-all flex items-center justify-center w-full sm:w-auto mx-auto shadow-2xl" rel="nofollow">
+          <Link href={`https://wa.me/966549100151?text=${encodeURIComponent(`Hello! I would like a quote for a car with driver from ${route.from} to ${route.to}.`)}`} className="px-10 py-5 bg-gold-accent text-white font-bold rounded-xl hover:bg-black transition-all flex items-center justify-center w-full sm:w-auto mx-auto shadow-2xl" rel="nofollow">
             <WhatsAppIcon className="mr-3" />
             Instant WhatsApp Booking
           </Link>
