@@ -7,6 +7,10 @@ import Schema from '@/components/Schema';
 import FAQList from '@/components/FAQList';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { arRoutes } from '@/data/ar/routes';
+import ArSeasonalHighlights from '@/components/ar/ArSeasonalHighlights';
+
+/** Rebuild daily so the holiday strip stays current. */
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: { absolute: 'سائق خاص من الرياض إلى دبي وقطر والبحرين | توصيل بين دول الخليج' },
@@ -57,6 +61,8 @@ export default function ArabicHome() {
           </div>
         </div>
       </section>
+
+      <ArSeasonalHighlights />
 
       {/* Routes */}
       <section id="routes" className="py-20 bg-white">

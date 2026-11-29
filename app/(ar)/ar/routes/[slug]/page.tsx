@@ -9,6 +9,7 @@ import FAQList from '@/components/FAQList';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { arRoutes, findArRoute, arGeneralFaqs } from '@/data/ar/routes';
 import { bookableVehicles } from '@/components/VehicleChoice';
+import ArSeasonalTrips from '@/components/ar/ArSeasonalTrips';
 
 const SITE = 'https://saudichauffeurservice.com';
 
@@ -17,6 +18,9 @@ const CATEGORY_AR: Record<string, string> = {
   'Executive Sedan': 'سيدان تنفيذي', 'Luxury Sedan': 'سيدان فاخر', 'Premium Sedan': 'سيدان مميز',
   'Luxury Van': 'فان فاخر', 'VIP Minibus': 'ميني باص VIP',
 };
+
+/** Rebuild daily so seasonal sections appear and expire on schedule. */
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   return arRoutes.map(r => ({ slug: r.slug }));
@@ -117,6 +121,8 @@ export default async function ArabicRoutePage({ params }: { params: Promise<{ sl
           </div>
         </div>
       </section>
+
+      <ArSeasonalTrips route={r} />
 
       {/* Route guide */}
       <section className="py-20 bg-gray-50">
