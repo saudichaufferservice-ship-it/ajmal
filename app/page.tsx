@@ -358,7 +358,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="text-center mb-10">
             <h2 className="text-2xl font-black text-slate-900">Available Across the Kingdom</h2>
-            <p className="text-slate-400 text-sm mt-2">Click your city to see routes and pricing.</p>
+            <p className="text-slate-400 text-sm mt-2">Click your city to see our routes and services.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
             {cities.map((city) => (

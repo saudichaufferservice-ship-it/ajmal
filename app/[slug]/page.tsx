@@ -2,6 +2,23 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import { cities } from '@/data/cities';
 import { services } from '@/data/services';
+import { routes, crossBorderRoutes } from '@/data/routes';
+
+/** Cross-border route pages to link from each border-crossing service page. */
+const BORDER_SERVICE_PLACES: Record<string, string[] | 'all'> = {
+  'saudi-border-crossing-transport': 'all',
+  'uae-border-crossing-transport': ['Dubai', 'Abu Dhabi'],
+  'kuwait-border-crossing-transport': ['Kuwait City'],
+  'bahrain-border-crossing-transport': ['Bahrain'],
+  'qatar-border-crossing-transport': ['Doha'],
+};
+
+function crossBorderRoutesFor(serviceSlug: string) {
+  const places = BORDER_SERVICE_PLACES[serviceSlug];
+  if (!places) return [];
+  if (places === 'all') return crossBorderRoutes;
+  return crossBorderRoutes.filter(r => places.includes(r.from) || places.includes(r.to));
+}
 import BookingForm from '@/components/BookingForm';
 import { Plane, Building2, Clock, ShieldCheck, Map, Shield, Users, Snowflake } from 'lucide-react';
 import Link from 'next/link';
@@ -176,7 +193,17 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
             url: `/${s.slug}/`
           }))}
         />
-        
+
+        {(() => {
+          const cityRoutes = routes.filter(r => r.from === city.name || r.to === city.name);
+          return cityRoutes.length > 0 && (
+            <ServiceClustering
+              title={`Chauffeur Routes from & to ${city.name}`}
+              items={cityRoutes.map(r => ({ name: `${r.from} to ${r.to} Chauffeur`, url: `/routes/${r.slug}/` }))}
+            />
+          );
+        })()}
+
         <TrustSignals />
         <KnowledgeBlock 
           heading={`Regional Logistics Insight: ${city.name}`}
@@ -295,6 +322,16 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
             url: `/${c.slug}-chauffeur-service/`
           }))}
         />
+
+        {(() => {
+          const borderRoutes = crossBorderRoutesFor(service.slug);
+          return borderRoutes.length > 0 && (
+            <ServiceClustering
+              title="Riyadh Cross-Border Chauffeur Routes"
+              items={borderRoutes.map(r => ({ name: `${r.from} to ${r.to} Chauffeur`, url: `/routes/${r.slug}/` }))}
+            />
+          );
+        })()}
       </>
     );
   }
