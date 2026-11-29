@@ -44,7 +44,8 @@ interface CrossBorderRoute {
   key: string;
   distance: string;
   time: string;
-  border: string;
+  /** Border crossing; omit for domestic routes inside Saudi Arabia. */
+  border?: string;
   /** Where you are dropped off / picked up on the far side of the border. */
   destinations: string;
   /** Pickup / drop-off areas on the far side of the border. */
@@ -86,7 +87,7 @@ function riyadhPair(r: CrossBorderRoute): Route[] {
       stages,
       pickupAreas: RIYADH_AREAS,
       dropoffAreas: r.areas,
-      intro: `Private, door-to-door chauffeur service from Riyadh to ${r.place} via the ${r.border} border crossing. Pickup from any Riyadh home, hotel, office or King Khalid International Airport (RUH), with drop-off at ${r.destinations}.`,
+      intro: `Private, door-to-door car with driver from Riyadh to ${r.place}${r.border ? ` via the ${r.border} border crossing` : ''}. Pickup from any Riyadh home, hotel, office or King Khalid International Airport (RUH), with drop-off at ${r.destinations}.`,
     },
     {
       ...shared,
@@ -97,7 +98,7 @@ function riyadhPair(r: CrossBorderRoute): Route[] {
       stages: [...stages].reverse(),
       pickupAreas: r.areas,
       dropoffAreas: RIYADH_AREAS,
-      intro: `Private, door-to-door chauffeur service from ${r.place} to Riyadh via the ${r.border} border crossing. Pickup from ${r.destinations}, with drop-off at any Riyadh home, hotel, office or King Khalid International Airport (RUH).`,
+      intro: `Private, door-to-door car with driver from ${r.place} to Riyadh${r.border ? ` via the ${r.border} border crossing` : ''}. Pickup from ${r.destinations}, with drop-off at any Riyadh home, hotel, office or King Khalid International Airport (RUH).`,
     },
   ];
 }
@@ -142,7 +143,7 @@ export const crossBorderRoutes: Route[] = [
     ],
   }),
   ...riyadhPair({
-    place: "Doha",
+    place: "Doha, Qatar",
     key: "doha",
     areas: ["West Bay & Corniche","The Pearl-Qatar","Lusail","Msheireb & Souq Waqif","Doha hotels and residences","Hamad International Airport (DOH)"],
     stages: [
@@ -321,12 +322,88 @@ export const crossBorderRoutes: Route[] = [
   }),
 ];
 
+/** Riyadh ⇄ major Saudi cities (no border). */
+export const domesticRoutes: Route[] = [
+  ...riyadhPair({
+    place: "Al Khobar",
+    key: "khobar",
+    distance: "420 km",
+    time: "4 hours",
+    destinations: "any address in Al Khobar, Dhahran or Dammam, including King Fahd International Airport (DMM)",
+    areas: ["Al Khobar Corniche & Al Rakah", "Al Olaya & Al Aqrabiyah (Khobar)", "Dhahran, Saudi Aramco & KFUPM", "Dammam city centre", "Half Moon Bay", "King Fahd International Airport (DMM)"],
+    stages: [
+      { name: "Riyadh–Dammam Highway", detail: "A fast, straight desert highway (Highway 40) with fuel stations and rest areas along the way." },
+      { name: "Midway rest stop", detail: "A short break for coffee, prayer or a stretch, roughly two hours into the drive." },
+      { name: "Dammam & Dhahran", detail: "The highway reaches the Eastern Province's twin hubs — handy for drop-offs at Saudi Aramco, KFUPM or Dammam offices." },
+      { name: "Al Khobar", detail: "Drop-off or collection anywhere in Al Khobar, from the Corniche and Al Rakah to Half Moon Bay." },
+    ],
+    notes: [
+      "The drive runs almost entirely on the Riyadh–Dammam highway, one of the Kingdom's busiest business corridors.",
+      "Compared with the train, a car with driver takes you door to door — no transfer between the station in Dammam and your address in Al Khobar.",
+      "Ideal for day trips: leave Riyadh early, attend meetings in Al Khobar or Dhahran, and be back the same evening.",
+      "Traffic builds on Thursday afternoons heading east and on Saturday evenings heading back to Riyadh, so plan around these times if you can.",
+    ],
+    faqs: [
+      {
+        question: "How long is the drive from Riyadh to Al Khobar?",
+        answer: "About 4 hours for roughly 420 km on the Riyadh–Dammam highway, depending on traffic and stops.",
+      },
+      {
+        question: "Is a car with driver better than the train from Riyadh to Dammam?",
+        answer: "The train is quick, but it stops in Dammam. A car with driver collects you from your door in Riyadh and drops you at your exact address in Al Khobar, with no station transfers or luggage handling — and you can leave whenever you like.",
+      },
+      {
+        question: "Can I do a same-day return trip between Riyadh and Al Khobar?",
+        answer: "Yes. Many business travellers book a same-day return: we drive you to Al Khobar or Dhahran, wait or return for you after your meetings, and bring you back to Riyadh.",
+      },
+    ],
+  }),
+  ...riyadhPair({
+    place: "Jeddah",
+    key: "jeddah",
+    distance: "950 km",
+    time: "9–10 hours",
+    destinations: "any address in Jeddah, including the Corniche, Al Balad, Obhur and King Abdulaziz International Airport (JED)",
+    areas: ["Jeddah Corniche & Al Hamra", "Al Balad (historic Jeddah)", "Al Rawdah & Al Zahra", "Obhur", "Jeddah hotels and residences", "King Abdulaziz International Airport (JED)"],
+    stages: [
+      { name: "Highway 40 westbound", detail: "The long cross-country highway linking Riyadh with the west of the Kingdom, with service stations along the way." },
+      { name: "Najd and central Saudi Arabia", detail: "Several hours of open desert highway, with planned rest and prayer stops." },
+      { name: "Taif region", detail: "The road approaches the Hejaz mountains near Taif — a natural place for a longer break." },
+      { name: "Makkah bypass", detail: "The highway passes Makkah. We can stop in Makkah for Umrah on request (Muslims only); otherwise we take the bypass towards Jeddah." },
+      { name: "Jeddah", detail: "Drop-off or collection anywhere in Jeddah, from the Corniche and Al Balad to King Abdulaziz International Airport (JED)." },
+    ],
+    notes: [
+      "This is a full-day drive across the Kingdom, from the Najd plateau to the Red Sea coast.",
+      "Many travellers combine the journey with Umrah: we can include a stop in Makkah on the way (Muslim passengers only).",
+      "A car with driver is ideal if you are moving with lots of luggage, travelling as a family, or want to stop in Taif or Makkah on the way.",
+      "We plan regular rest, prayer and meal stops, and an overnight break can be arranged on request.",
+    ],
+    faqs: [
+      {
+        question: "How long is the drive from Riyadh to Jeddah?",
+        answer: "About 9–10 hours of driving for roughly 950 km, plus rest and prayer stops along the way.",
+      },
+      {
+        question: "Can we stop in Makkah for Umrah on the way to Jeddah?",
+        answer: "Yes. Muslim passengers can add a stop in Makkah for Umrah; tell us when you book so we can plan the timing. Non-Muslim passengers travel via the Makkah bypass.",
+      },
+      {
+        question: "Why take a car with driver instead of flying from Riyadh to Jeddah?",
+        answer: "Flying is faster for a single traveller with little luggage. A car with driver suits families, groups and travellers with lots of luggage, and lets you stop in Taif or Makkah on the way — door to door, without airport queues.",
+      },
+    ],
+  }),
+];
+
 export const routes: Route[] = [
   { from: "Jeddah", to: "Makkah", slug: "jeddah-to-makkah", distance: "95 km", time: "1.5 hours" },
   { from: "Makkah", to: "Madinah", slug: "makkah-to-madinah", distance: "450 km", time: "4.5 hours" },
   { from: "Riyadh", to: "Dammam", slug: "riyadh-to-dammam", distance: "400 km", time: "4 hours" },
   { from: "Jeddah", to: "Madinah", slug: "jeddah-to-madinah", distance: "415 km", time: "4.5 hours" },
   { from: "Dammam", to: "Khobar", slug: "dammam-to-khobar", distance: "25 km", time: "0.5 hours" },
+
+  // Riyadh ⇄ Al Khobar / Jeddah
+  ...domesticRoutes,
 
   // Riyadh ⇄ GCC & Jordan cross-border routes
   ...crossBorderRoutes,

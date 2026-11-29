@@ -1,24 +1,22 @@
 import { routes, type Route, type RouteFAQ } from '@/data/routes';
 import { vehicles } from '@/data/fleet';
 
-/** Vehicles offered on long-distance cross-border trips (excludes coaches and vehicles without photos). */
-export const crossBorderVehicles = vehicles.filter(v => v.image && v.passengers <= 14);
-
 export function reverseRoute(route: Route): Route | undefined {
   return route.reverseSlug ? routes.find(r => r.slug === route.reverseSlug) : undefined;
 }
 
 /**
- * Questions every cross-border traveller asks, worded for the specific route.
+ * Questions every long-distance traveller asks, worded for the specific route
+ * (border-specific wording only appears on cross-border routes).
  * Combined with the route's own FAQs on the page and in FAQPage structured data.
  */
-export function generalCrossBorderFaqs(route: Route): RouteFAQ[] {
+export function generalRouteFaqs(route: Route): RouteFAQ[] {
   const yukon = vehicles.find(v => v.slug === 'gmc-yukon-xl');
   const sprinter = vehicles.find(v => v.slug === 'mercedes-sprinter');
-  return [
+  const faqs: RouteFAQ[] = [
     {
       question: `Will the same car and chauffeur take me all the way from ${route.from} to ${route.to}?`,
-      answer: `Yes. This is a private, door-to-door transfer: your chauffeur collects you in ${route.from}, drives you through the ${route.border} border and drops you at your address in ${route.to}, without changing vehicles.`,
+      answer: `Yes. This is a private, door-to-door transfer: your chauffeur collects you in ${route.from}, drives you${route.border ? ` through the ${route.border} border` : ''} and drops you at your address in ${route.to}, without changing vehicles.`,
     },
     {
       question: `How much luggage can I bring?`,
@@ -26,7 +24,7 @@ export function generalCrossBorderFaqs(route: Route): RouteFAQ[] {
     },
     {
       question: `Can children travel on this route?`,
-      answer: `Yes. Please share the number and ages of children when you book so we can plan suitable seating, ask about child seats, and schedule extra rest stops on the long drive. Every child also needs their own passport and entry documents.`,
+      answer: `Yes. Please share the number and ages of children when you book so we can plan suitable seating, ask about child seats, and schedule extra rest stops on the long drive.${route.border ? ' Every child also needs their own passport and entry documents.' : ''}`,
     },
     {
       question: `Are rest and prayer stops included?`,
@@ -42,16 +40,17 @@ export function generalCrossBorderFaqs(route: Route): RouteFAQ[] {
     },
     {
       question: `Can you collect me from the airport?`,
-      answer: `Yes. We can meet you at arrivals and drive you straight across the border. Share your flight number and we will track your arrival.`,
+      answer: `Yes. We can meet you at arrivals and drive you straight to ${route.to}. Share your flight number and we will track your arrival.`,
     },
     {
       question: `How far in advance should I book?`,
-      answer: `As early as you can, ideally a few days ahead, and earlier still for weekends, Eid and other public holidays when border traffic is heavy. For last-minute trips, message us on WhatsApp to check availability.`,
+      answer: `As early as you can, ideally a few days ahead, and earlier still for weekends, Eid and other public holidays${route.border ? ' when border traffic is heavy' : ''}. For last-minute trips, message us on WhatsApp to check availability.`,
     },
   ];
+  return faqs;
 }
 
 /** Route-specific FAQs first, then the general cross-border questions. */
 export function allRouteFaqs(route: Route): RouteFAQ[] {
-  return [...(route.faqs ?? []), ...(route.border ? generalCrossBorderFaqs(route) : [])];
+  return [...(route.faqs ?? []), ...(route.stages ? generalRouteFaqs(route) : [])];
 }

@@ -10,12 +10,13 @@ import HomeFAQ from '@/components/HomeFAQ';
 import TrustSignals from '@/components/TrustSignals';
 import AuthorAuthority from '@/components/AuthorAuthority';
 import { services } from '@/data/services';
+import PopularRoutes from '@/components/PopularRoutes';
 
 import HeroSlider from '@/components/HeroSlider';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Saudi Chauffeur Service | Premium GMC Fleet Across KSA' },
-  description: 'Professional GMC chauffeur service across Saudi Arabia. Airport transfers, Hajj & Umrah transport, city-to-city travel, and GCC border crossing. Book via WhatsApp.',
+  title: { absolute: 'Chauffeur Service Riyadh & Car with Driver Saudi Arabia' },
+  description: 'Private chauffeur & car with driver in Riyadh and Al Khobar: airport transfers, hourly hire and trips to Dubai, Qatar, Bahrain & Jeddah. Quote in 2 min.',
   alternates: { canonical: '/' },
 };
 
@@ -44,9 +45,9 @@ export default function Home() {
 
               {/* Main headline */}
               <h1 className="text-[32px] md:text-[56px] font-normal text-white leading-tight mb-6 md:mb-8 text-balance">
-                Executive<br />
-                <span className="text-[#C49A6C]">Ground Transport</span><br />
-                Across Saudi Arabia.
+                Chauffeur Service<br />
+                <span className="text-[#C49A6C]">&amp; Car with Driver</span><br />
+                in Riyadh &amp; Across Saudi Arabia.
               </h1>
 
               {/* Sub-headline */}
@@ -350,6 +351,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <PopularRoutes />
 
       {/* ═══════════════════════════════════════════
           CITIES

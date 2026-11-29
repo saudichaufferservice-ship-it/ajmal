@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-gold-accent/5 rounded-full blur-[100px]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-24">
           {/* Brand & Mission */}
           <div className="space-y-10">
             <Link href="/" className="flex flex-col group">
@@ -67,10 +67,36 @@ export default function Footer() {
             <ul className="space-y-4">
               {[
                 { name: 'Riyadh Chauffeur', href: '/riyadh-chauffeur-service/' },
+                { name: 'Hourly Chauffeur Riyadh', href: '/hourly-chauffeur-riyadh/' },
+                { name: 'Riyadh Airport Transfer', href: '/airport-transfer/riyadh-airport/' },
+                { name: 'Al Khobar Chauffeur', href: '/khobar-chauffeur-service/' },
+                { name: 'Hourly Chauffeur Khobar', href: '/hourly-chauffeur-khobar/' },
+                { name: 'Dammam Airport Transfer', href: '/airport-transfer/dammam-airport/' },
                 { name: 'Jeddah Chauffeur', href: '/jeddah-chauffeur-service/' },
-                { name: 'Makkah Chauffeur', href: '/makkah-chauffeur-service/' },
-                { name: 'Dammam Chauffeur', href: '/dammam-chauffeur-service/' },
-                { name: 'Medina Chauffeur', href: '/medina-chauffeur-service/' }
+                { name: 'Madinah Chauffeur', href: '/madinah-chauffeur-service/' }
+              ].map((link) => (
+                <li key={link.name}>
+                  <Link href={link.href} className="text-slate-400 hover:text-white transition-colors text-sm font-light flex items-center group">
+                    <ChevronRight size={14} className="mr-2 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all text-gold-accent" />
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Top Routes */}
+          <div className="space-y-8">
+            <h4 className="text-xs font-bold tracking-[0.3em] uppercase text-gold-accent">Top Routes</h4>
+            <ul className="space-y-4">
+              {[
+                { name: 'Riyadh to Dubai', href: '/routes/riyadh-to-dubai/' },
+                { name: 'Riyadh to Qatar (Doha)', href: '/routes/riyadh-to-doha/' },
+                { name: 'Riyadh to Bahrain', href: '/routes/riyadh-to-bahrain/' },
+                { name: 'Riyadh to Khobar', href: '/routes/riyadh-to-khobar/' },
+                { name: 'Riyadh to Jeddah', href: '/routes/riyadh-to-jeddah/' },
+                { name: 'Dubai to Riyadh', href: '/routes/dubai-to-riyadh/' },
+                { name: 'Khobar to Riyadh', href: '/routes/khobar-to-riyadh/' }
               ].map((link) => (
                 <li key={link.name}>
                   <Link href={link.href} className="text-slate-400 hover:text-white transition-colors text-sm font-light flex items-center group">
@@ -109,7 +135,7 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-8">
              <Link href="/privacy-policy/" className="text-slate-500 hover:text-white text-[10px] font-bold tracking-widest uppercase transition-colors">Privacy Policy</Link>
-             <Link href="/terms-conditions/" className="text-slate-500 hover:text-white text-[10px] font-bold tracking-widest uppercase transition-colors">Terms of Service</Link>
+             <Link href="/terms-and-conditions/" className="text-slate-500 hover:text-white text-[10px] font-bold tracking-widest uppercase transition-colors">Terms of Service</Link>
              <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-primary" />
                 <span className="text-[10px] font-bold tracking-[0.2em] text-white uppercase">Licensed Protocol</span>

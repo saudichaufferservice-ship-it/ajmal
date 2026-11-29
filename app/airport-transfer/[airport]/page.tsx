@@ -6,8 +6,8 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 import Link from 'next/link';
 import Schema from '@/components/Schema';
 import { notFound } from 'next/navigation';
-
 import KnowledgeBlock from '@/components/KnowledgeBlock';
+import AirportGuide from '@/components/AirportGuide';
 
 export async function generateStaticParams() {
   return airports.map((airport) => ({
@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<{ airport: 
   if (!airport) return {};
 
   return {
-    title: `Airport Transfer at ${airport.name} (${airport.code})`,
-    description: `Book premium GMC chauffeur transfers at ${airport.name}. Professional meet and greet, luggage assistance, and executive protocol for all international and domestic terminals.`,
+    title: airport.seo ? { absolute: airport.seo.title } : `${airport.city} Airport Transfer (${airport.code}) – Car with Driver`,
+    description: airport.seo?.metaDescription ?? `Private airport transfer at ${airport.name} (${airport.code}): meet & greet, flight tracking and a professional chauffeur. WhatsApp quote in 2 min.`,
     alternates: {
       canonical: `/airport-transfer/${airport.slug}/`,
     },
@@ -78,13 +78,12 @@ export default async function AirportPage({ params }: { params: Promise<{ airpor
               </div>
             </div>
 
-            <h1 className="text-[32px] font-normal leading-tight text-white font-heading uppercase">
-              Elite Arrival <br />
-              <span className="text-gold-accent">{airport.name}</span>
+            <h1 className="text-4xl md:text-5xl font-black leading-tight text-white font-heading">
+              {airport.seo?.h1 ?? `${airport.city} Airport Transfer (${airport.code})`}
             </h1>
 
             <p className="text-lg md:text-xl lg:text-2xl text-slate-200 max-w-3xl mx-auto leading-relaxed font-light px-4 sm:px-0">
-               Experience the gold standard of airport transfers. Direct meet and greet, <br className="hidden md:block" /> executive luggage handling, and pristine GMC Yukon XL fleet.
+               {airport.seo?.subtitle ?? `Private car with driver and meet & greet at ${airport.name}, with flight tracking and luggage help.`}
             </p>
 
             <div className="flex justify-center pt-12 sm:pt-20 px-6">
@@ -102,13 +101,15 @@ export default async function AirportPage({ params }: { params: Promise<{ airpor
             <div className="bg-white rounded-none md:rounded-[3rem] shadow-[0_50px_100px_rgba(0,0,0,0.15)] p-5 md:p-14 border-y md:border border-slate-100 overflow-hidden relative">
                <div className="absolute top-0 left-0 w-full h-1 bg-primary" />
                <div className="text-center mb-12">
-                  <h2 className="text-3xl font-black text-slate-900 uppercase tracking-widest font-heading">{airport.code} GROUND PROTOCOL</h2>
+                  <h2 className="text-3xl font-black text-slate-900 uppercase tracking-widest font-heading">Book Your {airport.code} Airport Transfer</h2>
                   <div className="w-16 h-1 bg-gold-accent mx-auto mt-4" />
                </div>
                <BookingForm title={`${airport.code} Airport Transfer`} />
             </div>
          </div>
       </section>
+
+      <AirportGuide airport={airport} />
 
       {/* Terminal Insights Grid */}
       <section className="py-24 bg-white">

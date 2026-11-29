@@ -3,6 +3,9 @@ import Image from 'next/image';
 import { cities } from '@/data/cities';
 import { services } from '@/data/services';
 import { routes, crossBorderRoutes } from '@/data/routes';
+import { localServices, findLocalService, findCityHub } from '@/data/localServices';
+import LocalServicePage from '@/components/LocalServicePage';
+import CityHubSections from '@/components/CityHubSections';
 
 /** Cross-border route pages to link from each border-crossing service page. */
 const BORDER_SERVICE_PLACES: Record<string, string[] | 'all'> = {
@@ -10,7 +13,7 @@ const BORDER_SERVICE_PLACES: Record<string, string[] | 'all'> = {
   'uae-border-crossing-transport': ['Dubai', 'Abu Dhabi'],
   'kuwait-border-crossing-transport': ['Kuwait City'],
   'bahrain-border-crossing-transport': ['Bahrain'],
-  'qatar-border-crossing-transport': ['Doha'],
+  'qatar-border-crossing-transport': ['Doha, Qatar'],
 };
 
 function crossBorderRoutesFor(serviceSlug: string) {
@@ -36,7 +39,8 @@ export async function generateStaticParams() {
   const serviceParams = services.map((service) => ({
     slug: service.slug,
   }));
-  return [...cityParams, ...serviceParams];
+  const localParams = localServices.map((s) => ({ slug: s.slug }));
+  return [...cityParams, ...serviceParams, ...localParams];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -44,9 +48,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const citySlug = slug.replace('-chauffeur-service', '');
   const city = cities.find(c => c.slug === citySlug);
   if (city && slug.endsWith('-chauffeur-service')) {
+    const hub = findCityHub(slug);
     return {
-      title: `Chauffeur Service in ${city.name}`,
-      description: `Book chauffeur transportation in ${city.name} including airport transfers, city travel, tourist rides, and event transportation with professional GMC SUVs.`,
+      title: hub ? { absolute: hub.title } : `Chauffeur Service in ${city.name} – Car with Driver`,
+      description: hub?.metaDescription ?? `Private chauffeur & car with driver in ${city.name}: airport transfers, hourly hire, city rides and intercity trips. Get a WhatsApp quote in 2 minutes.`,
+      alternates: { canonical: `/${slug}/` },
+    };
+  }
+  const local = findLocalService(slug);
+  if (local) {
+    return {
+      title: { absolute: local.title },
+      description: local.metaDescription,
       alternates: { canonical: `/${slug}/` },
     };
   }
@@ -66,6 +79,12 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
   const citySlug = slug.replace('-chauffeur-service', '');
   const city = cities.find(c => c.slug === citySlug && slug.endsWith('-chauffeur-service'));
   const service = services.find(s => s.slug === slug);
+  const local = findLocalService(slug);
+  const hub = city ? findCityHub(slug) : undefined;
+
+  if (local) {
+    return <LocalServicePage service={local} />;
+  }
 
   if (city) {
     return (
@@ -104,14 +123,12 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
                   </div>
                 </div>
 
-                <h1 className="text-[32px] font-normal leading-tight text-white font-heading px-2">
-                  PROTOCOL <br className="hidden md:block" />
-                  <span className="text-gold-accent">EXCELLENCE</span> <br className="hidden md:block" />
-                  IN {city.name.toUpperCase()}
+                <h1 className="text-4xl md:text-5xl font-black leading-tight text-white font-heading px-2">
+                  Chauffeur Service in <span className="text-gold-accent">{hub?.city ?? city.name}</span>
                 </h1>
 
                 <p className="text-lg md:text-xl lg:text-2xl text-slate-200 max-w-3xl mx-auto leading-relaxed font-light px-4 sm:px-0">
-                  Direct ramp access, hotel protocols, and inner-city executive mobility in our signature GMC fleet.
+                  {hub?.subtitle ?? `Private car with driver in ${city.name} for airport transfers, hourly hire and city-to-city trips in our signature GMC fleet.`}
                 </p>
 
                 <div className="flex justify-center pt-12 sm:pt-20 px-6">
@@ -129,13 +146,15 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
               <div className="bg-white rounded-none md:rounded-[2.5rem] shadow-[0_50px_100px_rgba(0,0,0,0.15)] p-5 md:p-12 border-y md:border border-slate-100 overflow-hidden relative">
                 <div className="absolute top-0 left-0 w-full h-1 bg-primary" />
                 <div className="text-center mb-12">
-                   <h2 className="text-3xl font-black text-slate-900 uppercase tracking-widest font-heading">{city.name} Regional Protocol</h2>
+                   <h2 className="text-3xl font-black text-slate-900 uppercase tracking-widest font-heading">Book a Car with Driver in {city.name}</h2>
                    <div className="w-16 h-1 bg-gold-accent mx-auto mt-4" />
                 </div>
                 <BookingForm title={`${city.name} Chauffeur`} />
               </div>
            </div>
         </section>
+
+        {hub && <CityHubSections hub={hub} />}
 
         {/* City Specific Expertise */}
         <section className="py-24 bg-white overflow-hidden">
@@ -195,7 +214,7 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
         />
 
         {(() => {
-          const cityRoutes = routes.filter(r => r.from === city.name || r.to === city.name);
+          const cityRoutes = routes.filter(r => r.from.includes(city.name) || r.to.includes(city.name));
           return cityRoutes.length > 0 && (
             <ServiceClustering
               title={`Chauffeur Routes from & to ${city.name}`}

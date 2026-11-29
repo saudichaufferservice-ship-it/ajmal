@@ -4,66 +4,47 @@ import { airports } from '@/data/airports';
 import { routes } from '@/data/routes';
 import { services } from '@/data/services';
 import { blogPosts } from '@/data/blog';
+import { localServices, cityHubs } from '@/data/localServices';
+
+const BASE_URL = 'https://saudichauffeurservice.com';
+
+/**
+ * Date the site content last changed. Update this when you publish content changes —
+ * a stable date is a more trustworthy signal to Google than "now" on every build.
+ */
+const CONTENT_UPDATED = new Date('2026-11-29');
+
+/** Priority markets: Riyadh ⇄ Dubai / Qatar / Bahrain / Khobar / Jeddah. */
+const PRIORITY_ROUTES = new Set([
+  'riyadh-to-dubai', 'dubai-to-riyadh', 'riyadh-to-doha', 'doha-to-riyadh', 'riyadh-to-bahrain', 'bahrain-to-riyadh',
+  'riyadh-to-khobar', 'khobar-to-riyadh', 'riyadh-to-jeddah', 'jeddah-to-riyadh',
+]);
+const PRIORITY_AIRPORTS = new Set(['riyadh-airport', 'dammam-airport']);
+const PRIORITY_HUBS = new Set(cityHubs.map(h => h.citySlug));
+
+type Entry = MetadataRoute.Sitemap[number];
+const entry = (path: string, priority: number, changeFrequency: Entry['changeFrequency']): Entry => ({
+  url: `${BASE_URL}${path}`,
+  lastModified: CONTENT_UPDATED,
+  changeFrequency,
+  priority,
+});
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://saudichauffeurservice.com';
-
-  const staticPages = [
-    '',
-    '/about/',
-    '/contact/',
-    '/blog/',
-    '/privacy-policy/',
-    '/terms-and-conditions/',
-    '/booking-policy/',
-  ].map((route) => ({
-    url: route === '' ? `${baseUrl}/` : `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: 'daily' as const,
-    priority: route === '' ? 1 : 0.8,
-  }));
-
-  const cityPages = cities.map((city) => ({
-    url: `${baseUrl}/${city.slug}-chauffeur-service/`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.7,
-  }));
-
-  const airportPages = airports.map((airport) => ({
-    url: `${baseUrl}/airport-transfer/${airport.slug}/`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.7,
-  }));
-
-  const routePages = routes.map((route) => ({
-    url: `${baseUrl}/routes/${route.slug}/`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.6,
-  }));
-
-  const servicePages = services.map((service) => ({
-    url: `${baseUrl}/${service.slug}/`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.8,
-  }));
-
-  const blogPages = blogPosts.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}/`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.5,
-  }));
-
   return [
-    ...staticPages,
-    ...cityPages,
-    ...airportPages,
-    ...routePages,
-    ...servicePages,
-    ...blogPages,
+    entry('/', 1, 'weekly'),
+
+    ...cities.map(c => {
+      const slug = `${c.slug}-chauffeur-service`;
+      return entry(`/${slug}/`, PRIORITY_HUBS.has(slug) ? 0.9 : 0.6, 'monthly');
+    }),
+    ...localServices.map(s => entry(`/${s.slug}/`, 0.9, 'monthly')),
+    ...routes.map(r => entry(`/routes/${r.slug}/`, PRIORITY_ROUTES.has(r.slug) ? 0.9 : 0.6, 'monthly')),
+    ...airports.map(a => entry(`/airport-transfer/${a.slug}/`, PRIORITY_AIRPORTS.has(a.slug) ? 0.9 : 0.6, 'monthly')),
+    ...services.map(s => entry(`/${s.slug}/`, 0.7, 'monthly')),
+
+    ...['/about/', '/contact/', '/blog/'].map(p => entry(p, 0.5, 'monthly')),
+    ...blogPosts.map(p => entry(`/blog/${p.slug}/`, 0.5, 'monthly')),
+    ...['/privacy-policy/', '/terms-and-conditions/', '/booking-policy/'].map(p => entry(p, 0.2, 'yearly')),
   ];
 }

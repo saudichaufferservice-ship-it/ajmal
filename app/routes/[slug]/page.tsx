@@ -11,7 +11,7 @@ import ExecutiveSummary from '@/components/ExecutiveSummary';
 import FreshnessBadge from '@/components/FreshnessBadge';
 import ServiceClustering from '@/components/ServiceClustering';
 import ContentStructureTOC from '@/components/ContentStructureTOC';
-import CrossBorderGuide from '@/components/CrossBorderGuide';
+import RouteGuide from '@/components/RouteGuide';
 import { allRouteFaqs } from '@/data/routeGuide';
 
 export async function generateStaticParams() {
@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${route.from} to ${route.to} Car with Driver`,
     description: route.border
-      ? `Private car with driver from ${route.from} to ${route.to} via the ${route.border} border. Door-to-door chauffeur in a GMC SUV or luxury car, about ${route.distance} and ${route.time} plus border time. Get a quote on WhatsApp.`
-      : `Book a private car with driver from ${route.from} to ${route.to}. Professional chauffeur, door-to-door GMC SUV transfer, about ${route.distance} and ${route.time}. Get a quote on WhatsApp.`,
+      ? `Private car with driver from ${route.from} to ${route.to} via the ${route.border} border. Door-to-door chauffeur, ${route.distance}, ${route.time}. WhatsApp quote in 2 min.`
+      : `Private car with driver from ${route.from} to ${route.to}. Door-to-door chauffeur, ${route.distance}, about ${route.time}. Get a WhatsApp quote in 2 minutes.`,
     alternates: {
       canonical: `/routes/${route.slug}/`,
     },
@@ -137,10 +137,10 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                   { id: "overview", title: `Route Overview & Details` },
                   { id: "included", title: `What's Included in Your Trip` },
                   { id: "fleet", title: route.notes ? `Route Guide: ${route.from} to ${route.to}` : `Premium Intercity Fleet` },
-                  ...(route.border ? [
+                  ...(route.stages ? [
                     { id: "vehicles", title: "Choose Your Vehicle" },
                     { id: "road", title: `${route.from} to ${route.to} by Road` },
-                    { id: "border", title: `Crossing the ${route.border} Border` },
+                    ...(route.border ? [{ id: "border", title: `Crossing the ${route.border} Border` }] : []),
                     { id: "areas", title: "Pickup & Drop-off Areas" },
                     { id: "booking", title: "How to Book & Get a Quote" },
                   ] : []),
@@ -282,7 +282,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         </div>
       </section>
 
-      {route.border && <CrossBorderGuide route={route} />}
+      {route.stages && <RouteGuide route={route} />}
 
       {faqs.length > 0 && (
         <section id="faq" className="py-24 bg-white border-t border-gray-100">

@@ -1,9 +1,9 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { Users, Briefcase, MapPin, FileCheck, ShieldCheck, Baby, ClipboardList, Repeat, CheckCircle } from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import type { Route } from '@/data/routes';
-import { crossBorderVehicles, reverseRoute } from '@/data/routeGuide';
+import { reverseRoute } from '@/data/routeGuide';
+import VehicleChoice from '@/components/VehicleChoice';
 
 const WA = 'https://wa.me/966549100151';
 const waText = (text: string) => `${WA}?text=${encodeURIComponent(text)}`;
@@ -19,50 +19,21 @@ function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; title: str
 }
 
 /**
- * Long-form guide for cross-border route pages: vehicles, road sequence, border documents,
+ * Long-form guide for route pages: vehicles, road sequence, border documents (cross-border only),
  * pickup/drop-off areas, families, booking steps and return trips. Never shows prices.
  */
-export default function CrossBorderGuide({ route }: { route: Route }) {
+export default function RouteGuide({ route }: { route: Route }) {
   const { from, to, border } = route;
   const reverse = reverseRoute(route);
   const quoteMsg = `Hello! I would like a quote for a car with driver from ${from} to ${to}.`;
 
   return (
     <>
-      {/* ── Choose your vehicle ───────────────────────────── */}
-      <section id="vehicles" className="py-24 bg-white border-t border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Choose your vehicle"
-            title={`Cars with driver for ${from} to ${to}`}
-            intro={`Pick the vehicle that fits your group and luggage. On a drive this long, extra legroom and boot space make a real difference. Every vehicle comes with a professional chauffeur for the whole journey.`}
-          />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {crossBorderVehicles.map(v => (
-              <div key={v.slug} className="bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all flex flex-col">
-                <div className="relative h-40 bg-white">
-                  <Image src={v.image} alt={`${v.name} car with driver from ${from} to ${to}`} fill className="object-contain p-3" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
-                </div>
-                <div className="p-5 flex flex-col flex-grow">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-gold-accent">{v.category}</p>
-                  <h3 className="text-lg font-black text-slate-900 mb-3">{v.name}</h3>
-                  <div className="flex gap-5 text-sm text-slate-600 mb-5">
-                    <span className="flex items-center gap-1.5"><Users size={15} className="text-gold-accent" /> Up to {v.passengers}</span>
-                    <span className="flex items-center gap-1.5"><Briefcase size={15} className="text-gold-accent" /> {v.luggage} bags</span>
-                  </div>
-                  <Link
-                    href={waText(`Hello! I would like a quote for a ${v.name} with driver from ${from} to ${to}.`)}
-                    className="mt-auto inline-flex items-center justify-center gap-2 py-3 bg-slate-900 text-white text-xs font-bold uppercase tracking-widest rounded-xl hover:bg-[#25D366] transition-colors"
-                  >
-                    <WhatsAppIcon size={15} /> Quote This Car
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="text-sm text-slate-500 mt-6">Not sure which to choose? Tell us how many passengers and bags you have and we will recommend the right vehicle.</p>
-        </div>
-      </section>
+      <VehicleChoice
+        title={`Cars with driver for ${from} to ${to}`}
+        intro="Pick the vehicle that fits your group and luggage. On a long drive, extra legroom and boot space make a real difference. Every vehicle comes with a professional chauffeur for the whole journey."
+        context={`from ${from} to ${to}`}
+      />
 
       {/* ── Road sequence ─────────────────────────────────── */}
       {route.stages && (
@@ -72,7 +43,7 @@ export default function CrossBorderGuide({ route }: { route: Route }) {
               <SectionHeading
                 eyebrow="The journey"
                 title={`${from} to ${to} by road, step by step`}
-                intro={`About ${route.distance} and ${route.time} of driving, plus time at the ${border} border. Here is how the journey unfolds.`}
+                intro={`About ${route.distance} and ${route.time} of driving${border ? `, plus time at the ${border} border` : ', plus rest stops'}. Here is how the journey unfolds.`}
               />
             </div>
             <ol className="lg:col-span-3 relative border-l-2 border-dashed border-gold-accent/40 ml-3 space-y-8">
@@ -91,6 +62,7 @@ export default function CrossBorderGuide({ route }: { route: Route }) {
       )}
 
       {/* ── Border & documents ────────────────────────────── */}
+      {border && (
       <section id="border" className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -137,6 +109,7 @@ export default function CrossBorderGuide({ route }: { route: Route }) {
           </p>
         </div>
       </section>
+      )}
 
       {/* ── Pickup & drop-off areas ───────────────────────── */}
       {route.pickupAreas && route.dropoffAreas && (
@@ -202,7 +175,7 @@ export default function CrossBorderGuide({ route }: { route: Route }) {
               {[
                 { title: 'Send your trip details', text: 'Pickup and drop-off addresses, date, time, passengers and bags via WhatsApp or the booking form.' },
                 { title: 'Get your quote', text: 'We reply quickly with your quote and a recommended vehicle.' },
-                { title: 'Confirm your booking', text: 'Confirm the details and share passenger names for the border crossing.' },
+                { title: 'Confirm your booking', text: border ? 'Confirm the details and share passenger names for the border crossing.' : 'Confirm the details and share the lead passenger’s name and phone number.' },
                 { title: 'Meet your chauffeur', text: `Your chauffeur arrives early at your door in ${from} and drives you all the way to ${to}.` },
               ].map((step, i) => (
                 <li key={step.title} className="flex gap-5">
