@@ -2,16 +2,16 @@ import Link from 'next/link';
 import { Users, Briefcase } from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import CarPhoto from '@/components/CarPhoto';
-import { displayVehicles } from '@/data/fleet';
+import { vehiclesForTrip } from '@/data/fleet';
 
 /** Chauffeur-driven vehicles shown on route and local-service pages (SUVs first; excludes coaches). */
-export const bookableVehicles = displayVehicles.filter(v => v.passengers <= 14);
+export const bookableVehicles = (qatar = false) => vehiclesForTrip(qatar).filter(v => v.passengers <= 14);
 
 /**
  * "Choose your vehicle" grid. Each card opens WhatsApp with a quote request for that car.
  * `context` completes the sentence "…with driver {context}", e.g. "from Riyadh to Dubai" or "for hourly hire in Riyadh".
  */
-export default function VehicleChoice({ id = 'vehicles', title, intro, context }: { id?: string; title: string; intro: string; context: string }) {
+export default function VehicleChoice({ id = 'vehicles', title, intro, context, qatar = false }: { id?: string; title: string; intro: string; context: string; qatar?: boolean }) {
   return (
     <section id={id} className="py-24 bg-white border-t border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,7 +21,7 @@ export default function VehicleChoice({ id = 'vehicles', title, intro, context }
           <p className="text-lg text-slate-500 leading-relaxed">{intro}</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {bookableVehicles.map(v => (
+          {bookableVehicles(qatar).map(v => (
             <div key={v.slug} className="bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all flex flex-col">
               <div className="relative h-40 bg-white">
                 <CarPhoto car={v} alt={`${v.name} with driver ${context}`} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />

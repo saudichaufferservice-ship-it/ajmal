@@ -191,7 +191,7 @@ export default async function ArabicRoutePage({ params }: { params: Promise<{ sl
           <p className="text-sm font-bold text-[#C49A6C] mb-3">اختر سيارتك</p>
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-10">سيارات مع سائق من {r.from} إلى {r.to}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {bookableVehicles.map(v => (
+            {bookableVehicles(slug.includes('doha')).map(v => (
               <div key={v.slug} className="bg-white rounded-2xl overflow-hidden border border-slate-100 flex flex-col">
                 <div className="relative h-40"><CarPhoto car={v} alt={`${v.name} مع سائق من ${r.from} إلى ${r.to}`} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" /></div>
                 <div className="p-5 flex flex-col flex-grow">

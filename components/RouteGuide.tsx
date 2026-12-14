@@ -33,6 +33,7 @@ export default function RouteGuide({ route }: { route: Route }) {
         title={`Cars with driver for ${from} to ${to}`}
         intro="Pick the vehicle that fits your group and luggage. On a long drive, extra legroom and boot space make a real difference. Every vehicle comes with a professional chauffeur for the whole journey."
         context={`from ${from} to ${to}`}
+        qatar={route.slug.includes('doha')}
       />
 
       {/* ── Road sequence ─────────────────────────────────── */}

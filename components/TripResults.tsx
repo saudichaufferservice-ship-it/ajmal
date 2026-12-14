@@ -7,7 +7,7 @@ import { Users, Briefcase, MapPin, Navigation, Calendar, Pencil, Route as RouteI
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import TripSearch, { DEFAULT_QUERY, type TripQuery } from '@/components/TripSearch';
 import CarPhoto from '@/components/CarPhoto';
-import { displayVehicles } from '@/data/fleet';
+import { vehiclesForTrip } from '@/data/fleet';
 import { detectCity } from '@/data/places';
 import { WHATSAPP_NUMBER } from '@/lib/leads';
 
@@ -19,8 +19,6 @@ export interface RouteSummary {
   time: string;
   border?: string;
 }
-
-const CARS = displayVehicles;
 
 const CATEGORY_AR: Record<string, string> = {
   'VIP Sedan': 'سيدان VIP', 'Luxury SUV': 'دفع رباعي فاخر', 'Executive SUV': 'دفع رباعي تنفيذي',
@@ -80,9 +78,10 @@ export default function TripResults({ locale = 'en', routes }: { locale?: Locale
     );
   }
 
-  const fit = CARS.filter(v => v.passengers >= q.passengers && v.luggage >= q.bags);
-  // displayVehicles is already ordered with our main SUVs first
   const fromCity = detectCity(q.from), toCity = q.type === 'oneway' ? detectCity(q.to) : undefined;
+  const cars = vehiclesForTrip(fromCity === 'doha' || toCity === 'doha');
+  const fit = cars.filter(v => v.passengers >= q.passengers && v.luggage >= q.bags);
+  // The list is already ordered with our main SUVs first
   const route = fromCity && toCity ? routes.find(r => r.slug === `${fromCity}-to-${toCity}`) : undefined;
   const routeBase = locale === 'ar' ? '/ar/routes/' : '/routes/';
   const wa = (car: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.msg(q, car))}`;
@@ -125,7 +124,7 @@ export default function TripResults({ locale = 'en', routes }: { locale?: Locale
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {(fit.length ? fit : CARS.slice().sort((a, b) => b.passengers - a.passengers).slice(0, 2)).map(v => (
+        {(fit.length ? fit : cars.slice().sort((a, b) => b.passengers - a.passengers).slice(0, 2)).map(v => (
           <article key={v.slug} className="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:shadow-xl transition-shadow">
             <div className="relative h-44 bg-slate-50">
               <CarPhoto car={v} alt={v.name} />

@@ -41,14 +41,14 @@ const TEXT = {
 } as const;
 
 const VEHICLES = [
-  "GMC Yukon XL", "Chevrolet Suburban", "Chevrolet Tahoe", "Cadillac Escalade", "Mercedes S-Class", "BMW 7 Series",
+  "GMC Yukon", "GMC Yukon XL", "GMC Yukon Denali", "Chevrolet Suburban", "Chevrolet Tahoe", "Toyota Land Cruiser (Qatar trips)", "Cadillac Escalade", "Mercedes S-Class", "BMW 7 Series",
   "Genesis G80", "Ford Taurus", "Mercedes Vito", "Mercedes Sprinter", "Luxurious Bus",
 ];
 
 export default function BookingForm({ dark = false, compact = false, title = "General Inquiry", locale = 'en' }: BookingFormProps) {
   const t = TEXT[locale];
   const [formData, setFormData] = useState({
-    pickup: '', drop: '', date: '', time: '', passengers: '5', luggage: '1', vehicle: 'GMC Yukon XL'
+    pickup: '', drop: '', date: '', time: '', passengers: '5', luggage: '1', vehicle: 'GMC Yukon'
   });
 
   const uid = useId();

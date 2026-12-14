@@ -13,22 +13,38 @@ export interface Vehicle {
   main?: boolean;
   /** `image` is a real photo (fills the card) rather than a studio cut-out on white. */
   photo?: boolean;
+  /** Supplied by our partner company in Qatar: only offered on trips to or from Qatar. */
+  qatarPartner?: boolean;
 }
 
 export const vehicles: Vehicle[] = [
   {
-    name: "GMC Yukon XL Denali",
+    name: "GMC Yukon",
+    slug: "gmc-yukon",
+    passengers: 7,
+    luggage: 4,
+    features: ["Three-Row Seating", "Rear Climate Control", "Professional Driver"],
+    image: "/gmc-fleet/gmc-yukon-front-sunset.webp",
+    photo: true,
+    main: true,
+    category: "Executive SUV",
+    description: "Our most requested SUV for airport transfers, city rides and cross-border trips.",
+    badge: "Most Popular",
+    badgeColor: "#701D45"
+  },
+  {
+    name: "GMC Yukon XL",
     slug: "gmc-yukon-xl",
     passengers: 7,
     luggage: 6,
-    features: ["Massaging Seats", "XL Cargo Space", "Bilingual Driver", "4x4 Capability"],
+    features: ["Extra-Large Boot", "Three-Row Seating", "Professional Driver"],
     image: "/gmc-fleet/chauffeur-driven-gmc-yukon-saudi.webp",
     photo: true,
     main: true,
     category: "Executive SUV",
-    description: "Our signature fleet vehicle. Specially configured for the Kingdom's terrain with ultimate comfort and massive luggage capacity.",
-    badge: "Most Popular",
-    badgeColor: "#701D45"
+    description: "The longer Yukon, with more boot space for families and long cross-border trips.",
+    badge: "Extra Space",
+    badgeColor: "#0c1320"
   },
   {
     name: "Chevrolet Suburban",
@@ -48,11 +64,37 @@ export const vehicles: Vehicle[] = [
     passengers: 7,
     luggage: 4,
     features: ["Three-Row Seating", "Rear Climate Control", "Professional Driver"],
-    // Add the photo to public/fleet/, then set e.g. image: "/fleet/chevrolet-tahoe.webp" and photo: true
-    image: "",
+    image: "/gmc-fleet/chevrolet-tahoe-with-driver.webp",
+    photo: true,
     main: true,
     category: "Executive SUV",
     description: "Comfortable full-size SUV for airport transfers, city rides and business travel."
+  },
+  {
+    name: "GMC Yukon Denali",
+    slug: "gmc-yukon-denali",
+    passengers: 7,
+    luggage: 4,
+    features: ["Premium Denali Trim", "Three-Row Seating", "Professional Driver"],
+    // Add the photo to public/gmc-fleet/, then set image and photo: true
+    image: "",
+    main: true,
+    category: "Luxury SUV",
+    description: "The top-trim Yukon for VIP guests and executive travel."
+  },
+  {
+    name: "Toyota Land Cruiser",
+    slug: "toyota-land-cruiser",
+    passengers: 7,
+    luggage: 4,
+    features: ["Three-Row Seating", "Operated by Our Qatar Partner", "Professional Driver"],
+    image: "/gmc-fleet/toyota-land-cruiser-qatar.webp",
+    photo: true,
+    qatarPartner: true,
+    category: "Executive SUV",
+    description: "Available for Qatar trips through our partner company in Qatar.",
+    badge: "Qatar Trips",
+    badgeColor: "#8A1538"
   },
   {
     name: "Cadillac Escalade",
@@ -154,3 +196,6 @@ export const vehicles: Vehicle[] = [
 
 /** Cars to show as cards: everything with a photo, plus our main SUVs. */
 export const displayVehicles = vehicles.filter(v => v.image || v.main);
+
+/** Cars that can be booked for a trip; the Qatar partner's cars only when the trip touches Qatar. */
+export const vehiclesForTrip = (toOrFromQatar: boolean) => displayVehicles.filter(v => toOrFromQatar || !v.qatarPartner);

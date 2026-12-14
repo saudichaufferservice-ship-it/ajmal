@@ -167,7 +167,7 @@ export default async function AirportPage({ params }: { params: Promise<{ airpor
             <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                {[
                  { img: "/gmc-fleet/chauffeur-driven-gmc-yukon-saudi.webp", name: "GMC YUKON XL", class: "ELITE" },
-                 { img: "/gmc-fleet/premium-gmc-fleet-riyadh.webp", name: "GMC YUKON DENALI", class: "FIRST" },
+                 { img: "/gmc-fleet/gmc-yukon-front-sunset.webp", name: "GMC YUKON", class: "FIRST" },
                  { img: "/gmc-fleet/chevrolet-suburban-with-driver.webp", name: "CHEVROLET SUBURBAN", class: "BUSINESS" }
                ].map((car, i) => (
                  <div key={i} className="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-xl transition-all">
