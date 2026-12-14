@@ -9,20 +9,50 @@ export interface Vehicle {
   description: string;
   badge?: string;
   badgeColor?: string;
+  /** Our main cars (SUVs): always listed first, and shown even before their photo is added. */
+  main?: boolean;
+  /** `image` is a real photo (fills the card) rather than a studio cut-out on white. */
+  photo?: boolean;
 }
 
 export const vehicles: Vehicle[] = [
   {
-    name: "Mercedes S-Class",
-    slug: "mercedes-s-class",
-    passengers: 3,
-    luggage: 2,
-    features: ["Maybach Comfort", "First-Class Rear", "Ambient Lighting", "Executive Protocol"],
-    image: "/fleet/mercedes-s-class-vip-chauffeur-service-saudi.webp",
-    category: "VIP Sedan",
-    description: "The epitome of luxury sedans. The Mercedes S-Class offers an unmatched first-class experience with executive rear seating and whisper-quiet cabin.",
-    badge: "VIP Elite",
-    badgeColor: "#C49A6C"
+    name: "GMC Yukon XL Denali",
+    slug: "gmc-yukon-xl",
+    passengers: 7,
+    luggage: 6,
+    features: ["Massaging Seats", "XL Cargo Space", "Bilingual Driver", "4x4 Capability"],
+    image: "/gmc-fleet/chauffeur-driven-gmc-yukon-saudi.webp",
+    photo: true,
+    main: true,
+    category: "Executive SUV",
+    description: "Our signature fleet vehicle. Specially configured for the Kingdom's terrain with ultimate comfort and massive luggage capacity.",
+    badge: "Most Popular",
+    badgeColor: "#701D45"
+  },
+  {
+    name: "Chevrolet Suburban",
+    slug: "chevrolet-suburban",
+    passengers: 7,
+    luggage: 6,
+    features: ["Three-Row Seating", "Rear Climate Control", "Professional Driver"],
+    // Add the photo to public/fleet/, then set e.g. image: "/fleet/chevrolet-suburban.webp" and photo: true
+    image: "",
+    main: true,
+    category: "Executive SUV",
+    description: "Full-length SUV with three rows and a large boot, ideal for families and long cross-border trips."
+  },
+  {
+    name: "Chevrolet Tahoe",
+    slug: "chevrolet-tahoe",
+    passengers: 7,
+    luggage: 4,
+    features: ["Three-Row Seating", "Rear Climate Control", "Professional Driver"],
+    // Add the photo to public/fleet/, then set e.g. image: "/fleet/chevrolet-tahoe.webp" and photo: true
+    image: "",
+    main: true,
+    category: "Executive SUV",
+    description: "Comfortable full-size SUV for airport transfers, city rides and business travel."
   },
   {
     name: "Cadillac Escalade",
@@ -37,16 +67,16 @@ export const vehicles: Vehicle[] = [
     badgeColor: "#0c1320"
   },
   {
-    name: "GMC Yukon XL Denali",
-    slug: "gmc-yukon-xl",
-    passengers: 7,
-    luggage: 6,
-    features: ["Massaging Seats", "XL Cargo Space", "Bilingual Driver", "4x4 Capability"],
-    image: "/fleet/gmc-yukon-xl-premium-chauffeur-saudi.webp",
-    category: "Executive SUV",
-    description: "Our signature fleet vehicle. Specially configured for the Kingdom's terrain with ultimate comfort and massive luggage capacity.",
-    badge: "Most Popular",
-    badgeColor: "#701D45"
+    name: "Mercedes S-Class",
+    slug: "mercedes-s-class",
+    passengers: 3,
+    luggage: 2,
+    features: ["Maybach Comfort", "First-Class Rear", "Ambient Lighting", "Executive Protocol"],
+    image: "/fleet/mercedes-s-class-vip-chauffeur-service-saudi.webp",
+    category: "VIP Sedan",
+    description: "The epitome of luxury sedans. The Mercedes S-Class offers an unmatched first-class experience with executive rear seating and whisper-quiet cabin.",
+    badge: "VIP Elite",
+    badgeColor: "#C49A6C"
   },
   {
     name: "Ford Taurus",
@@ -121,3 +151,6 @@ export const vehicles: Vehicle[] = [
     badgeColor: "#F59E0B"
   }
 ];
+
+/** Cars to show as cards: everything with a photo, plus our main SUVs. */
+export const displayVehicles = vehicles.filter(v => v.image || v.main);

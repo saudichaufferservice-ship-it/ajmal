@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Users, Briefcase, MapPin, Navigation, Calendar, Pencil, Route as RouteIcon, ArrowRight, Info } from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import TripSearch, { DEFAULT_QUERY, type TripQuery } from '@/components/TripSearch';
-import { vehicles } from '@/data/fleet';
+import CarPhoto from '@/components/CarPhoto';
+import { displayVehicles } from '@/data/fleet';
 import { detectCity } from '@/data/places';
 import { WHATSAPP_NUMBER } from '@/lib/leads';
 
@@ -20,7 +20,7 @@ export interface RouteSummary {
   border?: string;
 }
 
-const CARS = vehicles.filter(v => v.image);
+const CARS = displayVehicles;
 
 const CATEGORY_AR: Record<string, string> = {
   'VIP Sedan': 'سيدان VIP', 'Luxury SUV': 'دفع رباعي فاخر', 'Executive SUV': 'دفع رباعي تنفيذي',
@@ -80,7 +80,8 @@ export default function TripResults({ locale = 'en', routes }: { locale?: Locale
     );
   }
 
-  const fit = CARS.filter(v => v.passengers >= q.passengers && v.luggage >= q.bags).sort((a, b) => a.passengers - b.passengers || a.luggage - b.luggage);
+  const fit = CARS.filter(v => v.passengers >= q.passengers && v.luggage >= q.bags);
+  // displayVehicles is already ordered with our main SUVs first
   const fromCity = detectCity(q.from), toCity = q.type === 'oneway' ? detectCity(q.to) : undefined;
   const route = fromCity && toCity ? routes.find(r => r.slug === `${fromCity}-to-${toCity}`) : undefined;
   const routeBase = locale === 'ar' ? '/ar/routes/' : '/routes/';
@@ -127,7 +128,7 @@ export default function TripResults({ locale = 'en', routes }: { locale?: Locale
         {(fit.length ? fit : CARS.slice().sort((a, b) => b.passengers - a.passengers).slice(0, 2)).map(v => (
           <article key={v.slug} className="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:shadow-xl transition-shadow">
             <div className="relative h-44 bg-slate-50">
-              <Image src={v.image} alt={v.name} fill className="object-contain p-4" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+              <CarPhoto car={v} alt={v.name} />
               {v.badge && <span className="absolute top-3 start-3 px-3 py-1 rounded-full text-[11px] font-bold text-white" style={{ background: v.badgeColor ?? '#701D45' }}>{v.badge}</span>}
             </div>
             <div className="p-5 flex flex-col flex-grow">

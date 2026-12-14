@@ -41,7 +41,7 @@ const TEXT = {
 } as const;
 
 const VEHICLES = [
-  "GMC Yukon XL", "Mercedes S-Class", "Cadillac Escalade", "BMW 7 Series",
+  "GMC Yukon XL", "Chevrolet Suburban", "Chevrolet Tahoe", "Cadillac Escalade", "Mercedes S-Class", "BMW 7 Series",
   "Genesis G80", "Ford Taurus", "Mercedes Vito", "Mercedes Sprinter", "Luxurious Bus",
 ];
 

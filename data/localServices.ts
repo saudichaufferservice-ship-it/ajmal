@@ -193,7 +193,7 @@ export const cityHubs: CityHub[] = [
     routeSlugs: ['riyadh-to-dubai', 'riyadh-to-doha', 'riyadh-to-bahrain', 'riyadh-to-khobar', 'riyadh-to-jeddah', 'riyadh-to-abu-dhabi', 'riyadh-to-kuwait'],
     faqs: [
       { question: 'What chauffeur services do you offer in Riyadh?', answer: 'Hourly chauffeur hire, point-to-point transfers, airport transfers at King Khalid International Airport (RUH), and intercity and cross-border trips from Riyadh to Al Khobar, Jeddah, Bahrain, Qatar, the UAE and Kuwait.' },
-      { question: 'Which cars are available with a driver in Riyadh?', answer: 'Our fleet includes the GMC Yukon XL, Cadillac Escalade, Mercedes S-Class, BMW 7 Series, Genesis G80, Ford Taurus, Mercedes Vito and Mercedes Sprinter — all with a professional chauffeur.' },
+      { question: 'Which cars are available with a driver in Riyadh?', answer: 'Our main cars are the GMC Yukon XL, Chevrolet Suburban and Chevrolet Tahoe. We also offer the Cadillac Escalade, Mercedes S-Class, BMW 7 Series, Genesis G80, Ford Taurus, Mercedes Vito and Mercedes Sprinter — all with a professional chauffeur.' },
       { question: 'Are your Riyadh chauffeurs available 24/7?', answer: 'Yes. We take bookings around the clock, including early-morning and late-night airport transfers. Message us on WhatsApp at any time.' },
       { question: 'How do I book a car with driver in Riyadh?', answer: 'Use the booking form on this page or message us on WhatsApp with your pickup, destination, date and time. We will reply with your quote and recommended vehicle.' },
     ],

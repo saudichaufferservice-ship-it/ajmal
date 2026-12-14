@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CheckCircle, MapPin, FileCheck, ShieldCheck, Users, Briefcase, ClipboardList, ArrowLeft, Repeat } from 'lucide-react';
@@ -9,6 +8,7 @@ import FAQList from '@/components/FAQList';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { arRoutes, findArRoute, arGeneralFaqs } from '@/data/ar/routes';
 import { bookableVehicles } from '@/components/VehicleChoice';
+import CarPhoto from '@/components/CarPhoto';
 import ArSeasonalTrips from '@/components/ar/ArSeasonalTrips';
 
 const SITE = 'https://saudichauffeurservice.com';
@@ -193,7 +193,7 @@ export default async function ArabicRoutePage({ params }: { params: Promise<{ sl
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {bookableVehicles.map(v => (
               <div key={v.slug} className="bg-white rounded-2xl overflow-hidden border border-slate-100 flex flex-col">
-                <div className="relative h-40"><Image src={v.image} alt={`${v.name} مع سائق من ${r.from} إلى ${r.to}`} fill className="object-contain p-3" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" /></div>
+                <div className="relative h-40"><CarPhoto car={v} alt={`${v.name} مع سائق من ${r.from} إلى ${r.to}`} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" /></div>
                 <div className="p-5 flex flex-col flex-grow">
                   <p className="text-xs font-bold text-[#C49A6C]">{CATEGORY_AR[v.category] ?? v.category}</p>
                   <h3 className="text-lg font-bold text-slate-900 mb-3" dir="ltr" style={{ textAlign: 'right' }}>{v.name}</h3>

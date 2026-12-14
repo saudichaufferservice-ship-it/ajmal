@@ -85,8 +85,8 @@ export default function ContactPage() {
 
           <div className="lg:w-1/2 aspect-[4/3] lg:aspect-auto bg-slate-50 rounded-3xl lg:rounded-[3rem] overflow-hidden relative border border-slate-100 shadow-2xl mt-8 lg:mt-0">
              <Image 
-               src="/fleet/gmc-yukon-xl-premium-chauffeur-saudi.webp" 
-               alt="VIP GMC Yukon chauffeur service at luxury hotel in Saudi Arabia" 
+               src="/gmc-fleet/gmc-yukon-xl-luxury-chauffeur-saudi.webp" 
+               alt="Black GMC Yukon with driver in Saudi Arabia" 
                fill
                className="object-cover"
              />

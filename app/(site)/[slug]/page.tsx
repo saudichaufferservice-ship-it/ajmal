@@ -105,7 +105,7 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
         <section className="relative min-h-[80vh] flex items-center pt-24 pb-20 overflow-hidden bg-slate-900">
           <div className="absolute inset-0 z-0">
             <Image 
-              src="/gmc-fleet/luxury-gmc-yukon-xl-saudi-arabia.webp" 
+              src="/gmc-fleet/chauffeur-driven-gmc-yukon-saudi.webp" 
               alt={`${city.name} Premium Chauffeur Service`} 
               fill 
               className="object-cover opacity-40"

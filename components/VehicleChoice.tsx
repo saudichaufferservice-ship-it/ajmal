@@ -1,11 +1,11 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { Users, Briefcase } from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
-import { vehicles } from '@/data/fleet';
+import CarPhoto from '@/components/CarPhoto';
+import { displayVehicles } from '@/data/fleet';
 
-/** Chauffeur-driven vehicles shown on route and local-service pages (excludes coaches / vehicles without photos). */
-export const bookableVehicles = vehicles.filter(v => v.image && v.passengers <= 14);
+/** Chauffeur-driven vehicles shown on route and local-service pages (SUVs first; excludes coaches). */
+export const bookableVehicles = displayVehicles.filter(v => v.passengers <= 14);
 
 /**
  * "Choose your vehicle" grid. Each card opens WhatsApp with a quote request for that car.
@@ -24,7 +24,7 @@ export default function VehicleChoice({ id = 'vehicles', title, intro, context }
           {bookableVehicles.map(v => (
             <div key={v.slug} className="bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all flex flex-col">
               <div className="relative h-40 bg-white">
-                <Image src={v.image} alt={`${v.name} with driver ${context}`} fill className="object-contain p-3" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
+                <CarPhoto car={v} alt={`${v.name} with driver ${context}`} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
               </div>
               <div className="p-5 flex flex-col flex-grow">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-gold-accent">{v.category}</p>

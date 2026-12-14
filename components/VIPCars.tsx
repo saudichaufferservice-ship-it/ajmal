@@ -2,8 +2,8 @@ import React from 'react';
 import { Users, Briefcase, ShieldCheck, ChevronRight } from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import Link from 'next/link';
-import Image from 'next/image';
-import { vehicles } from '@/data/fleet';
+import CarPhoto from '@/components/CarPhoto';
+import { displayVehicles } from '@/data/fleet';
 
 export default function VIPCars() {
   return (
@@ -24,7 +24,7 @@ export default function VIPCars() {
           </div>
           <div className="max-w-xs">
             <p className="text-slate-400 text-sm leading-relaxed mb-6 font-light">
-              From executive sedans to VIP coaches, every vehicle is maintained to a 5-star protocol standard for discerning clients.
+              Our main cars are full-size SUVs: GMC Yukon, Chevrolet Suburban and Chevrolet Tahoe. Sedans, vans and minibuses are available on request.
             </p>
             <Link href="https://wa.me/966549100151" className="inline-flex items-center gap-2 text-[#C49A6C] text-xs font-bold uppercase tracking-widest hover:gap-4 transition-all group">
               <WhatsAppIcon size={14} /> Ask for Full Specs <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -34,19 +34,12 @@ export default function VIPCars() {
 
         {/* Fleet Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {vehicles.filter(car => car && car.image && car.image.length > 5).map((car) => (
+          {displayVehicles.map((car) => (
             <div key={car.slug} className="group relative bg-slate-900/40 backdrop-blur-sm rounded-[2rem] border border-white/5 overflow-hidden hover:border-[#C49A6C]/30 transition-all duration-500 hover:shadow-2xl hover:shadow-[#C49A6C]/10 translate-y-0 hover:-translate-y-2">
               
               {/* Image Container */}
-              <div className="relative h-56 w-full pt-8 bg-gradient-to-b from-white/5 to-transparent">
-                <div className="relative h-40 w-[90%] mx-auto">
-                    <Image
-                      src={car.image}
-                      alt={car.name}
-                      fill
-                      className="object-contain group-hover:scale-105 transition-transform duration-700 ease-out"
-                    />
-                </div>
+              <div className="relative h-56 w-full overflow-hidden bg-gradient-to-b from-white/5 to-transparent">
+                <CarPhoto car={car} alt={`${car.name} with driver in Saudi Arabia`} className="group-hover:scale-105 transition-transform duration-700 ease-out" />
                 
                 {/* Badge Overlay */}
                 {car.badge && (

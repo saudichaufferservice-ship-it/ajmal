@@ -21,7 +21,7 @@ export default function AboutPage() {
       <section className="relative min-h-[70vh] flex items-center pt-24 pb-20 overflow-hidden bg-slate-900 border-b border-white/5">
         <div className="absolute inset-0 z-0 text-white">
           <Image 
-            src="/fleet/gmc-yukon-xl-premium-chauffeur-saudi.webp" 
+            src="/gmc-fleet/premium-gmc-fleet-riyadh.webp" 
             alt="Saudi Chauffeur Service Heritage" 
             fill 
             className="object-cover opacity-40"
@@ -81,7 +81,7 @@ export default function AboutPage() {
               <div className="relative group">
                  <div className="aspect-[4/3] md:aspect-square rounded-3xl md:rounded-[3rem] overflow-hidden shadow-2xl md:shadow-3xl border-4 md:border-8 border-white relative z-10">
                     <Image 
-                      src="/fleet/cadillac-escalade-chauffeur-service-ksa.webp" 
+                      src="/gmc-fleet/chauffeur-driven-gmc-yukon-saudi.webp" 
                       alt="Signature Fleet Presence" 
                       fill 
                       className="object-cover group-hover:scale-110 transition-transform duration-[2000ms]" 

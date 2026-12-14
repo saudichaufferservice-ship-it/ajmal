@@ -56,7 +56,7 @@ export default function Home() {
 
               {/* Sub-headline */}
               <p className="text-slate-300 text-base md:text-lg max-w-xl leading-relaxed mb-10 md:mb-12 font-light">
-                Discreet. Punctual. Impeccable. Elite fleet of GMC, Mercedes, and Cadillac chauffeurs for airports, Hajj, Umrah, and GCC border crossings — 24/7.
+                Discreet. Punctual. Impeccable. GMC Yukon, Chevrolet Suburban and Tahoe SUVs with driver for airports, Hajj, Umrah, and GCC border crossings — 24/7.
               </p>
 
               {/* CTAs */}
@@ -142,16 +142,16 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-slate-100 rounded-2xl overflow-hidden shadow-sm">
             {[
-              { num: '01', img: "/fleet/cadillac-escalade-chauffeur-service-ksa.webp", title: "Elite Chauffeurs", desc: "Vetted, bilingual professionals trained in diplomatic protocols and VIP discretion." },
-              { num: '02', img: "/fleet/mercedes-s-class-vip-chauffeur-service-saudi.webp", title: "Always Punctual", desc: "Our chauffeurs plan to arrive 15 minutes early, because your time is the priority." },
-              { num: '03', img: "/fleet/gmc-yukon-xl-premium-chauffeur-saudi.webp", title: "5-Star Cabin", desc: "Latest-model GMC Yukons with leather, climate zones, wifi, and refreshments." }
+              { num: '01', img: "/gmc-fleet/vip-gmc-transportation-makkah.webp", title: "Elite Chauffeurs", desc: "Vetted, bilingual professionals trained in diplomatic protocols and VIP discretion." },
+              { num: '02', img: "/gmc-fleet/premium-gmc-fleet-riyadh.webp", title: "Always Punctual", desc: "Our chauffeurs plan to arrive 15 minutes early, because your time is the priority." },
+              { num: '03', img: "/gmc-fleet/chauffeur-driven-gmc-yukon-saudi.webp", title: "5-Star Cabin", desc: "Latest-model GMC Yukons with leather, climate zones, wifi, and refreshments." }
             ].map((f, i) => (
               <div key={i} className="bg-white group p-10 hover:bg-[#0c1320] transition-all duration-500 overflow-hidden relative">
                 {/* Number */}
                 <span className="absolute top-6 right-8 text-[80px] font-black text-slate-50 group-hover:text-white/5 leading-none select-none transition-colors">{f.num}</span>
                 {/* Image */}
-                <div className="relative w-full h-32 mb-6">
-                  <Image src={f.img} alt={f.title} fill className="object-contain" />
+                <div className="relative w-full h-44 mb-6 rounded-xl overflow-hidden">
+                  <Image src={f.img} alt={`GMC Yukon with driver: ${f.title}`} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
                 </div>
                 <h3 className="text-xl font-black text-slate-900 group-hover:text-white mb-3 transition-colors">{f.title}</h3>
                 <p className="text-slate-500 group-hover:text-slate-400 text-sm leading-relaxed transition-colors">{f.desc}</p>
@@ -231,10 +231,11 @@ export default function Home() {
             {/* Image */}
             <div className="relative h-[480px] rounded-2xl overflow-hidden shadow-2xl group">
               <Image
-                src="/fleet/mercedes-vito-vip-shuttle-service-ksa.webp"
-                alt="VIP Shuttle"
+                src="/gmc-fleet/gmc-yukon-xl-luxury-chauffeur-saudi.webp"
+                alt="Black GMC Yukon with driver"
                 fill
-                className="object-contain p-8"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0c1320]/80 to-transparent" />
               <div className="absolute bottom-8 left-8 right-8">
@@ -283,7 +284,7 @@ export default function Home() {
         <div className="absolute inset-0">
           <div className="absolute inset-0 flex items-center justify-end p-12 opacity-40">
             <div className="relative w-full h-full max-w-xl">
-              <Image src="/fleet/mercedes-sprinter-luxury-van-transfer-saudi.webp" alt="Airport Transfer" fill className="object-contain" />
+              <Image src="/gmc-fleet/premium-gmc-fleet-riyadh.webp" alt="GMC Yukon airport transfer" fill sizes="(min-width: 768px) 576px, 100vw" className="object-cover rounded-3xl" />
             </div>
           </div>
           <div className="absolute inset-0 bg-gradient-to-r from-[#0c1320] via-[#0c1320]/80 to-transparent" />
@@ -371,7 +372,7 @@ export default function Home() {
       ═══════════════════════════════════════════ */}
       <section className="py-24 bg-[#701D45] relative overflow-hidden text-center">
         {/* Subtle texture */}
-        <div className="absolute inset-0 opacity-10 bg-[url('/fleet/gmc-yukon-xl-premium-chauffeur-saudi.webp')] bg-cover bg-center" />
+        <div className="absolute inset-0 opacity-10 bg-[url('/gmc-fleet/chauffeur-driven-gmc-yukon-saudi.webp')] bg-cover bg-center" />
         <div className="relative z-10 max-w-3xl mx-auto px-6">
           <div className="h-px w-12 bg-[#C49A6C] mx-auto mb-8" />
           <h2 className="text-4xl md:text-6xl font-black text-white leading-tight mb-6">
