@@ -41,7 +41,7 @@ const TEXT = {
 } as const;
 
 const VEHICLES = [
-  "GMC Yukon 2026", "GMC Yukon", "GMC Yukon XL", "GMC Yukon Denali", "Chevrolet Suburban", "Chevrolet Tahoe", "Toyota Land Cruiser (Qatar trips)", "Cadillac Escalade", "Mercedes S-Class", "BMW 7 Series",
+  "GMC Yukon XL 2026", "GMC Yukon", "GMC Yukon XL", "GMC Yukon Denali", "Chevrolet Suburban", "Chevrolet Tahoe", "Toyota Land Cruiser (Qatar trips)", "Cadillac Escalade", "Mercedes S-Class", "BMW 7 Series",
   "Genesis G80", "Ford Taurus", "Mercedes Vito", "Mercedes Sprinter", "Luxurious Bus",
 ];
 

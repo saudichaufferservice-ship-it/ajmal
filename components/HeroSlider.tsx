@@ -7,7 +7,7 @@ import { ChevronRight, ChevronLeft, Users, Briefcase } from 'lucide-react';
 
 /** Real photos of our SUVs. */
 const SLIDES = [
-  { image: '/gmc-fleet/gmc-yukon-2026-with-driver.webp', name: 'GMC Yukon 2026', passengers: 7, luggage: 4 },
+  { image: '/gmc-fleet/gmc-yukon-2026-with-driver.webp', name: 'GMC Yukon XL 2026', passengers: 7, luggage: 6 },
   { image: '/gmc-fleet/gmc-yukon-front-sunset.webp', name: 'GMC Yukon', passengers: 7, luggage: 4 },
   { image: '/gmc-fleet/chevrolet-suburban-black-suv.webp', name: 'Chevrolet Suburban', passengers: 7, luggage: 6 },
   { image: '/gmc-fleet/chauffeur-driven-gmc-yukon-saudi.webp', name: 'GMC Yukon', passengers: 7, luggage: 4 },
