@@ -13,7 +13,7 @@ const BASE_URL = 'https://saudichauffeurservice.com';
  * Date the site content last changed. Update this when you publish content changes —
  * a stable date is a more trustworthy signal to Google than "now" on every build.
  */
-const CONTENT_UPDATED = new Date('2026-11-29');
+const CONTENT_UPDATED = new Date('2026-12-14');
 
 /** Priority markets: Riyadh ⇄ Dubai / Qatar / Bahrain / Khobar / Jeddah. */
 const PRIORITY_ROUTES = new Set([

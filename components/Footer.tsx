@@ -97,6 +97,7 @@ export default function Footer() {
                 { name: 'Riyadh to Khobar', href: '/routes/riyadh-to-khobar/' },
                 { name: 'Riyadh to Jeddah', href: '/routes/riyadh-to-jeddah/' },
                 { name: 'Dubai to Riyadh', href: '/routes/dubai-to-riyadh/' },
+                { name: 'Travel Guides', href: '/blog/' },
                 { name: 'Khobar to Riyadh', href: '/routes/khobar-to-riyadh/' }
               ].map((link) => (
                 <li key={link.name}>

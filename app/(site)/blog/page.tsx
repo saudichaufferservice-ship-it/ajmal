@@ -5,8 +5,8 @@ import { ChevronRight, Calendar, User } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Blog',
-  description: 'Expert travel tips, guides, and news for transportation across Saudi Arabia, including Hajj, Umrah, and airport transfer guides.',
+  title: 'Travel Guides: Borders, Airports, Umrah',
+  description: 'Simple travel guides for Saudi Arabia: King Fahd Causeway, Salwa and Al Batha borders, Jeddah Airport to Makkah, and Riyadh Airport transfers.',
   alternates: { canonical: '/blog/' },
 };
 
@@ -16,7 +16,7 @@ export default function BlogIndex() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-24 md:mb-32 space-y-6 px-4">
           <h1 className="text-[32px] font-normal tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-black via-gray-700 to-black uppercase md:capitalize">
-            Our News & Insights
+            Travel Guides
           </h1>
           <p className="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed px-2">
             Read the latest travel guides and expert tips for a seamless chauffeur-driven experience in Saudi Arabia.
@@ -33,7 +33,7 @@ export default function BlogIndex() {
               <div className="relative h-64 overflow-hidden">
                 <Image 
                   src={post.image} 
-                  alt={post.title} 
+                  alt={post.imageAlt} 
                   fill
                   priority={idx < 3}
                   className="object-cover group-hover:scale-110 transition-transform duration-700"
@@ -46,7 +46,7 @@ export default function BlogIndex() {
               </div>
               <div className="p-8 flex flex-col flex-grow space-y-4">
                 <div className="flex items-center text-xs text-gray-400 space-x-4 uppercase font-bold tracking-widest">
-                  <span className="flex items-center"><Calendar size={14} className="mr-2" /> {post.date}</span>
+                  <span className="flex items-center"><Calendar size={14} className="mr-2" /> {post.updated}</span>
                   <span className="flex items-center"><User size={14} className="mr-2" /> Editorial Team</span>
                 </div>
                 <h2 className="text-2xl font-bold leading-snug group-hover:text-gold-accent transition-colors">

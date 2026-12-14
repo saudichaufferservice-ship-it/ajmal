@@ -256,8 +256,8 @@ export default function Home() {
               <div className="grid grid-cols-2 gap-4">
                 {[
                   { icon: Snowflake, label: "3-Zone Climate", sub: "Cooling & Heating" },
-                  { icon: Wifi, label: "Fast Wi-Fi", sub: "Unlimited data" },
-                  { icon: Coffee, label: "Refreshments", sub: "Evian / Fiji" },
+                  { icon: Wifi, label: "Free Wi-Fi", sub: "During your trip" },
+                  { icon: Coffee, label: "Free Water", sub: "Bottled water" },
                   { icon: Shield, label: "Privacy Glass", sub: "Full blackout tint" },
                   { icon: Briefcase, label: "XL Boot", sub: "6–8 large bags" },
                   { icon: Users, label: "Up to 7 Seats", sub: "Spacious layout" }

@@ -6,6 +6,10 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import Schema from '@/components/Schema';
+import FAQList from '@/components/FAQList';
+
+/** "December 14, 2026" → "2026-12-14" without a time-zone shift. */
+const isoDate = (d: string) => new Date(`${d} UTC`).toISOString().slice(0, 10);
 
 export async function generateStaticParams() {
   return blogPosts.map((post) => ({
@@ -41,14 +45,19 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         data={{
           headline: post.title,
           description: post.excerpt,
-          datePublished: new Date(post.date).toISOString().slice(0, 10),
+          datePublished: isoDate(post.date),
+          dateModified: isoDate(post.updated),
           image: `https://saudichauffeurservice.com${post.image}`,
           mainEntityOfPage: `https://saudichauffeurservice.com/blog/${post.slug}/`,
           author: { "@type": "Organization", "name": "Saudi Chauffeur Service", "url": "https://saudichauffeurservice.com/" },
           publisher: { "@id": "https://saudichauffeurservice.com" }
         }}
       />
-      <Schema 
+      <Schema
+        type="FAQPage"
+        data={{ mainEntity: post.faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }}
+      />
+      <Schema
         type="BreadcrumbList"
         data={{
           itemListElement: [
@@ -79,19 +88,19 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
            <Link href="/blog/" className="inline-flex items-center text-xs text-gray-400 uppercase font-bold tracking-widest hover:text-gold-accent transition-colors">
             <ChevronRight size={14} className="rotate-180 mr-2" /> Back to Blog
           </Link>
-          <h1 className="text-[32px] font-normal leading-10">
+          <h1 className="text-3xl md:text-5xl font-black leading-tight text-slate-900">
             {post.title}
           </h1>
           <div className="flex items-center justify-center text-sm font-bold uppercase tracking-widest text-gray-400 space-x-8">
-            <div className="flex items-center"><Calendar size={18} className="mr-2 text-gold-accent" /> {post.date}</div>
+            <div className="flex items-center"><Calendar size={18} className="mr-2 text-gold-accent" /> Updated {post.updated}</div>
             <div className="flex items-center"><User size={18} className="mr-2 text-gold-accent" /> Saudi Chauffeur Service</div>
           </div>
         </div>
 
-        <div className="aspect-[21/9] rounded-[2.5rem] overflow-hidden mb-16 shadow-2xl skew-y-1 transform scale-95 duration-1000 relative">
+        <div className="aspect-[16/9] rounded-[2.5rem] overflow-hidden mb-16 shadow-2xl relative">
           <Image 
             src={post.image} 
-            alt={post.title} 
+            alt={post.imageAlt} 
             fill
             priority
             className="object-cover"
@@ -100,21 +109,44 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         <div className="prose prose-lg max-w-none text-gray-600 leading-relaxed space-y-8 font-paragraph">
           <p className="text-xl font-medium text-black">{post.excerpt}</p>
-          <div className="w-full h-px bg-gray-100 my-12" />
-          <div className="space-y-6">
-            {post.content}
-            {/* Added more content blocks for better programmatic structure */}
-            <h2 className="text-[32px] font-normal text-black pt-8 border-t border-slate-50">The Professional Chauffeur Advantage</h2>
-            <p>Choosing a professional chauffeur-driven transportation service like Saudi Chauffeur Service ensures that you focus on your journey rather than the technicalities of the commute. Our GMC SUVs are chosen for their premium comfort and road stability, especially on long stretches between major Saudi cities.</p>
-            <h2 className="text-[32px] font-normal text-black pt-8 border-t border-slate-50">Reliability You Can Trust</h2>
-            <p>Whether you&apos;re traveling for the holy pilgrimages of Hajj and Umrah or attending business summits in Riyadh, our team of dedicated drivers is trained for punctuality and professional conduct. We understand the unique requirements of travel in Saudi Arabia, including border crossings and airport protocols.</p>
-          </div>
+          {post.sections.map(s => (
+            <section key={s.heading} className="space-y-4 pt-6">
+              <h2 className="text-2xl md:text-3xl font-bold text-black">{s.heading}</h2>
+              {s.paragraphs.map(p => <p key={p}>{p}</p>)}
+              {s.bullets && (
+                <ul className="list-disc ps-6 space-y-2 marker:text-gold-accent">
+                  {s.bullets.map(x => <li key={x}>{x}</li>)}
+                </ul>
+              )}
+            </section>
+          ))}
         </div>
+
+        <section className="mt-16">
+          <h2 className="text-2xl md:text-3xl font-bold text-black mb-6">Common questions</h2>
+          <FAQList faqs={post.faqs} />
+        </section>
+
+        <section className="mt-12 bg-slate-50 rounded-2xl p-8">
+          <h2 className="text-xl font-bold text-black mb-4">Book this trip with a driver</h2>
+          <ul className="space-y-2">
+            {post.links.map(l => <li key={l.href}><Link href={l.href} className="text-primary font-bold underline underline-offset-4">{l.name}</Link></li>)}
+          </ul>
+        </section>
+
+        {post.sources && (
+          <section className="mt-10 text-sm text-gray-500 space-y-2">
+            <p>Travel rules can change. Check these official websites before you leave:</p>
+            <ul className="list-disc ps-6">
+              {post.sources.map(x => <li key={x.url}><a href={x.url} target="_blank" rel="noopener" className="underline">{x.name}</a></li>)}
+            </ul>
+          </section>
+        )}
 
         <div className="mt-20 p-12 bg-black rounded-[2.5rem] text-white flex flex-col items-center text-center space-y-8 relative overflow-hidden shadow-2xl">
           <div className="absolute top-0 right-0 w-32 h-32 bg-gold-accent/20 rounded-full translate-x-12 -translate-y-12" />
-          <h3 className="text-[32px] font-normal relative">Experience the difference today</h3>
-          <p className="text-gray-400 max-w-lg relative leading-relaxed">Book a reliable chauffeur for your next trip in Saudi Arabia with any of our premium services.</p>
+          <h3 className="text-[32px] font-normal relative">Ready to travel?</h3>
+          <p className="text-gray-400 max-w-lg relative leading-relaxed">Send your date, pickup and number of passengers. You get your quote on WhatsApp in about 2 minutes.</p>
           <Link href="https://wa.me/966549100151" className="px-10 py-5 bg-gold-accent text-white font-bold rounded-xl hover:bg-white hover:text-black transition-all flex items-center shadow-lg active:scale-95 group relative" rel="nofollow">
             <WhatsAppIcon className="mr-3 group-hover:scale-110" />
             Book Your Ride via WhatsApp

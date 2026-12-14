@@ -477,11 +477,116 @@ export const domesticRoutes: Route[] = [
 ];
 
 export const routes: Route[] = [
-  { from: "Jeddah", to: "Makkah", slug: "jeddah-to-makkah", distance: "95 km", time: "1.5 hours" },
-  { from: "Makkah", to: "Madinah", slug: "makkah-to-madinah", distance: "450 km", time: "4.5 hours" },
-  { from: "Riyadh", to: "Dammam", slug: "riyadh-to-dammam", distance: "400 km", time: "4 hours" },
-  { from: "Jeddah", to: "Madinah", slug: "jeddah-to-madinah", distance: "415 km", time: "4.5 hours" },
-  { from: "Dammam", to: "Khobar", slug: "dammam-to-khobar", distance: "25 km", time: "0.5 hours" },
+  { from: "Jeddah", to: "Makkah", slug: "jeddah-to-makkah", distance: "95 km", time: "1.5 hours",
+    intro: "Private car from Jeddah Airport, hotels or the port to your hotel in Makkah. It is the most popular trip for Umrah pilgrims, and the driver helps with your bags at both ends.",
+      notes: [
+        "The main road is the Haramain Expressway, a wide motorway with a checkpoint before Makkah.",
+        "Non-Muslims must leave the road before the Makkah boundary. The signs are clear and in English.",
+        "Roads near the Haram close around prayer times. Tell us your hotel name so the driver can plan the best street.",
+        "In Ramadan and Hajj season the road and the hotel streets are much busier, so book several days before."
+      ],
+      faqs: [
+        {
+          question: "How long does Jeddah to Makkah take?",
+          answer: "About 1 to 1.5 hours for 95 km on a normal day."
+        },
+        {
+          question: "Can we stop for Ihram?",
+          answer: "Yes. If you stay in Jeddah first, most guests put on Ihram at the hotel. If you fly in, prepare before you pass the Miqat in the air."
+        },
+        {
+          question: "Can the driver bring us back after Umrah?",
+          answer: "Yes. Umrah usually takes 3 to 4 hours. Book the car by the hour, or book the return for a fixed time."
+        }
+      ] },
+  { from: "Makkah", to: "Madinah", slug: "makkah-to-madinah", distance: "450 km", time: "4.5 hours",
+    intro: "Travel from your hotel in Makkah to your hotel near the Prophet's Mosque in one private car, with prayer and food stops when you want them.",
+      notes: [
+        "The Hijrah Highway is a fast, modern road through the desert, with service stations about every 50 to 80 km.",
+        "Leaving after Fajr is the most comfortable: the road is quiet and you reach Madinah before Dhuhr.",
+        "On arrival we can stop at Quba Mosque before your hotel.",
+        "In Ramadan and Hajj season the road and the hotel streets are much busier, so book several days before."
+      ],
+      faqs: [
+        {
+          question: "Is the car slower than the Haramain train?",
+          answer: "Yes. The train takes a little over 2 hours and the car about 4.5. But the car goes from hotel to hotel, with no taxis or station waiting."
+        },
+        {
+          question: "Can we visit Badr on the way?",
+          answer: "Yes. Badr adds about 1.5 to 2 hours to the trip. Please ask for it when you book."
+        },
+        {
+          question: "Which car is best for 6 people with bags?",
+          answer: "A GMC Yukon XL or a Chevrolet Suburban."
+        }
+      ] },
+  { from: "Riyadh", to: "Dammam", slug: "riyadh-to-dammam", distance: "400 km", time: "4 hours",
+    intro: "A direct drive from Riyadh to Dammam on Highway 40, for business trips, family visits and flights from King Fahd Airport.",
+      notes: [
+        "The highway is straight and fast, with speed cameras and many lorries. Camels sometimes cross at night, so our drivers keep to a safe speed.",
+        "There are good service areas about halfway for coffee and prayer.",
+        "Thursday afternoon and Sunday early morning are the busiest times.",
+        "The same trip can continue to Jubail, Al Khobar or Bahrain."
+      ],
+      faqs: [
+        {
+          question: "Train or car from Riyadh to Dammam?",
+          answer: "The train takes about 4 hours and is good for one person. A car leaves from your door at any time and is better for groups and luggage."
+        },
+        {
+          question: "Can I go and return on the same day?",
+          answer: "Yes. It is about 8 hours of driving in total. We plan rest time for the driver."
+        },
+        {
+          question: "Do you go to Dammam port?",
+          answer: "Yes, to King Abdulaziz Port and to offices near it."
+        }
+      ] },
+  { from: "Jeddah", to: "Madinah", slug: "jeddah-to-madinah", distance: "415 km", time: "4.5 hours",
+    intro: "Go straight from Jeddah Airport or your Jeddah hotel to Madinah, without passing through Makkah. Good for pilgrims who visit the Prophet's Mosque first.",
+      notes: [
+        "The road runs north near the Red Sea and passes Rabigh before turning to Madinah.",
+        "Everyone can use this road, because it does not enter the Makkah boundary.",
+        "If you go from Madinah to Makkah later, you enter Ihram at Abyar Ali.",
+        "After a long night flight, the back seats of an SUV are a good place to sleep."
+      ],
+      faqs: [
+        {
+          question: "How long is Jeddah to Madinah by car?",
+          answer: "About 4.5 hours for 415 km, plus one rest stop."
+        },
+        {
+          question: "Can we stop at King Abdullah Economic City?",
+          answer: "Yes. It is near the road at Rabigh and has places to eat by the sea."
+        },
+        {
+          question: "Can you pick us up at Jeddah Airport at night?",
+          answer: "Yes, 24 hours a day. Waiting is free for 60 minutes after landing."
+        }
+      ] },
+  { from: "Dammam", to: "Khobar", slug: "dammam-to-khobar", distance: "25 km", time: "0.5 hours",
+    intro: "A short private transfer between Dammam and Al Khobar, for meetings, hotels, hospitals, the railway station or a connection to Bahrain.",
+      notes: [
+        "The two cities are joined together, with Dhahran next to both.",
+        "It takes 25 to 30 minutes in normal traffic, and up to an hour on Thursday evening.",
+        "If you have more than one stop, a car by the hour is simpler than several short trips.",
+        "Coming by train? We meet you at Dammam station and take you to your Khobar hotel."
+      ],
+      faqs: [
+        {
+          question: "Can you continue from Khobar to Bahrain?",
+          answer: "Yes. The King Fahd Causeway starts just outside Al Khobar. You need your passport and, if required, a Bahrain visa."
+        },
+        {
+          question: "Can you enter Saudi Aramco or company compounds?",
+          answer: "The driver can enter if your host arranges a gate pass. If not, we meet you at the gate."
+        },
+        {
+          question: "Is this trip available late at night?",
+          answer: "Yes, 24 hours a day."
+        }
+      ] },
 
   // Riyadh ⇄ Al Khobar / Jeddah
   ...domesticRoutes,
@@ -490,11 +595,121 @@ export const routes: Route[] = [
   ...crossBorderRoutes,
 
   // Other GCC international routes
-  { from: "Dubai", to: "Makkah", slug: "dubai-to-makkah", distance: "1,600 km", time: "16 hours" },
-  { from: "Dubai", to: "Madinah", slug: "dubai-to-madinah", distance: "1,580 km", time: "16 hours" },
-  { from: "Makkah", to: "Dubai", slug: "makkah-to-dubai", distance: "1,600 km", time: "16 hours" },
-  { from: "Madinah", to: "Dubai", slug: "madinah-to-dubai", distance: "1,580 km", time: "16 hours" },
-  { from: "Kuwait City", to: "Jeddah", slug: "kuwait-to-jeddah", distance: "1,300 km", time: "13 hours" }
+  { from: "Dubai", to: "Makkah", slug: "dubai-to-makkah", distance: "1,600 km", time: "16 hours",
+    border: "Al Batha – Ghuwaifat",
+      intro: "A private road trip from Dubai to Makkah for Umrah, through Al Batha and Riyadh or Taif. Families choose it to travel together with all their luggage, and to stop where they like.",
+      notes: [
+        "Plan it as a two-day trip. We suggest one night in Riyadh.",
+        "If you come from the east, your Miqat is Qarn al-Manazil (Al Sayl al-Kabir) near Taif. We stop there for Ihram.",
+        "You need an Umrah permit from the Nusuk app and a visa that allows Umrah.",
+        "In Ramadan and Hajj season the road and the hotel streets are much busier, so book several days before."
+      ],
+      faqs: [
+        {
+          question: "Can we drive from Dubai to Makkah in one day?",
+          answer: "It is 16 hours of driving, so we do not advise it. One night in Riyadh makes the trip safe and comfortable."
+        },
+        {
+          question: "Where do we put on Ihram?",
+          answer: "At the Miqat near Taif, Al Sayl al-Kabir. It has showers and a large mosque."
+        },
+        {
+          question: "Can the trip include Madinah?",
+          answer: "Yes. Dubai, Makkah, Madinah and back is comfortable in 7 to 10 days."
+        }
+      ] },
+  { from: "Dubai", to: "Madinah", slug: "dubai-to-madinah", distance: "1,580 km", time: "16 hours",
+    border: "Al Batha – Ghuwaifat",
+      intro: "Drive from Dubai to the city of the Prophet ﷺ in a private SUV, with a planned overnight stop and prayer breaks.",
+      notes: [
+        "The route crosses the Kingdom from east to west: Al Batha, Riyadh, Al Qassim, then Madinah.",
+        "Buraydah or Riyadh are good places to sleep. Al Qassim is famous for its dates.",
+        "You do not need Ihram to enter Madinah, so you can visit first and go for Umrah later.",
+        "In winter the desert nights are cold. Keep jackets inside the car, not in the boot."
+      ],
+      faqs: [
+        {
+          question: "How many days should we plan?",
+          answer: "Two days for the drive, with one night on the way."
+        },
+        {
+          question: "What can we visit in Madinah with the car?",
+          answer: "Quba Mosque, Mount Uhud and Masjid al-Qiblatayn. The driver can also show you the date market."
+        },
+        {
+          question: "Can we return from Jeddah by plane?",
+          answer: "Yes. You can book the car one way only and fly back from Jeddah or Madinah."
+        }
+      ] },
+  { from: "Makkah", to: "Dubai", slug: "makkah-to-dubai", distance: "1,600 km", time: "16 hours",
+    border: "Al Batha – Ghuwaifat",
+      intro: "Go home from Umrah by road. We collect you from your Makkah hotel and drive you to your address in Dubai, with your Zamzam, gifts and suitcases in one car.",
+      notes: [
+        "Ask your hotel for a late checkout, or leave after Fajr to pass Taif before the heat.",
+        "We suggest one night in Riyadh, then the border the next morning.",
+        "UAE residents: have your Emirates ID ready. Visitors need a valid UAE visa before the border.",
+        "Zamzam is no problem by road, because there is no airline weight limit."
+      ],
+      faqs: [
+        {
+          question: "How much luggage can we bring?",
+          answer: "A Yukon XL or Suburban takes about 6 large suitcases. For more, we send a van or a second car."
+        },
+        {
+          question: "Can we stop in Taif or Riyadh?",
+          answer: "Yes. Both are on the way."
+        },
+        {
+          question: "How long is the border on the way back?",
+          answer: "Usually 1 to 2 hours in total. After Eid and school holidays it can be much longer."
+        }
+      ] },
+  { from: "Madinah", to: "Dubai", slug: "madinah-to-dubai", distance: "1,580 km", time: "16 hours",
+    border: "Al Batha – Ghuwaifat",
+      intro: "A comfortable two-day drive from Madinah back to Dubai, for families who finished their Ziyarah and do not want to fly with many bags.",
+      notes: [
+        "The first day is Madinah to Riyadh through Al Qassim, about 850 km.",
+        "The second day is Riyadh to Dubai through Al Batha, about 1,000 km.",
+        "Madinah dates travel well. Buy them on the last morning and keep them inside the cool car.",
+        "If you prefer shorter days, add a second night in Al Ahsa."
+      ],
+      faqs: [
+        {
+          question: "Can we start after Fajr at the Prophet's Mosque?",
+          answer: "Yes. The driver waits at your hotel after the prayer, and your bags can already be in the car."
+        },
+        {
+          question: "Do the children need their own passports?",
+          answer: "Yes. Every child needs a passport and, if required, a UAE visa."
+        },
+        {
+          question: "Can you drop us in Abu Dhabi or Sharjah?",
+          answer: "Yes. Tell us the address when you ask for the quote."
+        }
+      ] },
+  { from: "Kuwait City", to: "Jeddah", slug: "kuwait-to-jeddah", distance: "1,300 km", time: "13 hours",
+    border: "Al Salmi – Al Ruqi",
+      intro: "A private car from Kuwait to Jeddah, popular with families who travel for Umrah, summer holidays on the Red Sea or to move with extra luggage.",
+      notes: [
+        "The road goes through Hafar Al Batin and Al Qassim or Riyadh, then west to Jeddah.",
+        "It is 13 hours of driving, so we plan one night on the way.",
+        "For Umrah from this direction, the Miqat is Qarn al-Manazil near Taif, or Dhat Irq on the northern road.",
+        "Kuwaiti and other GCC citizens can cross with their national ID."
+      ],
+      faqs: [
+        {
+          question: "Where do we sleep on the way?",
+          answer: "Buraydah or Riyadh. Choose your hotel, or tell us your budget level and we suggest an area."
+        },
+        {
+          question: "Can you take us to Makkah instead of Jeddah?",
+          answer: "Yes. Makkah is before Jeddah on this road, so the trip is a little shorter."
+        },
+        {
+          question: "Is the trip possible in Ramadan?",
+          answer: "Yes. We plan the stops around Iftar and Suhoor."
+        }
+      ] }
 ];
 
 /** Routes that share a city with the given route, then the rest, excluding the route itself. */

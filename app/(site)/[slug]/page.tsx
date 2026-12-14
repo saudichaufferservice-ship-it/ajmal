@@ -6,6 +6,8 @@ import { routes, crossBorderRoutes } from '@/data/routes';
 import { localServices, findLocalService, findCityHub } from '@/data/localServices';
 import LocalServicePage from '@/components/LocalServicePage';
 import CityHubSections from '@/components/CityHubSections';
+import CityGuideSections from '@/components/CityGuideSections';
+import { cityGuides } from '@/data/cityGuides';
 
 /** Cross-border route pages to link from each border-crossing service page. */
 const BORDER_SERVICE_PLACES: Record<string, string[] | 'all'> = {
@@ -23,14 +25,13 @@ function crossBorderRoutesFor(serviceSlug: string) {
   return crossBorderRoutes.filter(r => places.includes(r.from) || places.includes(r.to));
 }
 import BookingForm from '@/components/BookingForm';
-import { Plane, Building2, Clock, ShieldCheck, Map, Shield, Users, Snowflake } from 'lucide-react';
+import { Clock, Shield, Users, Snowflake } from 'lucide-react';
 import Link from 'next/link';
 import Schema from '@/components/Schema';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { notFound } from 'next/navigation';
 import ServiceClustering from '@/components/ServiceClustering';
 import TrustSignals from '@/components/TrustSignals';
-import KnowledgeBlock from '@/components/KnowledgeBlock';
 
 export async function generateStaticParams() {
   const cityParams = cities.map((city) => ({
@@ -154,55 +155,9 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
            </div>
         </section>
 
-        {hub && <CityHubSections hub={hub} />}
-
-        {/* City Specific Expertise */}
-        <section className="py-24 bg-white overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
-               <div className="space-y-12">
-                  <div className="space-y-6">
-                    <p className="text-gold-accent font-bold tracking-[0.4em] uppercase text-xs">Regional Connectivity</p>
-                    <h2 className="text-5xl font-black text-slate-900 uppercase font-heading leading-tight">Corporate & <br /> <span>Diplomatic Care.</span></h2>
-                    <p className="text-slate-500 font-light text-xl leading-relaxed">
-                       Our {city.name} operations are designed for high-performance mobility. We understand the unique logistics of {city.name}&apos;s economic zones and residential protocols.
-                    </p>
-                  </div>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                     {[
-                        { icon: Plane, label: "Airport Protocol", text: "Direct meet-and-greet at arrivals." },
-                        { icon: Building2, label: "Embassy Support", text: "Secure movement for diplomatic missions." },
-                        { icon: Map, label: "Custom Itineraries", text: "Flexible paths for business summits." },
-                        { icon: ShieldCheck, label: "Secure Transport", text: "GPS tracked VIP collection." }
-                     ].map((item, i) => (
-                        <div key={i} className="flex gap-4 group">
-                           <div className="w-12 h-12 bg-slate-50 flex-shrink-0 flex items-center justify-center rounded-2xl group-hover:bg-primary transition-colors">
-                              <item.icon size={22} className="text-primary group-hover:text-white transition-colors" />
-                           </div>
-                           <div className="space-y-1">
-                              <p className="font-bold text-slate-900 text-sm uppercase tracking-wider">{item.label}</p>
-                              <p className="text-xs text-slate-400 font-light">{item.text}</p>
-                           </div>
-                        </div>
-                     ))}
-                  </div>
-               </div>
-
-               <div className="relative">
-                  <div className="aspect-square rounded-[3rem] overflow-hidden shadow-3xl border-8 border-white relative z-10">
-                    <Image 
-                      src="/gmc-fleet/black-gmc-chauffeur-service-ksa.webp" 
-                      alt={`${city.name} Protocol SUV`} 
-                      fill 
-                      className="object-cover" 
-                    />
-                  </div>
-                  <div className="absolute -inset-10 bg-primary/5 rounded-full blur-[100px] -z-0" />
-               </div>
-            </div>
-          </div>
-        </section>
+        {hub
+          ? <CityHubSections hub={hub} />
+          : cityGuides[city.slug] && <CityGuideSections city={city.name} guide={cityGuides[city.slug]} />}
 
         {/* Neighborhood / Service Clustering */}
         <ServiceClustering 
@@ -224,16 +179,6 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
         })()}
 
         <TrustSignals />
-        <KnowledgeBlock 
-          heading={`Regional Logistics Insight: ${city.name}`}
-          context={`Operational protocols for ${city.name} executive ground travel.`}
-          structuredAnswer={`Our ${city.name} operations prioritize absolute discretion and punctuality. We provide specialized bypass paths for airport arrivals and hotel-to-hub executive shuttles.`}
-          bulletPoints={[
-             `Chauffeurs plan to arrive 15 minutes early for every ${city.name} pickup.`,
-             `Bilingual protocol drivers with deep local navigation knowledge.`,
-             `Latest model GMC Yukon XL fleet with privacy-suite interiors.`
-          ]}
-        />
       </>
     );
   }
@@ -306,7 +251,7 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
                    <div className="grid grid-cols-2 gap-8">
                       {[
                         { icon: Shield, label: "Licensed", text: "Licensed & Insured" },
-                        { icon: Clock, label: "Wait Time", text: "60 Mins Inc." },
+                        { icon: Clock, label: "Airport Waiting", text: "60 Minutes Free" },
                         { icon: Users, label: "Drivers", text: "Professional Chauffeurs" },
                         { icon: Snowflake, label: "Fleet", text: "Latest Models" }
                       ].map((spec, i) => (

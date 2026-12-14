@@ -6,7 +6,6 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 import Link from 'next/link';
 import Schema from '@/components/Schema';
 import { notFound } from 'next/navigation';
-import KnowledgeBlock from '@/components/KnowledgeBlock';
 import AirportGuide from '@/components/AirportGuide';
 
 export async function generateStaticParams() {
@@ -206,21 +205,6 @@ export default async function AirportPage({ params }: { params: Promise<{ airpor
                ))}
             </div>
          </div>
-      </section>
-
-      <section className="py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4">
-          <KnowledgeBlock 
-            heading={`Airport Logistics Insight: ${airport.code}`}
-            context={`Operational protocols for ${airport.name} ground travel.`}
-            structuredAnswer={`Our ${airport.code} operations prioritize absolute discretion and punctuality. We provide specialized meet-and-greet in the arrivals hall and support for international luggage handling.`}
-            bulletPoints={[
-               `Real-time flight monitoring to ensure your chauffeur is at the gate on time.`,
-               `60 minutes of complimentary wait time after landing for international flights.`,
-               `Pristine GMC Yukon XL collection directly at terminal executive parking.`
-            ]}
-          />
-        </div>
       </section>
     </>
   );
