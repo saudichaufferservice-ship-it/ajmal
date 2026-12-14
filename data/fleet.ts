@@ -36,8 +36,8 @@ export const vehicles: Vehicle[] = [
     passengers: 7,
     luggage: 6,
     features: ["Three-Row Seating", "Rear Climate Control", "Professional Driver"],
-    // Add the photo to public/fleet/, then set e.g. image: "/fleet/chevrolet-suburban.webp" and photo: true
-    image: "",
+    image: "/gmc-fleet/chevrolet-suburban-with-driver.webp",
+    photo: true,
     main: true,
     category: "Executive SUV",
     description: "Full-length SUV with three rows and a large boot, ideal for families and long cross-border trips."

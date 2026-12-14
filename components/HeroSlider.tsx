@@ -5,12 +5,13 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronRight, ChevronLeft, Users, Briefcase } from 'lucide-react';
 
-/** Real photos of our SUVs. Add Suburban / Tahoe photos here as they become available. */
+/** Real photos of our SUVs. Add the Tahoe here when its photo is available. */
 const SLIDES = [
+  { image: '/gmc-fleet/gmc-yukon-front-sunset.webp', name: 'GMC Yukon', passengers: 7, luggage: 6 },
+  { image: '/gmc-fleet/chevrolet-suburban-black-suv.webp', name: 'Chevrolet Suburban', passengers: 7, luggage: 6 },
   { image: '/gmc-fleet/chauffeur-driven-gmc-yukon-saudi.webp', name: 'GMC Yukon', passengers: 7, luggage: 6 },
-  { image: '/gmc-fleet/premium-gmc-fleet-riyadh.webp', name: 'GMC Yukon', passengers: 7, luggage: 6 },
+  { image: '/gmc-fleet/gmc-yukon-rear-side.webp', name: 'GMC Yukon', passengers: 7, luggage: 6 },
   { image: '/gmc-fleet/vip-gmc-transportation-makkah.webp', name: 'GMC Yukon', passengers: 7, luggage: 6 },
-  { image: '/gmc-fleet/gmc-yukon-xl-luxury-chauffeur-saudi.webp', name: 'GMC Yukon', passengers: 7, luggage: 6 },
 ];
 
 export default function HeroSlider() {

@@ -81,7 +81,7 @@ export default function AboutPage() {
               <div className="relative group">
                  <div className="aspect-[4/3] md:aspect-square rounded-3xl md:rounded-[3rem] overflow-hidden shadow-2xl md:shadow-3xl border-4 md:border-8 border-white relative z-10">
                     <Image 
-                      src="/gmc-fleet/chauffeur-driven-gmc-yukon-saudi.webp" 
+                      src="/gmc-fleet/chevrolet-suburban-black-suv.webp" 
                       alt="Signature Fleet Presence" 
                       fill 
                       className="object-cover group-hover:scale-110 transition-transform duration-[2000ms]" 

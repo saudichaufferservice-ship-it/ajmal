@@ -142,8 +142,8 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-slate-100 rounded-2xl overflow-hidden shadow-sm">
             {[
-              { num: '01', img: "/gmc-fleet/vip-gmc-transportation-makkah.webp", title: "Elite Chauffeurs", desc: "Vetted, bilingual professionals trained in diplomatic protocols and VIP discretion." },
-              { num: '02', img: "/gmc-fleet/premium-gmc-fleet-riyadh.webp", title: "Always Punctual", desc: "Our chauffeurs plan to arrive 15 minutes early, because your time is the priority." },
+              { num: '01', img: "/gmc-fleet/chevrolet-suburban-with-driver.webp", title: "Elite Chauffeurs", desc: "Vetted, bilingual professionals trained in diplomatic protocols and VIP discretion." },
+              { num: '02', img: "/gmc-fleet/gmc-yukon-rear-side.webp", title: "Always Punctual", desc: "Our chauffeurs plan to arrive 15 minutes early, because your time is the priority." },
               { num: '03', img: "/gmc-fleet/chauffeur-driven-gmc-yukon-saudi.webp", title: "5-Star Cabin", desc: "Latest-model GMC Yukons with leather, climate zones, wifi, and refreshments." }
             ].map((f, i) => (
               <div key={i} className="bg-white group p-10 hover:bg-[#0c1320] transition-all duration-500 overflow-hidden relative">
@@ -151,7 +151,7 @@ export default function Home() {
                 <span className="absolute top-6 right-8 text-[80px] font-black text-slate-50 group-hover:text-white/5 leading-none select-none transition-colors">{f.num}</span>
                 {/* Image */}
                 <div className="relative w-full h-44 mb-6 rounded-xl overflow-hidden">
-                  <Image src={f.img} alt={`GMC Yukon with driver: ${f.title}`} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+                  <Image src={f.img} alt={`Black SUV with driver: ${f.title}`} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
                 </div>
                 <h3 className="text-xl font-black text-slate-900 group-hover:text-white mb-3 transition-colors">{f.title}</h3>
                 <p className="text-slate-500 group-hover:text-slate-400 text-sm leading-relaxed transition-colors">{f.desc}</p>
@@ -231,7 +231,7 @@ export default function Home() {
             {/* Image */}
             <div className="relative h-[480px] rounded-2xl overflow-hidden shadow-2xl group">
               <Image
-                src="/gmc-fleet/gmc-yukon-xl-luxury-chauffeur-saudi.webp"
+                src="/gmc-fleet/gmc-yukon-front-sunset.webp"
                 alt="Black GMC Yukon with driver"
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
@@ -284,7 +284,7 @@ export default function Home() {
         <div className="absolute inset-0">
           <div className="absolute inset-0 flex items-center justify-end p-12 opacity-40">
             <div className="relative w-full h-full max-w-xl">
-              <Image src="/gmc-fleet/premium-gmc-fleet-riyadh.webp" alt="GMC Yukon airport transfer" fill sizes="(min-width: 768px) 576px, 100vw" className="object-cover rounded-3xl" />
+              <Image src="/gmc-fleet/black-suv-fleet-night.webp" alt="Row of black SUVs ready for airport transfers" fill sizes="(min-width: 768px) 576px, 100vw" className="object-cover rounded-3xl" />
             </div>
           </div>
           <div className="absolute inset-0 bg-gradient-to-r from-[#0c1320] via-[#0c1320]/80 to-transparent" />
