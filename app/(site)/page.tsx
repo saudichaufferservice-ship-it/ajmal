@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { Shield, Briefcase, Users, Snowflake, Wifi, Coffee, Plane, PhoneCall, ArrowRight } from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
-import BookingForm from '@/components/BookingForm';
+import TripSearch from '@/components/TripSearch';
 import { cities } from '@/data/cities';
 import VIPCars from '@/components/VIPCars';
 import HomeFAQ from '@/components/HomeFAQ';
@@ -126,7 +126,7 @@ export default function Home() {
                 </div>
               </a>
             </div>
-            <BookingForm dark title="Homepage Inquiry" />
+            <TripSearch />
           </div>
         </div>
       </section>

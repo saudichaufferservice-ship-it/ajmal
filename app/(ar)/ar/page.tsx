@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CheckCircle, ArrowLeft, Globe, Clock, ShieldCheck, Car } from 'lucide-react';
-import BookingForm from '@/components/BookingForm';
+import TripSearch from '@/components/TripSearch';
 import Schema from '@/components/Schema';
 import FAQList from '@/components/FAQList';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
@@ -114,7 +114,7 @@ export default function ArabicHome() {
         <div className="max-w-5xl mx-auto px-4">
           <div className="bg-slate-950 rounded-3xl p-6 md:p-12">
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-8">احجز سائقك الخاص الآن</h2>
-            <BookingForm dark locale="ar" title="حجز من الصفحة العربية" />
+            <TripSearch locale="ar" />
           </div>
         </div>
       </section>
