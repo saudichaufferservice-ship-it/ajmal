@@ -19,6 +19,20 @@ export interface Vehicle {
 
 export const vehicles: Vehicle[] = [
   {
+    name: "GMC Yukon 2026",
+    slug: "gmc-yukon-2026",
+    passengers: 7,
+    luggage: 4,
+    features: ["New 2026 Model", "Three-Row Seating", "Professional Driver"],
+    image: "/gmc-fleet/gmc-yukon-2026-with-driver.webp",
+    photo: true,
+    main: true,
+    category: "Executive SUV",
+    description: "The new-shape 2026 Yukon, our latest SUV for airport, business and cross-border trips.",
+    badge: "New 2026 Model",
+    badgeColor: "#701D45"
+  },
+  {
     name: "GMC Yukon",
     slug: "gmc-yukon",
     passengers: 7,
