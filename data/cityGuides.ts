@@ -124,6 +124,7 @@ export const cityGuides: Record<string, CityGuide> = {
     links: [
       { name: "Dammam Airport transfers", href: "/airport-transfer/dammam-airport/" },
       { name: "Dammam to Bahrain", href: "/routes/dammam-to-bahrain/" },
+      { name: "Dammam to Dubai", href: "/routes/dammam-to-dubai/" },
       { name: "Riyadh to Dammam", href: "/routes/riyadh-to-dammam/" },
       { name: "Chauffeur in Al Khobar", href: "/khobar-chauffeur-service/" },
     ],

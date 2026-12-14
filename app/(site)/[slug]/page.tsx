@@ -294,7 +294,7 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
           const borderRoutes = crossBorderRoutesFor(service.slug);
           return borderRoutes.length > 0 && (
             <ServiceClustering
-              title="Riyadh Cross-Border Chauffeur Routes"
+              title="Cross-Border Chauffeur Routes"
               items={borderRoutes.map(r => ({ name: `${r.from} to ${r.to} Chauffeur`, url: `/routes/${r.slug}/` }))}
             />
           );

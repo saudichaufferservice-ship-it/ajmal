@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 const GROUPS = [
   { title: 'من الرياض إلى دول الخليج', match: (from: string) => from === 'الرياض' },
   { title: 'إلى الرياض من دول الخليج', match: (from: string, to: string) => to === 'الرياض' },
-  { title: 'من المنطقة الشرقية إلى البحرين', match: (from: string, to: string) => ['الخبر', 'الدمام'].includes(from) || ['الخبر', 'الدمام'].includes(to) },
+  { title: 'المنطقة الشرقية والبحرين ودبي', match: (from: string, to: string) => from !== 'الرياض' && to !== 'الرياض' },
 ];
 
 const FAQS = [

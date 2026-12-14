@@ -219,6 +219,8 @@ export const blogPosts: BlogPost[] = [
     ],
     links: [
       { name: "Riyadh to Dubai with driver", href: "/routes/riyadh-to-dubai/" },
+      { name: "Dammam to Dubai with driver", href: "/routes/dammam-to-dubai/" },
+      { name: "Bahrain to Dubai with driver", href: "/routes/bahrain-to-dubai/" },
       { name: "Riyadh to Abu Dhabi with driver", href: "/routes/riyadh-to-abu-dhabi/" },
       { name: "UAE border crossing service", href: "/uae-border-crossing-transport/" },
     ],

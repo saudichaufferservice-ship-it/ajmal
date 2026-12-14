@@ -11,6 +11,9 @@ export const AR_ROUTE_SLUGS = [
   'riyadh-to-kuwait', 'kuwait-to-riyadh',
   'khobar-to-bahrain', 'bahrain-to-khobar',
   'dammam-to-bahrain', 'bahrain-to-dammam',
+  'dammam-to-dubai', 'dubai-to-dammam',
+  'khobar-to-dubai', 'dubai-to-khobar',
+  'bahrain-to-dubai', 'dubai-to-bahrain',
 ] as const;
 
 const SET = new Set<string>(AR_ROUTE_SLUGS);

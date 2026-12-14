@@ -56,7 +56,7 @@ interface CrossBorderRoute {
   faqs: RouteFAQ[];
 }
 
-/** A Saudi city that routes start from (Riyadh, Al Khobar, Dammam…). */
+/** A place that routes start from (Riyadh, Al Khobar, Dammam, Bahrain). */
 interface Origin {
   name: string;
   /** Slug fragment, e.g. "riyadh". */
@@ -103,7 +103,7 @@ function pair(o: Origin, r: CrossBorderRoute): Route[] {
   const shared = { distance: r.distance, time: r.time, border: r.border, notes: r.notes, faqs: r.faqs };
   const outboundSlug = `${o.key}-to-${r.key}`;
   const returnSlug = `${r.key}-to-${o.key}`;
-  const via = r.border ? ` via the ${r.border} border crossing` : '';
+  const via = r.border ? ` via the ${r.border} border crossing${r.border.includes(' and ') ? 's' : ''}` : '';
   const stages = [o.stage, ...r.stages];
   return [
     {
@@ -135,6 +135,23 @@ const riyadhPair = (r: CrossBorderRoute) => pair(RIYADH_ORIGIN, r);
 
 const DOCUMENTS_NOTE =
   "Entry rules depend on your nationality and change from time to time, so please confirm your visa requirements before you travel — our team can advise when you book.";
+
+const DUBAI_AREAS = ["Downtown Dubai & Business Bay", "Dubai Marina & JBR", "Palm Jumeirah", "Deira & Bur Dubai", "Dubai hotels and residences", "Dubai International (DXB) & Al Maktoum (DWC) airports"];
+const DUBAI_DESTINATIONS = "any address in Dubai, including Downtown, Dubai Marina, Palm Jumeirah and Dubai International Airport (DXB)";
+const DUBAI_STAGES: RouteStage[] = [
+  { name: "Al Batha border (Saudi Arabia)", detail: "Saudi passport and customs checks at the Al Batha border post." },
+  { name: "Ghuwaifat border (UAE)", detail: "UAE passport and customs checks on the other side of the crossing." },
+  { name: "E11 coastal highway and Abu Dhabi", detail: "The long coastal road through the emirate of Abu Dhabi, with modern service stations for a break." },
+  { name: "Dubai", detail: "Drop-off or collection anywhere in Dubai, including DXB and DWC airports." },
+];
+
+const BAHRAIN_ORIGIN: Origin = {
+  name: "Bahrain",
+  key: "bahrain",
+  areas: ["Manama & Bahrain Bay", "Seef & Sanabis", "Juffair & Adliya", "Amwaj Islands & Muharraq", "Bahrain hotels and residences", "Bahrain International Airport (BAH)"],
+  stage: { name: "Bahrain", detail: "Collection or drop-off at any home, hotel or office in Bahrain, or Bahrain International Airport (BAH)." },
+  addresses: "any home, hotel or office in Bahrain, or Bahrain International Airport (BAH)",
+};
 
 export const crossBorderRoutes: Route[] = [
   ...riyadhPair({
@@ -396,9 +413,84 @@ export const crossBorderRoutes: Route[] = [
       "Causeway queues peak on Thursday evenings, Fridays and public holidays; we time your departure to avoid them where possible.",
     ],
     faqs: [
+      { question: "Do you have a limo from Dammam to Bahrain with pickup in Al Khobar?", answer: "Yes. It is a private car with a driver, so there is no station or fixed time. We collect you in Dammam, stop for other passengers in Al Khobar if you need, and cross the causeway to your address in Bahrain." },
       { question: "How long does it take from Dammam to Bahrain by car?", answer: "About 1 hour 15 minutes of driving for roughly 75 km to Manama, plus time at the King Fahd Causeway border, which varies with the day and time." },
       { question: "Can you take me from Dammam airport (DMM) to Bahrain?", answer: "Yes. We meet you in arrivals at King Fahd International Airport and drive you straight across the causeway to your address in Bahrain." },
       { question: "Can you collect me from Dammam railway station?", answer: "Yes. If you are arriving by train from Riyadh, your chauffeur can meet you at Dammam station and drive you on to Bahrain." },
+    ],
+  }),
+  // Eastern Province & Bahrain ⇄ Dubai (from real Search Console queries, Dec 2026)
+  ...pair(DAMMAM_ORIGIN, {
+    place: "Dubai",
+    key: "dubai",
+    distance: "880 km",
+    time: "9 hours",
+    border: "Al Batha – Ghuwaifat",
+    destinations: DUBAI_DESTINATIONS,
+    areas: DUBAI_AREAS,
+    stages: [
+      { name: "Al Ahsa (Al Hofuf)", detail: "About 1.5 to 2 hours from Dammam, and the last large city before the desert road. A good stop for food and fuel." },
+      ...DUBAI_STAGES,
+    ],
+    notes: [
+      "Dammam is closer to Dubai than Riyadh is, so the drive is about one hour shorter.",
+      "The road goes south through Al Ahsa and the Salwa road, then follows the border area to Al Batha. Fuel stations are far apart there, so we fill up before.",
+      "Arriving in Dammam by train or at King Fahd Airport (DMM)? Your driver can meet you there and continue to Dubai.",
+      "Leave Dammam at about 5 or 6 in the morning to reach Dubai by evening, even with a busy border.",
+    ],
+    faqs: [
+      { question: "How long does it take from Dammam to Dubai by car?", answer: "About 9 hours of driving for roughly 880 km. With the border and rest stops, plan for 11 to 13 hours." },
+      { question: "Can you collect me from Dammam railway station or DMM airport?", answer: "Yes. Send your train or flight number, and the driver waits for you and then drives you directly to Dubai." },
+      { question: "Can other passengers join in Al Khobar, Dhahran or Jubail?", answer: "Yes. Tell us all the pickup addresses when you book, so the stops are in your quote." },
+    ],
+  }),
+  ...pair(KHOBAR_ORIGIN, {
+    place: "Dubai",
+    key: "dubai",
+    distance: "860 km",
+    time: "9 hours",
+    border: "Al Batha – Ghuwaifat",
+    destinations: DUBAI_DESTINATIONS,
+    areas: DUBAI_AREAS,
+    stages: [
+      { name: "Al Uqair and Al Ahsa road", detail: "The road south from Al Khobar towards Al Ahsa, with service stations on the first part of the trip." },
+      ...DUBAI_STAGES,
+    ],
+    notes: [
+      "We have cars in Al Khobar, so the driver starts near you and does not come from Riyadh first.",
+      "Popular with families from Al Khobar and Dhahran, and with company teams who work in both places.",
+      "Aramco or other company compound? Arrange a gate pass for the driver, or meet at the main gate.",
+      "Some travellers ask about going through Bahrain. There is no road from Bahrain to the UAE, so the way to Dubai is always through Al Batha.",
+    ],
+    faqs: [
+      { question: "How far is Dubai from Al Khobar by road?", answer: "About 860 km and 9 hours of driving, plus the border at Al Batha and Ghuwaifat and your rest stops." },
+      { question: "Is there a limo or chauffeur service from Al Khobar to Dubai?", answer: "Yes. You can book a private GMC Yukon, Chevrolet Suburban or Tahoe, a sedan, or a van for a group, all with a driver." },
+      { question: "Can you also drive me from Dubai back to Al Khobar?", answer: "Yes. Book the return with the first trip or later. The driver collects you from any address in Dubai." },
+    ],
+  }),
+  ...pair(BAHRAIN_ORIGIN, {
+    place: "Dubai",
+    key: "dubai",
+    distance: "900 km",
+    time: "9.5 hours",
+    border: "King Fahd Causeway and Al Batha – Ghuwaifat",
+    destinations: DUBAI_DESTINATIONS,
+    areas: DUBAI_AREAS,
+    stages: [
+      { name: "King Fahd Causeway border", detail: "The first border: Bahraini and Saudi checks on the island in the middle of the causeway." },
+      { name: "Al Khobar and Al Ahsa", detail: "Through the Eastern Province of Saudi Arabia, with a stop for food, fuel and prayer." },
+      ...DUBAI_STAGES,
+    ],
+    notes: [
+      "This trip crosses two borders: the King Fahd Causeway, and then Al Batha – Ghuwaifat. The same car and driver stay with you through both.",
+      "There is no direct road between Bahrain and the UAE, so you pass through Saudi Arabia. You need permission to enter or transit Saudi Arabia, even if you do not stay there.",
+      "Avoid starting on Thursday evening or at the end of a holiday, when the causeway is full.",
+      "It is a long day. If you travel with small children, we can plan one night in Al Ahsa or Abu Dhabi.",
+    ],
+    faqs: [
+      { question: "How long is the drive from Bahrain to Dubai?", answer: "About 9.5 hours of driving for roughly 900 km. With two borders and rest stops, plan for 12 to 15 hours." },
+      { question: "Do I need a Saudi visa to go from Bahrain to Dubai by car?", answer: "Yes, unless you are a GCC citizen or your residence gives you entry. You cross Saudi Arabia, so you need a Saudi visa or transit visa, as well as permission to enter the UAE." },
+      { question: "Is it better to fly from Bahrain to Dubai?", answer: "For one person with a small bag, the flight is faster. The car is better for families, for a lot of luggage, for pets with the right papers, or if you do not want to fly." },
     ],
   }),
 ];

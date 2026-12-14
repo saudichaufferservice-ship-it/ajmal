@@ -80,8 +80,10 @@ export default function RouteGuide({ route }: { route: Route }) {
               <ul className="space-y-3 text-slate-600">
                 {[
                   'A passport valid for at least six months for every traveller, including children.',
-                  `A valid Saudi visa, Iqama or exit/re-entry permit as applicable to leave or enter the Kingdom.`,
-                  `Permission to enter ${to === 'Riyadh' ? 'Saudi Arabia' : to}: a visa, eVisa, visa on arrival or GCC residency, depending on your nationality.`,
+                  [from, to].includes('Bahrain') && [from, to].includes('Dubai')
+                    ? 'A Saudi visa or transit visa, because the road passes through Saudi Arabia (not needed for GCC citizens).'
+                    : 'A valid Saudi visa, Iqama or exit/re-entry permit as applicable to leave or enter the Kingdom.',
+                  `Permission to enter ${['Riyadh', 'Al Khobar', 'Dammam', 'Jeddah', 'Makkah', 'Madinah'].includes(to) ? 'Saudi Arabia' : to}: a visa, eVisa, visa on arrival or GCC residency, depending on your nationality.`,
                   'Any supporting documents your nationality requires, such as hotel bookings or onward tickets.',
                 ].map(item => (
                   <li key={item} className="flex gap-3"><CheckCircle size={18} className="text-gold-accent shrink-0 mt-0.5" />{item}</li>
