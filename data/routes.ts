@@ -153,6 +153,16 @@ const BAHRAIN_ORIGIN: Origin = {
   addresses: "any home, hotel or office in Bahrain, or Bahrain International Airport (BAH)",
 };
 
+/** Kuwait places, shared by the Eastern Province and Bahrain routes. */
+const KUWAIT_AREAS = ["Kuwait City & Sharq", "Salmiya & Hawalli", "Mangaf & Fintas", "Ahmadi & Fahaheel", "Kuwait hotels and residences", "Kuwait International Airport (KWI)"];
+const KUWAIT_DESTINATIONS = "any address in Kuwait, including Kuwait City, Salmiya and Kuwait International Airport (KWI)";
+const KUWAIT_STAGES: RouteStage[] = [
+  { name: "Al Jubail", detail: "The coastal highway north passes Jubail, a good place for fuel, food and prayer." },
+  { name: "Al Khafji border (Saudi Arabia)", detail: "Saudi passport and customs checks at the Al Khafji border post on the coast." },
+  { name: "Al Nuwaiseeb border (Kuwait)", detail: "Kuwaiti passport and customs checks on the other side of the crossing." },
+  { name: "Kuwait", detail: "About 1 to 1.5 hours from the border to Kuwait City, Salmiya or Kuwait International Airport (KWI)." },
+];
+
 export const crossBorderRoutes: Route[] = [
   ...riyadhPair({
     place: "Bahrain",
@@ -491,6 +501,77 @@ export const crossBorderRoutes: Route[] = [
       { question: "How long is the drive from Bahrain to Dubai?", answer: "About 9.5 hours of driving for roughly 900 km. With two borders and rest stops, plan for 12 to 15 hours." },
       { question: "Do I need a Saudi visa to go from Bahrain to Dubai by car?", answer: "Yes, unless you are a GCC citizen or your residence gives you entry. You cross Saudi Arabia, so you need a Saudi visa or transit visa, as well as permission to enter the UAE." },
       { question: "Is it better to fly from Bahrain to Dubai?", answer: "For one person with a small bag, the flight is faster. The car is better for families, for a lot of luggage, for pets with the right papers, or if you do not want to fly." },
+    ],
+  }),
+  // Eastern Province & Bahrain ⇄ Kuwait (Al Khafji, the 2nd busiest Saudi land border)
+  ...pair(DAMMAM_ORIGIN, {
+    place: "Kuwait",
+    key: "kuwait",
+    distance: "420 km",
+    time: "4.5 hours",
+    border: "Al Khafji – Al Nuwaiseeb",
+    destinations: KUWAIT_DESTINATIONS,
+    areas: KUWAIT_AREAS,
+    stages: KUWAIT_STAGES,
+    notes: [
+      "This is the shortest way between Saudi Arabia and Kuwait: straight up the coast through Jubail to the Al Khafji border.",
+      "Landing at King Fahd International Airport (DMM)? The airport is north of Dammam, on the way to Kuwait. Your driver meets you in arrivals and drives straight to Kuwait.",
+      "Flying out of Dammam? We collect you anywhere in Kuwait and plan the time so you reach DMM well before your flight.",
+      "Weekends and holidays are busiest at the border, so mornings on weekdays are usually quicker.",
+    ],
+    faqs: [
+      { question: "How long does it take from Dammam to Kuwait by car?", answer: "About 4.5 hours of driving for roughly 420 km, plus time at the Al Khafji – Al Nuwaiseeb border." },
+      { question: "Can you pick me up at Dammam airport (DMM) and drive me to Kuwait?", answer: "Yes. Send your flight number. We track the flight, the driver meets you in arrivals, and the same car takes you to your address in Kuwait. 60 minutes of waiting after landing is free." },
+      { question: "Can you drive me from Kuwait to Dammam airport for my flight?", answer: "Yes. Tell us your flight time and we plan the pickup in Kuwait with extra time for the border." },
+    ],
+  }),
+  ...pair(KHOBAR_ORIGIN, {
+    place: "Kuwait",
+    key: "kuwait",
+    distance: "440 km",
+    time: "4.5 hours",
+    border: "Al Khafji – Al Nuwaiseeb",
+    destinations: KUWAIT_DESTINATIONS,
+    areas: KUWAIT_AREAS,
+    stages: [
+      { name: "Dammam", detail: "The road goes north through Dammam to the coastal highway." },
+      ...KUWAIT_STAGES,
+    ],
+    notes: [
+      "We have cars in Al Khobar, so your driver starts near you.",
+      "Popular with company staff travelling between Al Khobar, Dhahran and Kuwait, and with families visiting relatives.",
+      "Live in an Aramco or company compound? Arrange a gate pass for the driver, or meet at the main gate.",
+      "We can stop at Dammam airport (DMM) on the way to collect another passenger.",
+    ],
+    faqs: [
+      { question: "How far is Kuwait from Al Khobar by road?", answer: "About 440 km and 4.5 hours of driving, plus time at the Al Khafji – Al Nuwaiseeb border." },
+      { question: "Is there a taxi from Al Khobar to Kuwait?", answer: "Yes. Our private taxi and chauffeur service drives you from your door in Al Khobar or Dhahran to your address in Kuwait, in the same car the whole way." },
+      { question: "Can you also drive me back from Kuwait to Al Khobar?", answer: "Yes. Book the return with the first trip or later. The driver collects you anywhere in Kuwait." },
+    ],
+  }),
+  ...pair(BAHRAIN_ORIGIN, {
+    place: "Kuwait",
+    key: "kuwait",
+    distance: "490 km",
+    time: "5.5 hours",
+    border: "King Fahd Causeway and Al Khafji – Al Nuwaiseeb",
+    destinations: KUWAIT_DESTINATIONS,
+    areas: KUWAIT_AREAS,
+    stages: [
+      { name: "King Fahd Causeway border", detail: "The first border: Bahraini and Saudi checks on the island in the middle of the causeway." },
+      { name: "Al Khobar and Dammam", detail: "Through the Eastern Province of Saudi Arabia to the coastal highway north." },
+      ...KUWAIT_STAGES,
+    ],
+    notes: [
+      "This trip crosses two borders: the King Fahd Causeway, and then Al Khafji – Al Nuwaiseeb. The same car and driver stay with you through both.",
+      "There is no direct road between Bahrain and Kuwait, so you pass through Saudi Arabia. You need permission to enter or transit Saudi Arabia, even if you do not stay there.",
+      "Landing at Bahrain International Airport (BAH)? The driver meets you in arrivals and drives you all the way to Kuwait.",
+      "Avoid starting on Thursday evening or at the end of a holiday, when the causeway is full.",
+    ],
+    faqs: [
+      { question: "How long is the drive from Bahrain to Kuwait?", answer: "About 5.5 hours of driving for roughly 490 km. With two borders and a rest stop, plan for 7 to 9 hours." },
+      { question: "Do I need a Saudi visa to go from Bahrain to Kuwait by car?", answer: "Yes, unless you are a GCC citizen or your residence gives you entry. You cross Saudi Arabia, so you need a Saudi visa or transit visa, as well as permission to enter Kuwait." },
+      { question: "Can you pick me up at Bahrain airport and drive me to Kuwait?", answer: "Yes. Send your flight number. We track the flight, and the driver meets you in arrivals at BAH." },
     ],
   }),
 ];

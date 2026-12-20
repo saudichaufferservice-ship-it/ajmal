@@ -257,6 +257,7 @@ export const airports: Airport[] = [
         { place: "Half Moon Bay", distance: "≈ 70 km", time: "≈ 1 hour" },
         { place: "Bahrain via King Fahd Causeway", distance: "≈ 80 km", time: "≈ 1 hour + border", href: "/routes/dammam-to-bahrain/" },
         { place: "Riyadh (intercity)", distance: "≈ 400 km", time: "≈ 4 hours", href: "/routes/khobar-to-riyadh/" },
+        { place: "Kuwait via Al Khafji", distance: "≈ 400 km", time: "≈ 4.5 hours + border", href: "/routes/dammam-to-kuwait/" },
       ],
       tips: [
         "Share your flight number when booking — we track your arrival and adjust the pickup time.",
@@ -270,6 +271,7 @@ export const airports: Airport[] = [
         { question: "Where will my chauffeur meet me at Dammam airport?", answer: "In the arrivals hall at King Fahd International Airport, holding a name board. We confirm the meeting point and the chauffeur's contact details before you land." },
         { question: "What happens if my flight is delayed?", answer: "We track your flight and adjust the pickup to your actual landing time." },
         { question: "Can you take me from Dammam airport to Bahrain?", answer: "Yes. We can drive you from DMM across the King Fahd Causeway to any address in Bahrain. Make sure you have your passport and any visa you need." },
+        { question: "Can you drive me from Dammam airport to Kuwait?", answer: "Yes. The airport is north of Dammam, on the way to Kuwait. Your driver meets you in arrivals and drives you through the Al Khafji – Al Nuwaiseeb border to your address in Kuwait, in the same car." },
         { question: "Do you offer transfers from Al Khobar to Dammam airport?", answer: "Yes. We collect you from anywhere in Al Khobar, Dhahran or Dammam and plan the pickup so you reach the airport in good time for your flight." },
         { question: "How much is a Dammam airport transfer?", answer: "It depends on the vehicle and your pickup or drop-off address. Message us on WhatsApp with your flight and destination for a quote in minutes." },
       ],
@@ -280,6 +282,8 @@ export const airports: Airport[] = [
         { name: "Al Khobar to Riyadh car with driver", href: "/routes/khobar-to-riyadh/" },
         { name: "Dammam to Bahrain car with driver", href: "/routes/dammam-to-bahrain/" },
         { name: "Al Khobar to Bahrain car with driver", href: "/routes/khobar-to-bahrain/" },
+        { name: "Dammam to Kuwait car with driver", href: "/routes/dammam-to-kuwait/" },
+        { name: "Bahrain airport transfer", href: "/airport-transfer/bahrain-airport/" },
       ],
     },
   },
@@ -429,6 +433,48 @@ export const airports: Airport[] = [
         }
       ]
     } },
+  { name: "Bahrain International Airport", slug: "bahrain-airport", city: "Bahrain", code: "BAH",
+    seo: {
+      title: "Bahrain Airport Transfer (BAH) to Khobar, Dammam, Riyadh & Kuwait",
+      h1: "Bahrain Airport Transfer (BAH) to Saudi Arabia & Kuwait",
+      subtitle: "Private car with driver from Bahrain International Airport across the King Fahd Causeway, in the same car to your door",
+      metaDescription: "Bahrain Airport (BAH) transfer with driver to Al Khobar, Dammam, Dhahran, Riyadh and Kuwait. Meet & greet, flight tracking, same car across the causeway.",
+      intro: [
+        "Many travellers to the Eastern Province land at Bahrain International Airport (BAH) and continue by road. The airport is on Muharraq island, and the King Fahd Causeway to Saudi Arabia is about 30 to 40 minutes away.",
+        "Your driver meets you in arrivals, helps with your bags and drives you across the causeway to Al Khobar, Dammam, Dhahran or Riyadh, or on to Kuwait, without changing cars. Flying out of Bahrain? We collect you in Saudi Arabia or Kuwait and plan extra time for the causeway."
+      ],
+      drives: [
+        { place: "Al Khobar", distance: "≈ 60 km", time: "≈ 1 hour + border", href: "/routes/bahrain-to-khobar/" },
+        { place: "Dhahran & Saudi Aramco", distance: "≈ 65 km", time: "≈ 1 hour + border", href: "/khobar-chauffeur-service/" },
+        { place: "Dammam", distance: "≈ 80 km", time: "≈ 1.25 hours + border", href: "/routes/bahrain-to-dammam/" },
+        { place: "Dammam airport (DMM)", distance: "≈ 100 km", time: "≈ 1.5 hours + border", href: "/airport-transfer/dammam-airport/" },
+        { place: "Riyadh", distance: "≈ 480 km", time: "≈ 5 hours + border", href: "/routes/bahrain-to-riyadh/" },
+        { place: "Kuwait", distance: "≈ 490 km", time: "≈ 5.5 hours + 2 borders", href: "/routes/bahrain-to-kuwait/" },
+        { place: "Dubai", distance: "≈ 900 km", time: "≈ 9.5 hours + 2 borders", href: "/routes/bahrain-to-dubai/" }
+      ],
+      tips: [
+        "Send us your flight number, not only the time. We track the flight and adjust the pickup.",
+        "After landing, 60 minutes of waiting is free.",
+        "Keep your passport and Saudi visa, Iqama or GCC ID ready. You need them at the causeway.",
+        "Thursday evening, weekends and the end of holidays are busiest on the causeway. For a departure flight, leave extra time.",
+        "Going to Kuwait or Dubai? You also cross a second border, so check you have permission to enter that country."
+      ],
+      faqs: [
+        { question: "Can you pick me up at Bahrain airport and drive me to Saudi Arabia?", answer: "Yes. The driver meets you in arrivals at BAH and drives you across the King Fahd Causeway to your address in Al Khobar, Dammam, Dhahran, Riyadh or anywhere in the Eastern Province, in the same car." },
+        { question: "How long from Bahrain airport to Al Khobar?", answer: "About 1 hour of driving for roughly 60 km, plus the time at the causeway border. On a quiet day the whole trip takes about 1.5 hours." },
+        { question: "Can you take me from Bahrain airport to Kuwait?", answer: "Yes. You cross the causeway into Saudi Arabia and then the Al Khafji – Al Nuwaiseeb border into Kuwait, with the same car and driver. You need permission to enter Saudi Arabia and Kuwait." },
+        { question: "Can you drive me from Al Khobar or Dammam to Bahrain airport for my flight?", answer: "Yes. Tell us your flight time and we plan the pickup with extra time for the causeway." },
+        { question: "What documents do I need?", answer: "A passport for every traveller, and a Saudi visa, Iqama or GCC ID to enter Saudi Arabia. Entry rules depend on your nationality, so please check them before you travel." }
+      ],
+      related: [
+        { name: "Bahrain to Al Khobar with driver", href: "/routes/bahrain-to-khobar/" },
+        { name: "Bahrain to Dammam with driver", href: "/routes/bahrain-to-dammam/" },
+        { name: "Bahrain to Riyadh with driver", href: "/routes/bahrain-to-riyadh/" },
+        { name: "Bahrain to Kuwait with driver", href: "/routes/bahrain-to-kuwait/" },
+        { name: "King Fahd Causeway guide", href: "/blog/king-fahd-causeway-guide/" },
+        { name: "Bahrain border crossing service", href: "/bahrain-border-crossing-transport/" }
+      ]
+    } },
   { name: "Kuwait International Airport", slug: "kuwait-airport", city: "Kuwait", code: "KWI",
     seo: {
       title: "Kuwait Airport Transfer (KWI) to Kuwait City & Riyadh",
@@ -456,10 +502,22 @@ export const airports: Airport[] = [
           time: "≈ 1 hour"
         },
         {
-          place: "Dammam",
-          distance: "≈ 400 km",
-          time: "≈ 4 hours + border",
-          href: "/dammam-chauffeur-service/"
+          place: "Dammam & Dammam airport (DMM)",
+          distance: "≈ 420 km",
+          time: "≈ 4.5 hours + border",
+          href: "/routes/kuwait-to-dammam/"
+        },
+        {
+          place: "Al Khobar",
+          distance: "≈ 440 km",
+          time: "≈ 4.5 hours + border",
+          href: "/routes/kuwait-to-khobar/"
+        },
+        {
+          place: "Bahrain",
+          distance: "≈ 490 km",
+          time: "≈ 5.5 hours + 2 borders",
+          href: "/routes/kuwait-to-bahrain/"
         },
         {
           place: "Riyadh",
@@ -502,8 +560,12 @@ export const airports: Airport[] = [
           href: "/routes/kuwait-to-jeddah/"
         },
         {
-          name: "Chauffeur service in Dammam",
-          href: "/dammam-chauffeur-service/"
+          name: "Kuwait to Dammam with driver",
+          href: "/routes/kuwait-to-dammam/"
+        },
+        {
+          name: "Kuwait to Bahrain with driver",
+          href: "/routes/kuwait-to-bahrain/"
         }
       ]
     } },

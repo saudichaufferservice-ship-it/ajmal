@@ -72,6 +72,7 @@ export default function Footer() {
                 { name: 'Al Khobar Chauffeur', href: '/khobar-chauffeur-service/' },
                 { name: 'Hourly Chauffeur Khobar', href: '/hourly-chauffeur-khobar/' },
                 { name: 'Dammam Airport Transfer', href: '/airport-transfer/dammam-airport/' },
+                { name: 'Bahrain Airport Transfer', href: '/airport-transfer/bahrain-airport/' },
                 { name: 'Jeddah Chauffeur', href: '/jeddah-chauffeur-service/' },
                 { name: 'Madinah Chauffeur', href: '/madinah-chauffeur-service/' }
               ].map((link) => (

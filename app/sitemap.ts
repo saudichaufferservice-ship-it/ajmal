@@ -21,8 +21,9 @@ const PRIORITY_ROUTES = new Set([
   'riyadh-to-khobar', 'khobar-to-riyadh', 'riyadh-to-jeddah', 'jeddah-to-riyadh',
   'khobar-to-bahrain', 'bahrain-to-khobar', 'dammam-to-bahrain', 'bahrain-to-dammam',
   'dammam-to-dubai', 'dubai-to-dammam', 'khobar-to-dubai', 'dubai-to-khobar', 'bahrain-to-dubai', 'dubai-to-bahrain',
+  'dammam-to-kuwait', 'kuwait-to-dammam', 'khobar-to-kuwait', 'kuwait-to-khobar', 'bahrain-to-kuwait', 'kuwait-to-bahrain',
 ]);
-const PRIORITY_AIRPORTS = new Set(['riyadh-airport', 'dammam-airport']);
+const PRIORITY_AIRPORTS = new Set(['riyadh-airport', 'dammam-airport', 'bahrain-airport']);
 const PRIORITY_HUBS = new Set(cityHubs.map(h => h.citySlug));
 
 type Entry = MetadataRoute.Sitemap[number];

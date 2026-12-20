@@ -82,7 +82,7 @@ export default function RouteGuide({ route }: { route: Route }) {
               <ul className="space-y-3 text-slate-600">
                 {[
                   'A passport valid for at least six months for every traveller, including children.',
-                  [from, to].includes('Bahrain') && [from, to].includes('Dubai')
+                  [from, to].includes('Bahrain') && [from, to].some(p => ['Dubai', 'Kuwait'].includes(p))
                     ? 'A Saudi visa or transit visa, because the road passes through Saudi Arabia (not needed for GCC citizens).'
                     : 'A valid Saudi visa, Iqama or exit/re-entry permit as applicable to leave or enter the Kingdom.',
                   `Permission to enter ${['Riyadh', 'Al Khobar', 'Dammam', 'Jeddah', 'Makkah', 'Madinah'].includes(to) ? 'Saudi Arabia' : to}: a visa, eVisa, visa on arrival or GCC residency, depending on your nationality.`,
