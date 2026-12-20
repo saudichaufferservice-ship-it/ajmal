@@ -21,7 +21,7 @@ export function generalRouteFaqs(route: Route): RouteFAQ[] {
     {
       question: `Is this the same as a taxi from ${route.from} to ${route.to}?`,
       answer: route.border
-        ? `No. It is a private, pre-booked chauffeur transfer, a premium alternative to a cross-border taxi. Your quote is agreed before you travel, the car is reserved for you alone, and the same chauffeur stays with you through the ${route.border} border to your door in ${route.to}.`
+        ? `Yes, it is a private taxi from ${route.from} to ${route.to}, but better: it is booked in advance with an agreed quote, the car is only for you and your group, and the same chauffeur stays with you through the ${route.border} border to your door in ${route.to}. No sharing and no changing cars at the border.`
         : `No. It is a private, pre-booked chauffeur transfer, a premium alternative to a taxi or shared ride. Your quote is agreed before you travel, the car is reserved for you alone, and your chauffeur drives you door to door.`,
     },
     {

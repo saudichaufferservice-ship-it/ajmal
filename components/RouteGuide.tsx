@@ -7,6 +7,8 @@ import VehicleChoice from '@/components/VehicleChoice';
 
 const WA = 'https://wa.me/966549100151';
 const waText = (text: string) => `${WA}?text=${encodeURIComponent(text)}`;
+/** First number in a distance such as "1,000 km" or "700–800 km". */
+const km = (d: string) => Number((d.match(/[\d,]+/)?.[0] ?? '0').replace(/,/g, ''));
 
 function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
   return (
@@ -137,6 +139,44 @@ export default function RouteGuide({ route }: { route: Route }) {
                   </ul>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── Car with driver or flying (long cross-border trips) ── */}
+      {border && km(route.distance) >= 300 && (
+        <section id="car-or-flying" className="py-24 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              eyebrow="Compare"
+              title={`${from} to ${to}: car with driver or flying?`}
+              intro="Both are good choices. It depends on how many people travel, how much luggage you have and where exactly you start and finish."
+            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-white rounded-2xl p-8 border border-gold-accent/40">
+                <h3 className="font-black text-slate-900 text-xl mb-4">Car with driver is better when…</h3>
+                <ul className="space-y-3 text-slate-600 text-sm leading-relaxed">
+                  {[
+                    'You travel as a family or group: one car carries everyone, and you pay for the car, not for each seat.',
+                    'You have a lot of luggage, shopping, prams or wheelchairs. There are no airline baggage limits.',
+                    `You want to go from your door in ${from} to your exact address in ${to}, with no airport transfers at either end.`,
+                    'You prefer not to fly, or there are no good flights on your date.',
+                    'You want to stop when you need to, for prayer, food or rest.',
+                  ].map(t => <li key={t} className="flex gap-3"><CheckCircle className="text-gold-accent shrink-0 mt-0.5" size={18} />{t}</li>)}
+                </ul>
+              </div>
+              <div className="bg-white rounded-2xl p-8 border border-slate-100">
+                <h3 className="font-black text-slate-900 text-xl mb-4">Flying may be better when…</h3>
+                <ul className="space-y-3 text-slate-600 text-sm leading-relaxed">
+                  {[
+                    'You travel alone with a small bag.',
+                    'You live close to the airport at both ends.',
+                    'You must arrive within a few hours and the flight times suit you.',
+                  ].map(t => <li key={t} className="flex gap-3"><CheckCircle className="text-slate-400 shrink-0 mt-0.5" size={18} />{t}</li>)}
+                </ul>
+                <p className="text-slate-500 text-sm mt-6">Flying but need a ride to or from the airport? We also do airport transfers with meet and greet.</p>
+              </div>
             </div>
           </div>
         </section>

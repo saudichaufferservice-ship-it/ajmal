@@ -31,11 +31,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!route) return {};
 
   return {
-    title: { absolute: `${route.from} to ${route.to} Chauffeur & Car with Driver` },
+    title: { absolute: route.border ? `${route.from} to ${route.to} Private Taxi & Chauffeur – Car with Driver` : `${route.from} to ${route.to} Chauffeur & Car with Driver` },
     description: route.border
       ? (route.border.length > 30
-        ? `Private car with driver & transfer from ${route.from} to ${route.to}: the same chauffeur door to door across the border. ${route.distance}, ${route.time}. Quote in 2 min.`
-        : `Private car with driver & transfer from ${route.from} to ${route.to}: the same chauffeur through the ${route.border} border. ${route.distance}, ${route.time}. Quote in 2 min.`)
+        ? `Private taxi & car with driver from ${route.from} to ${route.to}: the same chauffeur door to door across the border. ${route.distance}, ${route.time}. Quote in 2 min.`
+        : `Private taxi & car with driver from ${route.from} to ${route.to}: the same chauffeur through the ${route.border} border. ${route.distance}, ${route.time}. Quote in 2 min.`)
       : `Private car with driver & transfer from ${route.from} to ${route.to}, a premium taxi alternative. Door to door, ${route.distance}, about ${route.time}. Quote in 2 min.`,
     alternates: {
       canonical: `/routes/${route.slug}/`,
@@ -134,7 +134,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               </div>
               
               <h1 className="text-[32px] font-normal leading-tight text-black uppercase md:capitalize">
-                {route.from} to {route.to} Chauffeur & Car with Driver
+                {route.from} to {route.to} {route.border ? 'Private Taxi & Chauffeur' : 'Chauffeur & Car with Driver'}
                 <span className="block text-lg md:text-xl text-gray-500 normal-case mt-2">{route.border ? 'Private transfer: the same car & chauffeur door to door, through the border' : 'Private transfer & chauffeur service, door to door'}</span>
               </h1>
 
