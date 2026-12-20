@@ -159,6 +159,18 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
           ? <CityHubSections hub={hub} />
           : cityGuides[city.slug] && <CityGuideSections city={city.name} guide={cityGuides[city.slug]} />}
 
+        {/* Local service pages for cities without a hub (Dammam shares the Al Khobar pages) */}
+        {!hub && (() => {
+          const serviceCity = slug === 'dammam-chauffeur-service' ? 'khobar-chauffeur-service' : slug;
+          const cityServices = localServices.filter(s => s.citySlug === serviceCity);
+          return cityServices.length > 0 && (
+            <ServiceClustering
+              title={`Car with Driver Services in ${city.name}`}
+              items={cityServices.map(s => ({ name: s.h1, url: `/${s.slug}/` }))}
+            />
+          );
+        })()}
+
         {/* Neighborhood / Service Clustering */}
         <ServiceClustering 
           title={`Executive Mobility in ${city.name}`}
