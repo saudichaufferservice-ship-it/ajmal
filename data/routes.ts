@@ -229,7 +229,7 @@ export const crossBorderRoutes: Route[] = [
     key: "dubai",
     areas: ["Downtown Dubai & Business Bay","Dubai Marina & JBR","Palm Jumeirah","Deira & Bur Dubai","Dubai hotels and residences","Dubai International (DXB) & Al Maktoum (DWC) airports"],
     stages: [
-      { name: "Eastern Province", detail: "A long highway stretch southeast across the Kingdom, with planned rest and prayer stops." },
+      { name: "Al Hofuf (Al Ahsa)", detail: "Our drivers go through Al Hofuf in Al Ahsa, the usual stop for rest, prayer, food and fuel before the long road to the border." },
       { name: "Al Batha border (Saudi Arabia)", detail: "Saudi exit or entry formalities at the Al Batha border post." },
       { name: "Ghuwaifat border (UAE)", detail: "UAE entry or exit formalities on the other side of the crossing." },
       { name: "E11 coastal highway via Abu Dhabi", detail: "A long coastal drive through the emirate of Abu Dhabi — a good place for a final break." },
@@ -240,7 +240,7 @@ export const crossBorderRoutes: Route[] = [
     border: "Al Batha – Ghuwaifat",
     destinations: "any address in Dubai, including Downtown, Dubai Marina, Palm Jumeirah and Dubai International Airport (DXB)",
     notes: [
-      "This is one of the longest road journeys in the GCC: southeast through Al Ahsa to the Al Batha border on the Saudi side and Ghuwaifat on the UAE side.",
+      "This is one of the longest road journeys in the GCC: southeast through Al Hofuf in Al Ahsa to the Al Batha border on the Saudi side and Ghuwaifat on the UAE side.",
       "After the border, the road runs along the coast through the emirate of Abu Dhabi before reaching Dubai.",
       "We plan regular rest and prayer stops so the journey stays comfortable for families and older travellers.",
       "For groups, larger vehicles such as the Mercedes Vito or Sprinter can be arranged on request.",
@@ -265,7 +265,7 @@ export const crossBorderRoutes: Route[] = [
     key: "abu-dhabi",
     areas: ["Abu Dhabi Corniche & Al Maryah Island","Yas Island","Saadiyat Island","Khalifa City & Mohammed Bin Zayed City","Abu Dhabi hotels and residences","Zayed International Airport (AUH)"],
     stages: [
-      { name: "Eastern Province", detail: "A long highway stretch southeast across the Kingdom, with planned rest and prayer stops." },
+      { name: "Al Hofuf (Al Ahsa)", detail: "Our drivers go through Al Hofuf in Al Ahsa, the usual stop for rest, prayer, food and fuel before the long road to the border." },
       { name: "Al Batha border (Saudi Arabia)", detail: "Saudi exit or entry formalities at the Al Batha border post." },
       { name: "Ghuwaifat border (UAE)", detail: "UAE entry or exit formalities on the other side of the crossing." },
       { name: "E11 coastal highway", detail: "A straight coastal drive between the border and the capital of the UAE." },
@@ -276,7 +276,7 @@ export const crossBorderRoutes: Route[] = [
     border: "Al Batha – Ghuwaifat",
     destinations: "any address in Abu Dhabi, including the Corniche, Yas Island, Saadiyat Island and Zayed International Airport (AUH)",
     notes: [
-      "The route runs southeast through Al Ahsa to the Al Batha border on the Saudi side and Ghuwaifat on the UAE side.",
+      "The route runs southeast through Al Hofuf in Al Ahsa to the Al Batha border on the Saudi side and Ghuwaifat on the UAE side.",
       "From the border it is a straight coastal drive along the E11 into Abu Dhabi city.",
       "We include rest and prayer stops along the way, with Al Hofuf a common first stop.",
       "Onward travel to Dubai or Al Ain can be added to the same booking.",
