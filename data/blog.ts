@@ -94,9 +94,9 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   {
-    title: "Riyadh to Qatar by Road: Salwa & Abu Samra Border Guide",
+    title: "Salwa & Abu Samra Border Guide: Saudi Arabia to Qatar by Road",
     slug: "salwa-abu-samra-border-guide",
-    excerpt: "Travel from Riyadh to Doha by car through the Salwa and Abu Samra border: documents, pre-registration, waiting times and rest stops.",
+    excerpt: "Crossing the Salwa (Saudi) – Abu Samra (Qatar) border by car: documents, pre-registration, waiting times and rest stops on the way to Doha.",
     date: "December 14, 2026",
     updated: "December 14, 2026",
     image: "/gmc-fleet/toyota-land-cruiser-qatar.webp",

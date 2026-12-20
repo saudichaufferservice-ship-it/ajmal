@@ -182,8 +182,8 @@ export const cityHubs: CityHub[] = [
   {
     citySlug: 'riyadh-chauffeur-service',
     city: 'Riyadh',
-    title: 'Chauffeur Service in Riyadh – Car with Driver',
-    metaDescription: 'Private chauffeur & car with driver in Riyadh: hourly hire, point-to-point rides, RUH airport transfers and trips to Dubai, Qatar & Bahrain. WhatsApp quote.',
+    title: 'Chauffeur Service in Riyadh 24/7 – Private Car with Driver',
+    metaDescription: 'Licensed Riyadh chauffeur since 2018: GMC Yukon & Suburban, Arabic & English speaking drivers, RUH airport, hourly hire and trips to Dubai, Qatar & Bahrain.',
     subtitle: 'Car with driver for hourly hire, point-to-point rides, airport transfers and intercity trips',
     intro: [
       'From the business towers of KAFD and Olaya to the Diplomatic Quarter and historic Diriyah, Riyadh is best experienced with a private chauffeur. Our drivers know the city, its traffic patterns and its drop-off points, so you arrive on time and relaxed.',

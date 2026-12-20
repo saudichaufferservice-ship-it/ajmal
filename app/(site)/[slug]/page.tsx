@@ -51,8 +51,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (city && slug.endsWith('-chauffeur-service')) {
     const hub = findCityHub(slug);
     return {
-      title: { absolute: hub ? hub.title : `Chauffeur Service in ${city.name} – Car with Driver` },
-      description: hub?.metaDescription ?? `Private chauffeur & car with driver in ${city.name}: airport transfers, hourly hire, city rides and intercity trips. Get a WhatsApp quote in 2 minutes.`,
+      title: { absolute: hub ? hub.title : `Chauffeur Service in ${city.name} 24/7 – Private Car with Driver` },
+      description: hub?.metaDescription ?? `Private chauffeur & car with driver in ${city.name}, 24/7: airport transfers, hourly hire, city rides and intercity trips. Arabic & English speaking drivers.`,
       alternates: { canonical: `/${slug}/` },
     };
   }
