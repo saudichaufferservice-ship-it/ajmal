@@ -30,7 +30,7 @@ export default function LocalServicePage({ service }: { service: LocalService })
   const hub = findCityHub(service.citySlug);
   const siblings = localServices.filter(s => s.citySlug === service.citySlug && s.slug !== service.slug);
   const hubRoutes = (hub?.routeSlugs ?? []).map(slug => routes.find(r => r.slug === slug)).filter(r => r !== undefined);
-  const kindLabel = service.kind === 'hourly' ? 'hourly hire' : 'a point-to-point transfer';
+  const kindLabel = service.label ? `a ${service.label.toLowerCase()}` : service.kind === 'hourly' ? 'hourly hire' : 'a point-to-point transfer';
   const waQuote = `https://wa.me/966549100151?text=${encodeURIComponent(`Hello! I would like a quote for ${kindLabel} with a chauffeur in ${service.city}.`)}`;
 
   return (
@@ -39,7 +39,7 @@ export default function LocalServicePage({ service }: { service: LocalService })
         type="Service"
         data={{
           name: service.h1,
-          serviceType: service.kind === 'hourly' ? 'Hourly Chauffeur Service' : 'Point-to-Point Chauffeur Transfer',
+          serviceType: service.label ?? (service.kind === 'hourly' ? 'Hourly Chauffeur Service' : 'Point-to-Point Chauffeur Transfer'),
           description: service.metaDescription,
           provider: { '@id': SITE },
           areaServed: { '@type': 'City', name: service.city, containedInPlace: { '@type': 'Country', name: 'Saudi Arabia' } },
@@ -71,7 +71,7 @@ export default function LocalServicePage({ service }: { service: LocalService })
           <nav aria-label="Breadcrumb" className="text-xs text-slate-400">
             <Link href="/" className="hover:text-white">Home</Link> <span className="mx-2">/</span>
             <Link href={`/${service.citySlug}/`} className="hover:text-white">{service.city}</Link> <span className="mx-2">/</span>
-            <span className="text-slate-200">{service.kind === 'hourly' ? 'Hourly Chauffeur' : 'Point-to-Point'}</span>
+            <span className="text-slate-200">{service.label ?? (service.kind === 'hourly' ? 'Hourly Chauffeur' : 'Point-to-Point')}</span>
           </nav>
           <h1 className="text-4xl md:text-5xl font-black leading-tight text-white">{service.h1}</h1>
           <p className="text-lg md:text-xl text-slate-200 max-w-3xl mx-auto">{service.subtitle}</p>
@@ -128,7 +128,7 @@ export default function LocalServicePage({ service }: { service: LocalService })
       <section className="py-24 bg-slate-950 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-[11px] uppercase tracking-[0.3em] text-gold-accent font-bold mb-4">How it works</p>
-          <h2 className="text-3xl md:text-4xl font-black mb-12">Book your {service.kind === 'hourly' ? 'hourly chauffeur' : 'transfer'} in {service.city} in 4 steps</h2>
+          <h2 className="text-3xl md:text-4xl font-black mb-12">Book your {service.label ? service.label.toLowerCase() : service.kind === 'hourly' ? 'hourly chauffeur' : 'transfer'} in {service.city} in 4 steps</h2>
           <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {HOW_IT_WORKS[service.kind].map((step, i) => (
               <li key={step.title} className="space-y-3">

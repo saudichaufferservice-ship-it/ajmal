@@ -68,6 +68,9 @@ export default function Footer() {
               {[
                 { name: 'Riyadh Chauffeur', href: '/riyadh-chauffeur-service/' },
                 { name: 'Hourly Chauffeur Riyadh', href: '/hourly-chauffeur-riyadh/' },
+                { name: 'Full-Day Car with Driver Riyadh', href: '/full-day-car-with-driver-riyadh/' },
+                { name: 'Event Chauffeur Riyadh', href: '/event-chauffeur-riyadh/' },
+                { name: 'Corporate Chauffeur Riyadh', href: '/corporate-chauffeur-riyadh/' },
                 { name: 'Riyadh Airport Transfer', href: '/airport-transfer/riyadh-airport/' },
                 { name: 'Al Khobar Chauffeur', href: '/khobar-chauffeur-service/' },
                 { name: 'Hourly Chauffeur Khobar', href: '/hourly-chauffeur-khobar/' },
