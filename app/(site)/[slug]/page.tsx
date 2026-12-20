@@ -13,7 +13,7 @@ import { cityGuides } from '@/data/cityGuides';
 const BORDER_SERVICE_PLACES: Record<string, string[] | 'all'> = {
   'saudi-border-crossing-transport': 'all',
   'uae-border-crossing-transport': ['Dubai', 'Abu Dhabi'],
-  'kuwait-border-crossing-transport': ['Kuwait City'],
+  'kuwait-border-crossing-transport': ['Kuwait City', 'Kuwait'],
   'bahrain-border-crossing-transport': ['Bahrain'],
   'qatar-border-crossing-transport': ['Doha, Qatar'],
 };
@@ -95,9 +95,9 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
           data={{
             name: `Chauffeur Service in ${city.name}`,
             serviceType: "Chauffeur Service",
-            description: `Professional chauffeur service in ${city.name}, Saudi Arabia.`,
+            description: `Professional chauffeur service in ${city.name}, ${city.country ?? 'Saudi Arabia'}.`,
             provider: { "@id": "https://saudichauffeurservice.com" },
-            areaServed: { "@type": "City", "name": city.name, "containedInPlace": { "@type": "Country", "name": "Saudi Arabia" } },
+            areaServed: { "@type": "City", "name": city.name, "containedInPlace": { "@type": "Country", "name": city.country ?? "Saudi Arabia" } },
             url: `https://saudichauffeurservice.com/${slug}/`
           }}
         />
@@ -171,14 +171,16 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
           );
         })()}
 
-        {/* Neighborhood / Service Clustering */}
-        <ServiceClustering 
-          title={`Executive Mobility in ${city.name}`}
-          items={services.map(s => ({
-            name: `${s.title} in ${city.name}`,
-            url: `/${s.slug}/`
-          }))}
-        />
+        {/* Saudi-wide services (not shown on Dubai, Doha and Bahrain pages) */}
+        {!city.country && (
+          <ServiceClustering
+            title={`Executive Mobility in ${city.name}`}
+            items={services.map(s => ({
+              name: `${s.title} in ${city.name}`,
+              url: `/${s.slug}/`
+            }))}
+          />
+        )}
 
         {(() => {
           const cityRoutes = routes.filter(r => r.from.includes(city.name) || r.to.includes(city.name));

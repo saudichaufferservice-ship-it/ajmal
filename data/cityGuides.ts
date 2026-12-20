@@ -12,6 +12,93 @@ export interface CityGuide {
 
 /** Keyed by city slug. */
 export const cityGuides: Record<string, CityGuide> = {
+  dubai: {
+    intro: [
+      "Dubai is spread along more than 50 km of coast, from Deira and the Creek to Dubai Marina and beyond. With a private car and driver you move between meetings, malls, hotels and the airport without waiting for a taxi.",
+      "We drive guests inside Dubai by the hour or for a full day, to events and conferences, to weddings, and on day trips to Abu Dhabi. We also drive door to door between Dubai and Saudi Arabia, Bahrain and Qatar in the same car.",
+    ],
+    placesTitle: "Where our guests go in Dubai",
+    places: [
+      { name: "Downtown Dubai", text: "Burj Khalifa, Dubai Mall and the Dubai Opera, with drop-off at the right entrance." },
+      { name: "DIFC and Business Bay", text: "Offices and meetings along Sheikh Zayed Road, with the car waiting outside." },
+      { name: "Dubai Marina, JBR and Palm Jumeirah", text: "Hotels, beaches and restaurants on the coast." },
+      { name: "Old Dubai", text: "Al Fahidi, the Creek and the gold and spice souqs in Deira." },
+    ],
+    tips: [
+      "Sheikh Zayed Road is busiest from 7 to 10 in the morning and 5 to 8 in the evening.",
+      "On New Year's Eve and big event nights, roads around Downtown close early. Book ahead and plan the pickup point with us.",
+      "Driving from Saudi Arabia? See our Riyadh to Dubai and Dammam to Dubai pages for the border and documents.",
+    ],
+    faqs: [
+      { question: "Do you offer a car with driver inside Dubai?", answer: "Yes. Book by the hour, for a full day or for several days, for meetings, shopping, events or sightseeing." },
+      { question: "Can you drive me from Dubai to Saudi Arabia?", answer: "Yes. The same car and driver take you through the Ghuwaifat – Al Batha border to Riyadh, Al Khobar or Dammam." },
+      { question: "Can you collect me from Dubai airport?", answer: "Yes. We meet you at DXB or DWC, help with your bags and drive you to your hotel or onward to Abu Dhabi or Saudi Arabia." },
+    ],
+    links: [
+      { name: "Dubai airport transfers", href: "/airport-transfer/dubai-airport/" },
+      { name: "Dubai to Riyadh with driver", href: "/routes/dubai-to-riyadh/" },
+      { name: "Dubai to Al Khobar with driver", href: "/routes/dubai-to-khobar/" },
+      { name: "Dubai to Bahrain with driver", href: "/routes/dubai-to-bahrain/" },
+    ],
+  },
+  doha: {
+    intro: [
+      "Doha has grown fast, from Souq Waqif and the Corniche in the old centre to West Bay, The Pearl and Lusail in the north. A private car with driver is the easiest way to move between them, especially in summer heat and on busy event days.",
+      "We drive guests inside Doha by the hour or for a full day, to conferences, matches and races, to weddings, and around the city's museums. We also drive door to door between Doha and Riyadh in the same car.",
+    ],
+    placesTitle: "Where our guests go in Doha",
+    places: [
+      { name: "West Bay", text: "Towers, hotels and offices, and the Doha Exhibition and Convention Center." },
+      { name: "Souq Waqif and the Corniche", text: "The old market, the Museum of Islamic Art and walks along the bay." },
+      { name: "The Pearl and Lusail", text: "Marinas, hotels, Lusail Boulevard and Lusail Stadium." },
+      { name: "Education City", text: "Qatar Foundation and the Qatar National Convention Centre." },
+    ],
+    tips: [
+      "The Corniche and West Bay are busiest in the morning and evening rush hours.",
+      "Big matches, races and conferences close roads near the venues. Book early and agree a pickup point.",
+      "Driving from Saudi Arabia? See our Riyadh to Doha page for the Salwa – Abu Samra border.",
+    ],
+    faqs: [
+      { question: "Do you offer a car with driver inside Doha?", answer: "Yes. Book by the hour, for a full day or for several days, for meetings, events, shopping or sightseeing." },
+      { question: "Can you drive me from Doha to Riyadh?", answer: "Yes. The same car and driver take you through the Abu Samra – Salwa border to your address in Riyadh." },
+      { question: "Can you collect me from Hamad International Airport?", answer: "Yes. We meet you at DOH, help with your bags and drive you to your hotel or onward to Saudi Arabia." },
+    ],
+    links: [
+      { name: "Doha airport transfers", href: "/airport-transfer/doha-airport/" },
+      { name: "Doha to Riyadh with driver", href: "/routes/doha-to-riyadh/" },
+      { name: "Salwa & Abu Samra border guide", href: "/blog/salwa-abu-samra-border-guide/" },
+      { name: "Qatar border crossing service", href: "/qatar-border-crossing-transport/" },
+    ],
+  },
+  bahrain: {
+    intro: [
+      "Bahrain is small, but its places are spread across several islands: Manama and Seef in the north, Muharraq and the airport in the north-east, and Sakhir with the race circuit in the south. A private car and driver make a busy day easy.",
+      "Many guests come from Saudi Arabia across the King Fahd Causeway. We drive inside Bahrain by the hour or for a full day, to events, weddings and sightseeing, and door to door to Al Khobar, Dammam, Riyadh, Kuwait and Dubai.",
+    ],
+    placesTitle: "Where our guests go in Bahrain",
+    places: [
+      { name: "Manama and Bahrain Bay", text: "Hotels, offices, Bab Al Bahrain and the Manama Souq." },
+      { name: "Seef and Juffair", text: "Malls, restaurants and hotels, busy in the evenings and at weekends." },
+      { name: "Sakhir", text: "Bahrain International Circuit and Exhibition World Bahrain." },
+      { name: "Muharraq", text: "The airport and the old town with the Pearling Path, a UNESCO World Heritage site." },
+    ],
+    tips: [
+      "Weekends and holidays bring many visitors from Saudi Arabia, so the causeway and Manama roads are busy on Thursday evening and Friday.",
+      "On race weekend, roads to Sakhir are very busy. Book early.",
+      "Coming from Saudi Arabia? See our Al Khobar to Bahrain and King Fahd Causeway guide pages.",
+    ],
+    faqs: [
+      { question: "Do you offer a car with driver inside Bahrain?", answer: "Yes. Book by the hour, for a full day or for several days, for meetings, events, shopping or sightseeing." },
+      { question: "Can you drive me from Bahrain to Saudi Arabia?", answer: "Yes. The same car and driver take you across the King Fahd Causeway to Al Khobar, Dammam, Riyadh or anywhere in Saudi Arabia." },
+      { question: "Can you collect me from Bahrain airport?", answer: "Yes. We meet you at BAH and drive you to your hotel in Bahrain or across the causeway to Saudi Arabia." },
+    ],
+    links: [
+      { name: "Bahrain airport transfers", href: "/airport-transfer/bahrain-airport/" },
+      { name: "Bahrain to Al Khobar with driver", href: "/routes/bahrain-to-khobar/" },
+      { name: "Bahrain to Riyadh with driver", href: "/routes/bahrain-to-riyadh/" },
+      { name: "King Fahd Causeway guide", href: "/blog/king-fahd-causeway-guide/" },
+    ],
+  },
   jeddah: {
     intro: [
       "Jeddah is the main gate to the Red Sea coast and to Makkah. The city is long and narrow, so a trip from Obhur in the north to Al Balad in the south can take an hour in evening traffic.",

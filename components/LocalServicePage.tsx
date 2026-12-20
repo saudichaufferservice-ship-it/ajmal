@@ -42,7 +42,7 @@ export default function LocalServicePage({ service }: { service: LocalService })
           serviceType: service.label ?? (service.kind === 'hourly' ? 'Hourly Chauffeur Service' : 'Point-to-Point Chauffeur Transfer'),
           description: service.metaDescription,
           provider: { '@id': SITE },
-          areaServed: { '@type': 'City', name: service.city, containedInPlace: { '@type': 'Country', name: 'Saudi Arabia' } },
+          areaServed: { '@type': 'City', name: service.city, containedInPlace: { '@type': 'Country', name: service.country ?? 'Saudi Arabia' } },
           url: `${SITE}/${service.slug}/`,
         }}
       />
