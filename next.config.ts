@@ -8,8 +8,8 @@ const RETIRED_ROUTES: Record<string, string> = {
   'king-fahd-causeway-saudi-bahrain': 'khobar-to-bahrain',
   'salwa-saudi-qatar': 'riyadh-to-doha',
   'al-batha-saudi-uae': 'riyadh-to-dubai',
-  'al-nuwaiseeb-saudi-kuwait': 'riyadh-to-kuwait',
-  'al-khafji-saudi-kuwait': 'riyadh-to-kuwait',
+  'al-nuwaiseeb-saudi-kuwait': 'dammam-to-kuwait',
+  'al-khafji-saudi-kuwait': 'dammam-to-kuwait',
 };
 
 /**

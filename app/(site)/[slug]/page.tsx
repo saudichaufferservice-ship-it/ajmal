@@ -8,6 +8,8 @@ import LocalServicePage from '@/components/LocalServicePage';
 import CityHubSections from '@/components/CityHubSections';
 import CityGuideSections from '@/components/CityGuideSections';
 import { cityGuides } from '@/data/cityGuides';
+import { serviceGuides } from '@/data/serviceGuides';
+import BorderRoutesTable from '@/components/BorderRoutesTable';
 
 /** Cross-border route pages to link from each border-crossing service page. */
 const BORDER_SERVICE_PLACES: Record<string, string[] | 'all'> = {
@@ -25,7 +27,7 @@ function crossBorderRoutesFor(serviceSlug: string) {
   return crossBorderRoutes.filter(r => places.includes(r.from) || places.includes(r.to));
 }
 import BookingForm from '@/components/BookingForm';
-import { Clock, Shield, Users, Snowflake } from 'lucide-react';
+import { Clock, Shield, Users, Wifi } from 'lucide-react';
 import Link from 'next/link';
 import Schema from '@/components/Schema';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
@@ -67,8 +69,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const service = services.find(s => s.slug === slug);
   if (service) {
     return {
-      title: `${service.title} in Saudi Arabia`,
-      description: `${service.description} Professional chauffeur in a GMC SUV or luxury car. Get a WhatsApp quote in 2 minutes.`,
+      title: { absolute: serviceGuides[slug].title },
+      description: serviceGuides[slug].metaDescription,
       alternates: { canonical: `/${slug}/` },
     };
   }
@@ -157,7 +159,7 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
 
         {hub
           ? <CityHubSections hub={hub} />
-          : cityGuides[city.slug] && <CityGuideSections city={city.name} guide={cityGuides[city.slug]} />}
+          : cityGuides[city.slug] && <CityGuideSections faqTitle={`Chauffeur service in ${city.name}: FAQs`} guide={cityGuides[city.slug]} />}
 
         {/* Local service pages for cities without a hub (Dammam shares the Al Khobar pages) */}
         {!hub && (() => {
@@ -198,14 +200,15 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
   }
 
   if (service) {
+    const guide = serviceGuides[service.slug];
     return (
       <>
         <Schema 
           type="Service"
           data={{
-            name: `${service.title} Saudi Arabia`,
+            name: guide.h1,
             serviceType: service.title,
-            description: service.description,
+            description: guide.metaDescription,
             provider: { "@id": "https://saudichauffeurservice.com" },
             areaServed: { "@type": "Country", "name": "Saudi Arabia" },
             url: `https://saudichauffeurservice.com/${slug}/`
@@ -217,7 +220,7 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
           <div className="absolute inset-0 z-0">
             <Image 
               src="/gmc-fleet/premium-gmc-fleet-riyadh.webp" 
-              alt={`${service.title} Excellence`} 
+              alt={`${guide.h1} – GMC and SUV fleet`} 
               fill 
               className="object-cover opacity-30"
               priority
@@ -227,13 +230,9 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
           
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 text-center">
              <div className="space-y-10 animate-in fade-in slide-in-from-bottom duration-1000">
-                <p className="text-gold-accent font-bold tracking-[0.5em] uppercase text-xs">Signature Series</p>
-                <h1 className="text-[32px] font-normal leading-tight text-white font-heading uppercase px-2 text-balance">
-                  {service.title.split(' ')[0]} <br className="hidden sm:block" />
-                  <span className="text-gold-accent font-normal">{service.title.split(' ').slice(1).join(' ')}</span>
-                </h1>
+                <h1 className="text-4xl md:text-5xl font-black leading-tight text-white font-heading px-2 text-balance">{guide.h1}</h1>
                 <p className="text-lg md:text-xl lg:text-2xl text-slate-200 max-w-3xl mx-auto leading-relaxed font-light px-4 sm:px-0">
-                  {service.description} Dedicated high-performance ground transportation for the GCC region.
+                  {guide.subtitle}
                 </p>
                 <div className="flex justify-center pt-12 sm:pt-20 px-6">
                    <Link href="#book" className="w-full sm:w-auto px-12 sm:px-16 py-5 sm:py-6 bg-white text-slate-900 font-bold rounded-full hover:bg-gold-accent hover:text-white shadow-2xl tracking-[0.3em] uppercase text-[10px] sm:text-xs transition-all active:scale-95 text-center">
@@ -253,66 +252,35 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
            </div>
         </section>
 
-        {/* Service Logistics Section */}
-        <section className="py-24 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-             <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
-                <div className="space-y-10">
-                   <h2 className="text-5xl font-black text-slate-900 uppercase font-heading leading-tight">Protocol <br /> <span>Specifications.</span></h2>
-                   <p className="text-xl text-slate-500 font-light leading-relaxed">
-                     {service.longDescription}
-                   </p>
-                   <div className="grid grid-cols-2 gap-8">
-                      {[
-                        { icon: Shield, label: "Licensed", text: "Licensed & Insured" },
-                        { icon: Clock, label: "Airport Waiting", text: "60 Minutes Free" },
-                        { icon: Users, label: "Drivers", text: "Professional Chauffeurs" },
-                        { icon: Snowflake, label: "Fleet", text: "Latest Models" }
-                      ].map((spec, i) => (
-                        <div key={i} className="flex flex-col gap-2">
-                           <div className="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center">
-                              <spec.icon size={20} className="text-primary" />
-                           </div>
-                           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{spec.label}</p>
-                           <p className="text-sm font-bold text-slate-900">{spec.text}</p>
-                        </div>
-                      ))}
-                   </div>
-                </div>
+        {service.slug in BORDER_SERVICE_PLACES && <BorderRoutesTable routes={crossBorderRoutesFor(service.slug)} />}
 
-                <div className="bg-slate-900 rounded-[3rem] p-16 text-white text-center space-y-8 relative overflow-hidden group">
-                   <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-                   <h3 className="text-4xl font-black font-heading uppercase">Elite <br /> <span className="text-gold-accent"> Concierge.</span></h3>
-                   <p className="text-slate-400 font-light leading-relaxed">Need a customized itinerary for multiple cities? Support for flight changes or embassy protocols?</p>
-                   <Link href="https://wa.me/966549100151" className="inline-flex items-center gap-3 px-12 py-5 border border-white/20 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-slate-900 transition-all">
-                      <WhatsAppIcon size={18} />
-                      Get a WhatsApp Quote Now
-                   </Link>
-                </div>
-             </div>
+        <CityGuideSections faqTitle={`${guide.h1}: FAQs`} guide={guide} />
+
+        {/* Service promises + WhatsApp */}
+        <section className="py-20 bg-slate-900 text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <ul className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+              {[
+                { icon: Shield, text: 'Licensed, since 2018' },
+                { icon: Clock, text: '60 minutes free airport waiting' },
+                { icon: Users, text: 'Arabic & English speaking drivers' },
+                { icon: Wifi, text: 'Free Wi-Fi and bottled water' },
+              ].map(p => (
+                <li key={p.text} className="flex flex-col items-center gap-3 font-bold"><p.icon size={26} className="text-gold-accent" />{p.text}</li>
+              ))}
+            </ul>
+            <Link href={`https://wa.me/966549100151?text=${encodeURIComponent(`Hello! I would like a quote: ${guide.h1}.`)}`} className="inline-flex items-center gap-3 px-10 py-5 bg-[#25D366] text-white font-black rounded-xl hover:bg-[#128C7E] transition-colors uppercase tracking-widest text-sm">
+              <WhatsAppIcon size={20} /> Get a Quote Instantly in 2 Minutes
+            </Link>
           </div>
         </section>
 
-        {/* "<Service> in <City>" links don't make sense for border-crossing services */}
         {!(service.slug in BORDER_SERVICE_PLACES) && (
           <ServiceClustering
-            title={`Regional Footprint for ${service.title}`}
-            items={cities.map(c => ({
-              name: `${service.title} in ${c.name}`,
-              url: `/${c.slug}-chauffeur-service/`
-            }))}
+            title="Cities we serve"
+            items={cities.map(c => ({ name: `Chauffeur service in ${c.name}`, url: `/${c.slug}-chauffeur-service/` }))}
           />
         )}
-
-        {(() => {
-          const borderRoutes = crossBorderRoutesFor(service.slug);
-          return borderRoutes.length > 0 && (
-            <ServiceClustering
-              title="Cross-Border Chauffeur Routes"
-              items={borderRoutes.map(r => ({ name: `${r.from} to ${r.to} Chauffeur`, url: `/routes/${r.slug}/` }))}
-            />
-          );
-        })()}
       </>
     );
   }

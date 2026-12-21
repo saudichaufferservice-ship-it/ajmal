@@ -4,8 +4,8 @@ import Schema from '@/components/Schema';
 import FAQList from '@/components/FAQList';
 import type { CityGuide } from '@/data/cityGuides';
 
-/** Local content for a city page: intro, places, travel tips, related pages and FAQs. */
-export default function CityGuideSections({ city, guide }: { city: string; guide: CityGuide }) {
+/** Hand-written content for a city or service page: intro, places, travel tips, related pages and FAQs. */
+export default function CityGuideSections({ faqTitle, guide }: { faqTitle: string; guide: CityGuide }) {
   return (
     <>
       <Schema
@@ -60,7 +60,7 @@ export default function CityGuideSections({ city, guide }: { city: string; guide
 
       <section id="faq" className="py-20 bg-gray-50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-10 text-center">Chauffeur service in {city}: FAQs</h2>
+          <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-10 text-center">{faqTitle}</h2>
           <FAQList faqs={guide.faqs} />
         </div>
       </section>
