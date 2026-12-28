@@ -54,6 +54,15 @@ interface CrossBorderRoute {
   stages: RouteStage[];
   notes: string[];
   faqs: RouteFAQ[];
+  /** Extra notes and FAQs for the origin → destination page only. */
+  outbound?: DirectionExtra;
+  /** Extra notes and FAQs for the destination → origin page only. */
+  inbound?: DirectionExtra;
+}
+
+interface DirectionExtra {
+  notes: string[];
+  faqs: RouteFAQ[];
 }
 
 /** A place that routes start from (Riyadh, Al Khobar, Dammam, Bahrain). */
@@ -112,6 +121,8 @@ function pair(o: Origin, r: CrossBorderRoute): Route[] {
       to: r.place,
       slug: outboundSlug,
       reverseSlug: returnSlug,
+      notes: [...(r.outbound?.notes ?? []), ...r.notes],
+      faqs: [...(r.outbound?.faqs ?? []), ...r.faqs],
       stages,
       pickupAreas: o.areas,
       dropoffAreas: r.areas,
@@ -123,6 +134,8 @@ function pair(o: Origin, r: CrossBorderRoute): Route[] {
       to: o.name,
       slug: returnSlug,
       reverseSlug: outboundSlug,
+      notes: [...(r.inbound?.notes ?? []), ...r.notes],
+      faqs: [...(r.inbound?.faqs ?? []), ...r.faqs],
       stages: [...stages].reverse(),
       pickupAreas: r.areas,
       dropoffAreas: o.areas,
@@ -249,6 +262,40 @@ export const crossBorderRoutes: Route[] = [
     time: "10 hours",
     border: "Al Batha – Ghuwaifat",
     destinations: "any address in Dubai, including Downtown, Dubai Marina, Palm Jumeirah and Dubai International Airport (DXB)",
+outbound: {
+      "notes": [
+        "Most travellers leave Riyadh between 4 and 6 in the morning. The road to Al Hofuf is quiet then, and you reach Dubai in the evening.",
+        "Saudi residents: check that your exit and re-entry visa is valid before the day of travel. It is checked at Al Batha.",
+        "Staying at a Dubai hotel? Send us the hotel name and your check-in time, so we can plan the arrival."
+      ],
+      "faqs": [
+        {
+          "question": "What time should I leave Riyadh to reach Dubai before night?",
+          "answer": "Leave at about 5 or 6 in the morning. With the stop in Al Hofuf and the border, you usually reach Dubai in the evening."
+        },
+        {
+          "question": "Can you drop me at Dubai airport (DXB) for a flight?",
+          "answer": "Yes. Border waiting times change, so we suggest a late evening flight or a flight the next day, not a short connection."
+        }
+      ]
+    },
+    inbound: {
+      "notes": [
+        "Your driver collects you from your Dubai hotel lobby, home or DXB arrivals. An early start helps you leave Dubai before the morning traffic on Sheikh Zayed Road.",
+        "Saudi customs check the car and bags at Al Batha. Alcohol and pork products are not allowed into Saudi Arabia, including duty-free, so do not pack them.",
+        "Flying on from Riyadh? We can drop you at King Khalid International Airport (RUH) instead of your home."
+      ],
+      "faqs": [
+        {
+          "question": "Do I need a Saudi visa to travel from Dubai to Riyadh by car?",
+          "answer": "Yes, unless you are a GCC citizen or a Saudi resident with a valid re-entry visa. Many nationalities can apply for a Saudi eVisa online. Get it before the day you travel."
+        },
+        {
+          "question": "What can I not bring into Saudi Arabia from Dubai?",
+          "answer": "Alcohol, pork products and drugs are not allowed. Carry the prescription for any medicines. If you are not sure about an item, ask us before you travel."
+        }
+      ]
+    },
     notes: [
       "This is one of the longest road journeys in the GCC: southeast through Al Hofuf in Al Ahsa to the Al Batha border on the Saudi side and Ghuwaifat on the UAE side.",
       "After the border, the road runs along the coast through the emirate of Abu Dhabi before reaching Dubai.",
@@ -442,6 +489,40 @@ export const crossBorderRoutes: Route[] = [
       { name: "Al Ahsa (Al Hofuf)", detail: "About 1.5 to 2 hours from Dammam, and the last large city before the desert road. A good stop for food and fuel." },
       ...DUBAI_STAGES,
     ],
+outbound: {
+      "notes": [
+        "From Dammam the road goes south past Abqaiq to Al Ahsa, then on to the Al Batha border.",
+        "Saudi residents: your exit and re-entry visa must be valid before you leave Dammam. You can check it in Absher.",
+        "Going for a weekend? Book the return at the same time, so we can plan both days."
+      ],
+      "faqs": [
+        {
+          "question": "Is Dammam to Dubai shorter than Riyadh to Dubai?",
+          "answer": "Yes, by about 120 km and one hour of driving, because Dammam is already in the east of Saudi Arabia."
+        },
+        {
+          "question": "Can we stop in Abu Dhabi on the way to Dubai?",
+          "answer": "Yes. The road passes through the emirate of Abu Dhabi, so you can add a stop or a drop-off there. Tell us when you book."
+        }
+      ]
+    },
+    inbound: {
+      "notes": [
+        "Want to continue to Riyadh by train? We can drop you at Dammam railway station. Border waiting can change your arrival time, so choose a later train.",
+        "Flying out of King Fahd International Airport (DMM)? Tell us your flight time, and we plan the trip so you arrive at the airport with time to spare.",
+        "At Al Batha the Saudi side checks the car and bags. Do not carry alcohol or pork products from Dubai, including duty-free."
+      ],
+      "faqs": [
+        {
+          "question": "Do I need a Saudi visa to go from Dubai to Dammam by road?",
+          "answer": "Yes, unless you are a GCC citizen or you live in Saudi Arabia with a valid re-entry visa. Visitors from many countries can get a Saudi eVisa online before the trip."
+        },
+        {
+          "question": "Can you drop me at Dammam railway station?",
+          "answer": "Yes. If you continue to Riyadh by train, check the train times first and leave some extra time for the border."
+        }
+      ]
+    },
     notes: [
       "Dammam is closer to Dubai than Riyadh is, so the drive is about one hour shorter.",
       "The road goes south through Al Ahsa and the Salwa road, then follows the border area to Al Batha. Fuel stations are far apart there, so we fill up before.",
@@ -466,6 +547,40 @@ export const crossBorderRoutes: Route[] = [
       { name: "Al Uqair and Al Ahsa road", detail: "The road south from Al Khobar towards Al Ahsa, with service stations on the first part of the trip." },
       ...DUBAI_STAGES,
     ],
+outbound: {
+      "notes": [
+        "The first part of the drive goes south from Al Khobar and Dhahran towards Al Ahsa, the last big city before the border.",
+        "Saudi residents need a valid exit and re-entry visa to leave the Kingdom. Check it in Absher a few days before the trip.",
+        "Dubai hotels fill up in school holidays and UAE public holidays. Book your car when you book your hotel."
+      ],
+      "faqs": [
+        {
+          "question": "Can you pick up several families from different places in Al Khobar?",
+          "answer": "Yes. Send all the addresses and the number of people and bags. If everyone does not fit in one car, we can send two cars."
+        },
+        {
+          "question": "Can I go from Al Khobar to Dubai and come back the same day?",
+          "answer": "No. It is about 9 hours of driving each way plus the border, which is too long for one day. Plan at least one night in Dubai."
+        }
+      ]
+    },
+    inbound: {
+      "notes": [
+        "Returning to Dhahran or a company compound? Send the gate details before the trip, so the driver can enter or meet you at the gate.",
+        "Coming back with shopping from Dubai? Tell us the number of bags and boxes. Saudi customs at Al Batha check bags, and alcohol is not allowed.",
+        "With the border and rest stops, plan to reach Al Khobar about 11 to 13 hours after you leave Dubai."
+      ],
+      "faqs": [
+        {
+          "question": "Can I bring shopping and large bags from Dubai to Al Khobar?",
+          "answer": "Yes. Tell us how many suitcases and boxes you have. For a lot of luggage we suggest a GMC Yukon XL or a Chevrolet Suburban."
+        },
+        {
+          "question": "What do Al Khobar residents need to re-enter Saudi Arabia?",
+          "answer": "Bring your passport and iqama, and make sure your re-entry visa is still valid on the day you come back."
+        }
+      ]
+    },
     notes: [
       "We have cars in Al Khobar, so the driver starts near you and does not come from Riyadh first.",
       "Popular with families from Al Khobar and Dhahran, and with company teams who work in both places.",
@@ -491,6 +606,34 @@ export const crossBorderRoutes: Route[] = [
       { name: "Al Khobar and Al Ahsa", detail: "Through the Eastern Province of Saudi Arabia, with a stop for food, fuel and prayer." },
       ...DUBAI_STAGES,
     ],
+outbound: {
+      "notes": [
+        "Start early in the morning, before the causeway gets busy, so there is enough time for both borders in daylight.",
+        "Landing at Bahrain International Airport (BAH)? The driver can meet you in arrivals and start the drive to Dubai from there."
+      ],
+      "faqs": [
+        {
+          "question": "Can you pick me up at Bahrain airport and drive me to Dubai?",
+          "answer": "Yes. Send your flight number and the driver meets you in arrivals at BAH. After a long flight, think about one night in Bahrain first, because the drive is long."
+        }
+      ]
+    },
+    inbound: {
+      "notes": [
+        "There are two customs checks on the way back: Saudi customs at Al Batha and Bahrain customs at the causeway. Alcohol is not allowed in Saudi Arabia, even in transit.",
+        "Flying out from Bahrain? We can drop you at Bahrain International Airport (BAH). Leave a big time margin, because of the two borders."
+      ],
+      "faqs": [
+        {
+          "question": "Can I carry duty-free from Dubai to Bahrain by car?",
+          "answer": "Not alcohol. The road passes through Saudi Arabia, where alcohol is not allowed, even in transit."
+        },
+        {
+          "question": "Can you drop me at Bahrain airport for a flight?",
+          "answer": "Yes, but with two borders the travel time can change. We suggest a flight late at night or the next day."
+        }
+      ]
+    },
     notes: [
       "This trip crosses two borders: the King Fahd Causeway, and then Al Batha – Ghuwaifat. The same car and driver stay with you through both.",
       "There is no direct road between Bahrain and the UAE, so you pass through Saudi Arabia. You need permission to enter or transit Saudi Arabia, even if you do not stay there.",
