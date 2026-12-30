@@ -111,8 +111,8 @@ export default function AboutPage() {
                        <value.icon size={28} className="text-gold-accent group-hover:text-white" />
                     </div>
                     <div className="space-y-1">
-                       <h4 className="text-sm font-bold tracking-widest uppercase">{value.title}</h4>
-                       <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">{value.desc}</p>
+                       <h3 className="text-sm font-bold tracking-widest uppercase">{value.title}</h3>
+                       <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">{value.desc}</p>
                     </div>
                  </div>
                ))}

@@ -9,7 +9,7 @@ export default function ArabicNotFound() {
       <p className="text-slate-500 mt-3">ربما تم نقل الصفحة أو حذفها.</p>
       <div className="flex flex-wrap justify-center gap-3 mt-8">
         <Link href="/ar/" className="px-6 py-3 bg-slate-900 text-white font-bold rounded-xl">الرئيسية</Link>
-        <a href="https://wa.me/966549100151" className="inline-flex items-center gap-2 px-6 py-3 bg-[#25D366] text-white font-bold rounded-xl"><WhatsAppIcon size={18} /> واتساب</a>
+        <a href="https://wa.me/966549100151" className="inline-flex items-center gap-2 px-6 py-3 bg-[#25D366] text-[#0c1320] font-bold rounded-xl"><WhatsAppIcon size={18} /> واتساب</a>
       </div>
     </section>
   );

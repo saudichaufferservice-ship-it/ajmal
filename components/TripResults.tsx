@@ -131,13 +131,13 @@ export default function TripResults({ locale = 'en', routes }: { locale?: Locale
               {v.badge && <span className="absolute top-3 start-3 px-3 py-1 rounded-full text-[11px] font-bold text-white" style={{ background: v.badgeColor ?? '#701D45' }}>{v.badge}</span>}
             </div>
             <div className="p-5 flex flex-col flex-grow">
-              <p className="text-xs font-bold text-[#C49A6C]">{locale === 'ar' ? (CATEGORY_AR[v.category] ?? v.category) : v.category}</p>
+              <p className="text-xs font-bold text-gold-deep">{locale === 'ar' ? (CATEGORY_AR[v.category] ?? v.category) : v.category}</p>
               <h2 className="text-lg font-black text-slate-900 mb-3" dir="ltr" style={{ textAlign: locale === 'ar' ? 'right' : 'left' }}>{v.name}</h2>
               <div className="flex gap-5 text-sm text-slate-600 mb-5">
                 <span className="flex items-center gap-1.5"><Users size={15} className="text-[#C49A6C]" /> {t.upTo(v.passengers)}</span>
                 <span className="flex items-center gap-1.5"><Briefcase size={15} className="text-[#C49A6C]" /> {t.bags(v.luggage)}</span>
               </div>
-              <a href={wa(v.name)} target="_blank" rel="noopener" className="mt-auto inline-flex items-center justify-center gap-2 py-3.5 bg-[#25D366] hover:bg-[#128C7E] text-white font-black rounded-xl transition-colors">
+              <a href={wa(v.name)} target="_blank" rel="noopener" className="mt-auto inline-flex items-center justify-center gap-2 py-3.5 bg-[#25D366] hover:bg-[#128C7E] text-[#0c1320] font-black rounded-xl transition-colors">
                 <WhatsAppIcon size={18} /> {t.quote}
               </a>
             </div>

@@ -29,9 +29,9 @@ export default function ExecutiveSummary({ intent, entities, summary }: Executiv
             </div>
           </div>
           
-          <h3 className="text-lg font-bold text-black border-l-2 border-gold-accent pl-3">
+          <h2 className="text-lg font-bold text-black border-l-2 border-gold-accent pl-3">
             {intent}
-          </h3>
+          </h2>
           
           <p className="text-gray-600 leading-relaxed text-sm">
             {summary}

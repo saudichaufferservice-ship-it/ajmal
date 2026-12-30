@@ -55,7 +55,7 @@ export default function ContactPage() {
                     <item.icon className="text-gold-accent" size={24} />
                   </div>
                   <div className="space-y-1">
-                    <p className="text-xs uppercase font-bold tracking-widest text-gray-400">{item.title}</p>
+                    <p className="text-xs uppercase font-bold tracking-widest text-gray-500">{item.title}</p>
                     {item.href ? (
                       <Link 
                         href={item.href} 
@@ -74,9 +74,9 @@ export default function ContactPage() {
 
             <div className="p-10 bg-black rounded-[2.5rem] text-white space-y-8 animate-in slide-in-from-left duration-1000 shadow-2xl relative overflow-hidden">
                <div className="absolute top-0 right-0 w-32 h-32 bg-gold-accent/20 rounded-full translate-x-12 -translate-y-12" />
-               <h3 className="text-3xl font-normal">Need an instant quote?</h3>
+               <h2 className="text-3xl font-normal">Need an instant quote?</h2>
                <p className="text-gray-400 leading-relaxed">Our support team is active on WhatsApp and typically responds within minutes.</p>
-                <Link href="https://wa.me/966549100151" className="inline-flex items-center px-6 md:px-8 py-4 bg-gold-accent text-white font-bold rounded-xl hover:bg-white hover:text-black transition-all group shadow-lg text-sm md:text-base uppercase tracking-widest" rel="nofollow">
+                <Link href="https://wa.me/966549100151" className="inline-flex items-center px-6 md:px-8 py-4 bg-gold-accent text-[#0c1320] font-bold rounded-xl hover:bg-white hover:text-black transition-all group shadow-lg text-sm md:text-base uppercase tracking-widest" rel="nofollow">
                  <WhatsAppIcon className="mr-3 group-hover:animate-bounce" />
                  Chat with Us Now
                 </Link>

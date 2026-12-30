@@ -122,7 +122,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                 <span className="px-5 py-2 bg-black text-white rounded-full text-sm font-bold tracking-widest uppercase">
                   {route.border ? 'Cross-Border' : 'City-to-City'}
                 </span>
-                <span className="text-gray-400 font-bold uppercase tracking-widest text-sm flex items-center">
+                <span className="text-gray-500 font-bold uppercase tracking-widest text-sm flex items-center">
                   <Navigation size={16} className="mr-2" />
                   Popular Route
                 </span>
@@ -177,21 +177,21 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
 
               <div id="overview" className="grid grid-cols-2 md:grid-cols-3 gap-8 py-8 border-y border-gray-100 mt-8">
                 <div className="space-y-1">
-                  <p className="text-sm font-bold text-gray-400 uppercase tracking-widest">Travel Distance</p>
+                  <p className="text-sm font-bold text-gray-500 uppercase tracking-widest">Travel Distance</p>
                   <p className="text-3xl font-bold">{route.distance}</p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm font-bold text-gray-400 uppercase tracking-widest">{route.border ? 'Est. Driving Time' : 'Est. Travel Time'}</p>
+                  <p className="text-sm font-bold text-gray-500 uppercase tracking-widest">{route.border ? 'Est. Driving Time' : 'Est. Travel Time'}</p>
                   <p className="text-3xl font-bold">{route.time}</p>
                 </div>
                 {route.border ? (
                   <div className="space-y-1 col-span-2 md:col-span-1">
-                    <p className="text-sm font-bold text-gray-400 uppercase tracking-widest">Border Crossing</p>
+                    <p className="text-sm font-bold text-gray-500 uppercase tracking-widest">Border Crossing</p>
                     <p className="text-lg font-bold leading-snug">{route.border}</p>
                   </div>
                 ) : (
                   <div className="space-y-1">
-                    <p className="text-sm font-bold text-gray-400 uppercase tracking-widest">Service Level</p>
+                    <p className="text-sm font-bold text-gray-500 uppercase tracking-widest">Service Level</p>
                     <p className="text-3xl font-bold">Premium</p>
                   </div>
                 )}
@@ -202,7 +202,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                   : <>Avoid the stress of public transport and travel in comfort. Book a private chauffeur service from {route.from} to {route.to} and enjoy a premium travel experience in our chauffeur-driven GMC SUVs.</>}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 pt-10 px-2 sm:px-0">
-                <Link href="#book" className="w-full sm:w-auto px-10 py-5 bg-[#C49A6C] text-white font-bold rounded-xl hover:bg-black transition-all shadow-lg active:scale-95 text-center uppercase tracking-widest">
+                <Link href="#book" className="w-full sm:w-auto px-10 py-5 bg-[#C49A6C] text-[#0c1320] font-bold rounded-xl hover:bg-black hover:text-white transition-all shadow-lg active:scale-95 text-center uppercase tracking-widest">
                   Get a Quote in 2 Minutes
                 </Link>
                 <Link href={`https://wa.me/966549100151?text=${encodeURIComponent(`Hello! I would like a quote for a car with driver from ${route.from} to ${route.to}.`)}`} className="w-full sm:w-auto px-10 py-5 bg-white border-2 border-black text-black font-bold rounded-xl hover:bg-black hover:text-white transition-all flex items-center justify-center">
@@ -237,7 +237,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                 <div className="p-4 bg-gray-50 rounded-xl mb-6 inline-block group-hover:bg-gold-light transition-colors">
                   <CheckCircle className="text-gold-accent" size={32} />
                 </div>
-                <h4 className="text-xl font-bold mb-4">{feature.title}</h4>
+                <h3 className="text-xl font-bold mb-4">{feature.title}</h3>
                 <p className="text-gray-500 text-sm leading-relaxed">{feature.desc}</p>
               </div>
             ))}
@@ -338,7 +338,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           <p className="text-gray-500 text-lg mb-12">
             Experience the comfort and reliability of our professional chauffeur service from {route.from} to {route.to} today.
           </p>
-          <Link href={`https://wa.me/966549100151?text=${encodeURIComponent(`Hello! I would like a quote for a car with driver from ${route.from} to ${route.to}.`)}`} className="px-10 py-5 bg-gold-accent text-white font-bold rounded-xl hover:bg-black transition-all flex items-center justify-center w-full sm:w-auto mx-auto shadow-2xl" rel="nofollow">
+          <Link href={`https://wa.me/966549100151?text=${encodeURIComponent(`Hello! I would like a quote for a car with driver from ${route.from} to ${route.to}.`)}`} className="px-10 py-5 bg-gold-accent text-[#0c1320] font-bold rounded-xl hover:bg-black hover:text-white transition-all flex items-center justify-center w-full sm:w-auto mx-auto shadow-2xl" rel="nofollow">
             <WhatsAppIcon className="mr-3" />
             Instant WhatsApp Booking
           </Link>

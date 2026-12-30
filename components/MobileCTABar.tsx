@@ -24,7 +24,7 @@ export default function MobileCTABar({ locale = 'en' }: { locale?: 'en' | 'ar' }
         onClick={e => { e.currentTarget.href = whatsappLinkForCurrentPage(); }}
         target="_blank"
         rel="noopener"
-        className={`flex items-center justify-center gap-2 py-4 font-black text-sm text-white bg-[#25D366] active:bg-[#128C7E] ${caps}`}
+        className={`flex items-center justify-center gap-2 py-4 font-black text-sm text-[#0c1320] bg-[#25D366] active:bg-[#128C7E] ${caps}`}
       >
         <WhatsAppIcon size={20} /> {ar ? 'عرض سعر واتساب' : 'Get Quote'}
       </a>

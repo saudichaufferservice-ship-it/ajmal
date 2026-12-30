@@ -86,7 +86,7 @@ export default function TripSearch({ locale = 'en', initial = DEFAULT_QUERY, dar
             role="radio"
             aria-checked={q.type === type}
             onClick={() => set('type', type)}
-            className={`px-5 py-2 rounded-lg text-sm font-bold transition-colors ${q.type === type ? 'bg-[#C49A6C] text-white' : dark ? 'text-slate-300 hover:text-white' : 'text-slate-600 hover:text-slate-900'}`}
+            className={`px-5 py-2 rounded-lg text-sm font-bold transition-colors ${q.type === type ? 'bg-[#C49A6C] text-[#0c1320]' : dark ? 'text-slate-300 hover:text-white' : 'text-slate-600 hover:text-slate-900'}`}
           >
             {t[type]}
           </button>
@@ -172,7 +172,7 @@ export default function TripSearch({ locale = 'en', initial = DEFAULT_QUERY, dar
         </div>
       </div>
 
-      <button type="submit" className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-10 py-4 bg-[#C49A6C] hover:bg-[#b0885c] text-white font-black rounded-xl transition-colors">
+      <button type="submit" className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-10 py-4 bg-[#C49A6C] hover:bg-[#b0885c] text-[#0c1320] font-black rounded-xl transition-colors">
         <Search size={18} /> {t.submit}
       </button>
     </form>

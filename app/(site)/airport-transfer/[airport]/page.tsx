@@ -116,7 +116,7 @@ export default async function AirportPage({ params }: { params: Promise<{ airpor
            <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
               <div className="space-y-12">
                  <div className="space-y-6">
-                    <p className="text-gold-accent font-bold tracking-[0.4em] uppercase text-xs">First Class Experience</p>
+                    <p className="text-gold-deep font-bold tracking-[0.4em] uppercase text-xs">First Class Experience</p>
                     <h2 className="text-5xl font-black text-slate-900 uppercase font-heading leading-tight">Terminal-to-Door <br /> <span>Service.</span></h2>
                     <p className="text-xl text-slate-500 font-light leading-relaxed">
                        Our drivers are equipped with flight tracking and terminal access, ensuring that whether your flight lands early or is delayed, your chauffeur is waiting for you in the arrivals hall.
@@ -135,8 +135,8 @@ export default async function AirportPage({ params }: { params: Promise<{ airpor
                             <feat.icon size={22} className="text-primary group-hover:text-white transition-colors" />
                           </div>
                           <div className="space-y-1">
-                             <h4 className="font-bold text-slate-900 text-sm uppercase tracking-wider">{feat.label}</h4>
-                             <p className="text-xs text-slate-400 font-light">{feat.text}</p>
+                             <h3 className="font-bold text-slate-900 text-sm uppercase tracking-wider">{feat.label}</h3>
+                             <p className="text-xs text-slate-500 font-light">{feat.text}</p>
                           </div>
                        </div>
                     ))}
@@ -174,7 +174,7 @@ export default async function AirportPage({ params }: { params: Promise<{ airpor
                        <Image src={car.img} alt={car.name} fill className="object-contain" />
                     </div>
                     <p className="text-[10px] font-bold text-primary tracking-[0.4em] uppercase mb-1">{car.class} CLASS</p>
-                    <h4 className="text-xl font-black text-slate-900">{car.name}</h4>
+                    <h3 className="text-xl font-black text-slate-900">{car.name}</h3>
                  </div>
                ))}
             </div>
@@ -199,7 +199,7 @@ export default async function AirportPage({ params }: { params: Promise<{ airpor
                     </div>
                     <div>
                        <p className="font-bold text-sm tracking-tighter">{item.label}</p>
-                       <p className="text-[10px] text-slate-400 font-bold uppercase">{item.desc}</p>
+                       <p className="text-[10px] text-slate-500 font-bold uppercase">{item.desc}</p>
                     </div>
                  </div>
                ))}

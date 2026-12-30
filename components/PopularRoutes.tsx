@@ -35,7 +35,7 @@ export default function PopularRoutes() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-20">
           {featured.map(r => (
             <Link key={r.slug} href={`/routes/${r.slug}/`} className="group bg-slate-50 rounded-2xl p-5 border border-slate-100 hover:border-[#C49A6C] hover:bg-white hover:shadow-lg transition-all">
-              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-[#C49A6C] mb-2">
+              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gold-deep mb-2">
                 {r.border ? <Globe size={12} /> : <Navigation size={12} />} {r.border ? 'Cross-border' : 'Intercity'}
               </div>
               <p className="font-black text-slate-900 leading-snug">{r.from} to {r.to}</p>

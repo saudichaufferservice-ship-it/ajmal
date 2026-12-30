@@ -25,7 +25,7 @@ export default function AirportGuide({ airport }: { airport: Airport }) {
       <section className="py-24 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.3em] text-gold-accent font-bold mb-4">Drive times</p>
+            <p className="text-[11px] uppercase tracking-[0.3em] text-gold-deep font-bold mb-4">Drive times</p>
             <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-8">Driving times from {airport.code}</h2>
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
               <table className="w-full text-left text-sm">
@@ -52,7 +52,7 @@ export default function AirportGuide({ airport }: { airport: Airport }) {
             <p className="text-xs text-slate-500 mt-3">Approximate figures; actual times depend on traffic and your exact address.</p>
           </div>
           <div>
-            <p className="text-[11px] uppercase tracking-[0.3em] text-gold-accent font-bold mb-4">Arrival tips</p>
+            <p className="text-[11px] uppercase tracking-[0.3em] text-gold-deep font-bold mb-4">Arrival tips</p>
             <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-8">How your {airport.code} pickup works</h2>
             <ul className="space-y-4">
               {seo.tips.map(t => (

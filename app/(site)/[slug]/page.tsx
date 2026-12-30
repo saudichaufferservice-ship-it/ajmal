@@ -269,7 +269,7 @@ export default async function DynamicSlugPage({ params }: { params: Promise<{ sl
                 <li key={p.text} className="flex flex-col items-center gap-3 font-bold"><p.icon size={26} className="text-gold-accent" />{p.text}</li>
               ))}
             </ul>
-            <Link href={`https://wa.me/966549100151?text=${encodeURIComponent(`Hello! I would like a quote: ${guide.h1}.`)}`} className="inline-flex items-center gap-3 px-10 py-5 bg-[#25D366] text-white font-black rounded-xl hover:bg-[#128C7E] transition-colors uppercase tracking-widest text-sm">
+            <Link href={`https://wa.me/966549100151?text=${encodeURIComponent(`Hello! I would like a quote: ${guide.h1}.`)}`} className="inline-flex items-center gap-3 px-10 py-5 bg-[#25D366] text-[#0c1320] font-black rounded-xl hover:bg-[#128C7E] transition-colors uppercase tracking-widest text-sm">
               <WhatsAppIcon size={20} /> Get a Quote Instantly in 2 Minutes
             </Link>
           </div>

@@ -79,7 +79,7 @@ export default function LocalServicePage({ service }: { service: LocalService })
             <Link href="#book" className="px-10 py-5 bg-white text-slate-900 font-bold rounded-xl hover:bg-gold-accent hover:text-white transition-all uppercase tracking-widest text-xs">
               Get a Quote in 2 Minutes
             </Link>
-            <Link href={waQuote} className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-[#25D366] text-white font-bold rounded-xl hover:bg-[#128C7E] transition-all uppercase tracking-widest text-xs">
+            <Link href={waQuote} className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-[#25D366] text-[#0c1320] font-bold rounded-xl hover:bg-[#128C7E] transition-all uppercase tracking-widest text-xs">
               <WhatsAppIcon size={18} /> Book on WhatsApp Now
             </Link>
           </div>
@@ -138,7 +138,7 @@ export default function LocalServicePage({ service }: { service: LocalService })
               </li>
             ))}
           </ol>
-          <Link href={waQuote} className="mt-12 inline-flex items-center gap-3 px-10 py-5 bg-[#25D366] text-white font-black rounded-xl hover:bg-[#128C7E] transition-colors uppercase tracking-widest text-sm">
+          <Link href={waQuote} className="mt-12 inline-flex items-center gap-3 px-10 py-5 bg-[#25D366] text-[#0c1320] font-black rounded-xl hover:bg-[#128C7E] transition-colors uppercase tracking-widest text-sm">
             <WhatsAppIcon size={20} /> Get a Quote Instantly in 2 Minutes
           </Link>
         </div>

@@ -170,9 +170,9 @@ export default function Home() {
 
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
           <div className="text-center mb-20">
-            <p className="text-[11px] uppercase tracking-[0.4em] text-gold-accent font-black mb-4">Elite Solutions</p>
+            <p className="text-[11px] uppercase tracking-[0.4em] text-gold-deep font-black mb-4">Elite Solutions</p>
             <h2 className="text-4xl md:text-5xl font-black text-slate-900 uppercase font-heading leading-tight">
-              Executive Chauffeur <br /> <span className="text-gold-accent">Services.</span>
+              Executive Chauffeur <br /> <span className="text-gold-deep">Services.</span>
             </h2>
           </div>
 
@@ -380,7 +380,7 @@ export default function Home() {
             WhatsApp us now for an instant quote. Your dedicated chauffeur is standing by.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="https://wa.me/966549100151" className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-[#25D366] text-white font-black rounded-xl hover:bg-[#128C7E] transition-colors shadow-2xl text-sm">
+            <Link href="https://wa.me/966549100151" className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-[#25D366] text-[#0c1320] font-black rounded-xl hover:bg-[#128C7E] transition-colors shadow-2xl text-sm">
               <WhatsAppIcon size={20} />
               Book Now on WhatsApp
             </Link>

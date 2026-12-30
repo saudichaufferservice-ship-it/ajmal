@@ -45,7 +45,7 @@ export default function BlogIndex() {
                 </div>
               </div>
               <div className="p-8 flex flex-col flex-grow space-y-4">
-                <div className="flex items-center text-xs text-gray-400 space-x-4 uppercase font-bold tracking-widest">
+                <div className="flex items-center text-xs text-gray-500 space-x-4 uppercase font-bold tracking-widest">
                   <span className="flex items-center"><Calendar size={14} className="mr-2" /> {post.updated}</span>
                   <span className="flex items-center"><User size={14} className="mr-2" /> Editorial Team</span>
                 </div>

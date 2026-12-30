@@ -45,8 +45,12 @@ export default function VIPCars() {
                 {car.badge && (
                   <div className="absolute top-6 left-6">
                     <span 
-                      className="text-[9px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest text-white shadow-lg backdrop-blur-md"
-                      style={{ backgroundColor: car.badgeColor || '#C49A6C' }}
+                      className="text-[9px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest shadow-lg backdrop-blur-md"
+                      style={{
+                        backgroundColor: car.badgeColor || '#C49A6C',
+                        // light badge colours (gold, amber) need dark text to stay readable
+                        color: ['#C49A6C', '#F59E0B'].includes((car.badgeColor || '#C49A6C').toUpperCase()) ? '#0c1320' : '#ffffff',
+                      }}
                     >
                       {car.badge}
                     </span>

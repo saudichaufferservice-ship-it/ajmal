@@ -109,7 +109,7 @@ export default async function ArabicRoutePage({ params }: { params: Promise<{ sl
             </div>
             <p className="text-lg text-slate-600 leading-relaxed">{r.intro}</p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="#book" className="px-10 py-5 bg-[#C49A6C] text-white font-bold rounded-xl hover:bg-black transition-all text-center">احصل على عرض سعر خلال دقيقتين</Link>
+              <Link href="#book" className="px-10 py-5 bg-[#C49A6C] text-[#0c1320] font-bold rounded-xl hover:bg-black hover:text-white transition-all text-center">احصل على عرض سعر خلال دقيقتين</Link>
               <Link href={wa(quoteText)} className="inline-flex items-center justify-center gap-3 px-10 py-5 border-2 border-black font-bold rounded-xl hover:bg-black hover:text-white transition-all">
                 <WhatsAppIcon size={20} className="text-[#25D366]" /> احجز عبر واتساب الآن
               </Link>
@@ -195,7 +195,7 @@ export default async function ArabicRoutePage({ params }: { params: Promise<{ sl
               <div key={v.slug} className="bg-white rounded-2xl overflow-hidden border border-slate-100 flex flex-col">
                 <div className="relative h-40"><CarPhoto car={v} alt={`${v.name} مع سائق من ${r.from} إلى ${r.to}`} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" /></div>
                 <div className="p-5 flex flex-col flex-grow">
-                  <p className="text-xs font-bold text-[#C49A6C]">{CATEGORY_AR[v.category] ?? v.category}</p>
+                  <p className="text-xs font-bold text-gold-deep">{CATEGORY_AR[v.category] ?? v.category}</p>
                   <h3 className="text-lg font-bold text-slate-900 mb-3" dir="ltr" style={{ textAlign: 'right' }}>{v.name}</h3>
                   <div className="flex gap-5 text-sm text-slate-600 mb-5">
                     <span className="flex items-center gap-1.5"><Users size={15} className="text-[#C49A6C]" /> حتى {v.passengers} ركاب</span>
@@ -254,7 +254,7 @@ export default async function ArabicRoutePage({ params }: { params: Promise<{ sl
                 <li key={t} className="flex gap-3"><CheckCircle size={18} className="text-[#C49A6C] shrink-0 mt-1" />{t}</li>
               ))}
             </ul>
-            <Link href={wa(quoteText)} className="flex items-center justify-center gap-3 w-full py-5 bg-[#25D366] text-white font-bold rounded-xl hover:bg-[#128C7E] transition-colors">
+            <Link href={wa(quoteText)} className="flex items-center justify-center gap-3 w-full py-5 bg-[#25D366] text-[#0c1320] font-bold rounded-xl hover:bg-[#128C7E] transition-colors">
               <WhatsAppIcon size={20} /> احصل على عرض سعر خلال دقيقتين
             </Link>
           </div>

@@ -16,7 +16,7 @@ export default function VehicleChoice({ id = 'vehicles', title, intro, context, 
     <section id={id} className="py-24 bg-white border-t border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-12 space-y-4">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-gold-accent font-bold">Choose your vehicle</p>
+          <p className="text-[11px] uppercase tracking-[0.3em] text-gold-deep font-bold">Choose your vehicle</p>
           <h2 className="text-3xl md:text-4xl font-black text-slate-900 leading-tight">{title}</h2>
           <p className="text-lg text-slate-500 leading-relaxed">{intro}</p>
         </div>
@@ -27,7 +27,7 @@ export default function VehicleChoice({ id = 'vehicles', title, intro, context, 
                 <CarPhoto car={v} alt={`${v.name} with driver ${context}`} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
               </div>
               <div className="p-5 flex flex-col flex-grow">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-gold-accent">{v.category}</p>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-gold-deep">{v.category}</p>
                 <h3 className="text-lg font-black text-slate-900 mb-3">{v.name}</h3>
                 <div className="flex gap-5 text-sm text-slate-600 mb-5">
                   <span className="flex items-center gap-1.5"><Users size={15} className="text-gold-accent" /> Up to {v.passengers}</span>

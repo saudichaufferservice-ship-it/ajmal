@@ -25,7 +25,7 @@ export default function CityHubSections({ hub }: { hub: CityHub }) {
 
       <section className="py-24 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-gold-accent font-bold mb-4">Our services in {hub.city}</p>
+          <p className="text-[11px] uppercase tracking-[0.3em] text-gold-deep font-bold mb-4">Our services in {hub.city}</p>
           <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-12">Car with driver in {hub.city}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {services.map(s => (

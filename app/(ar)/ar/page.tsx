@@ -54,7 +54,7 @@ export default function ArabicHome() {
             ))}
           </ul>
           <div className="flex flex-col sm:flex-row gap-4 pt-2">
-            <Link href={wa} className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-[#25D366] font-bold rounded-xl hover:bg-[#128C7E]">
+            <Link href={wa} className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-[#25D366] text-[#0c1320] font-bold rounded-xl hover:bg-[#128C7E]">
               <WhatsAppIcon size={22} /> احجز رحلتك عبر واتساب الآن
             </Link>
             <Link href="#book" className="px-10 py-5 bg-white text-slate-900 font-bold rounded-xl hover:bg-[#C49A6C] hover:text-white text-center">احصل على عرض سعر خلال دقيقتين</Link>
@@ -75,7 +75,7 @@ export default function ArabicHome() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {items.map(r => (
                     <Link key={r.slug} href={`/ar/routes/${r.slug}/`} className="group bg-slate-50 rounded-2xl p-6 border border-slate-100 hover:border-[#C49A6C] hover:bg-white hover:shadow-lg transition-all">
-                      <p className="flex items-center gap-2 text-xs font-bold text-[#C49A6C] mb-2"><Globe size={12} /> {r.border}</p>
+                      <p className="flex items-center gap-2 text-xs font-bold text-gold-deep mb-2"><Globe size={12} /> {r.border}</p>
                       <p className="text-xl font-bold text-slate-900">سائق خاص من {r.from} إلى {r.to}</p>
                       <p className="text-sm text-slate-500 mt-1">{r.distance} · {r.time}</p>
                       <span className="inline-flex items-center gap-1 text-sm font-bold text-[#701D45] mt-3">تفاصيل الرحلة <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" /></span>

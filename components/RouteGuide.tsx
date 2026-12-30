@@ -13,7 +13,7 @@ const km = (d: string) => Number((d.match(/[\d,]+/)?.[0] ?? '0').replace(/,/g, '
 function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
   return (
     <div className="max-w-3xl mb-12 space-y-4">
-      <p className="text-[11px] uppercase tracking-[0.3em] text-gold-accent font-bold">{eyebrow}</p>
+      <p className="text-[11px] uppercase tracking-[0.3em] text-gold-deep font-bold">{eyebrow}</p>
       <h2 className="text-3xl md:text-4xl font-black text-slate-900 leading-tight">{title}</h2>
       {intro && <p className="text-lg text-slate-500 leading-relaxed">{intro}</p>}
     </div>
@@ -241,7 +241,7 @@ export default function RouteGuide({ route }: { route: Route }) {
                 <li key={item} className="flex gap-3"><CheckCircle size={18} className="text-gold-accent shrink-0 mt-0.5" />{item}</li>
               ))}
             </ul>
-            <Link href={waText(quoteMsg)} className="flex items-center justify-center gap-3 w-full py-5 bg-[#25D366] text-white font-black rounded-xl hover:bg-[#128C7E] transition-colors uppercase tracking-widest text-sm">
+            <Link href={waText(quoteMsg)} className="flex items-center justify-center gap-3 w-full py-5 bg-[#25D366] text-[#0c1320] font-black rounded-xl hover:bg-[#128C7E] transition-colors uppercase tracking-widest text-sm">
               <WhatsAppIcon size={20} /> Get Your Quote in 2 Minutes
             </Link>
           </div>

@@ -85,13 +85,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16 space-y-6 animate-in slide-in-from-top-12 duration-1000">
-           <Link href="/blog/" className="inline-flex items-center text-xs text-gray-400 uppercase font-bold tracking-widest hover:text-gold-accent transition-colors">
+           <Link href="/blog/" className="inline-flex items-center text-xs text-gray-500 uppercase font-bold tracking-widest hover:text-gold-accent transition-colors">
             <ChevronRight size={14} className="rotate-180 mr-2" /> Back to Blog
           </Link>
           <h1 className="text-3xl md:text-5xl font-black leading-tight text-slate-900">
             {post.title}
           </h1>
-          <div className="flex items-center justify-center text-sm font-bold uppercase tracking-widest text-gray-400 space-x-8">
+          <div className="flex items-center justify-center text-sm font-bold uppercase tracking-widest text-gray-500 space-x-8">
             <div className="flex items-center"><Calendar size={18} className="mr-2 text-gold-accent" /> Updated {post.updated}</div>
             <div className="flex items-center"><User size={18} className="mr-2 text-gold-accent" /> Saudi Chauffeur Service</div>
           </div>
@@ -138,7 +138,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <section className="mt-10 text-sm text-gray-500 space-y-2">
             <p>Travel rules can change. Check these official websites before you leave:</p>
             <ul className="list-disc ps-6">
-              {post.sources.map(x => <li key={x.url}><a href={x.url} target="_blank" rel="noopener" className="underline">{x.name}</a></li>)}
+              {post.sources.map(x => <li key={x.url}><a href={x.url} target="_blank" rel="noopener" className="underline inline-block py-1">{x.name}</a></li>)}
             </ul>
           </section>
         )}
@@ -147,7 +147,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div className="absolute top-0 right-0 w-32 h-32 bg-gold-accent/20 rounded-full translate-x-12 -translate-y-12" />
           <h3 className="text-[32px] font-normal relative">Ready to travel?</h3>
           <p className="text-gray-400 max-w-lg relative leading-relaxed">Send your date, pickup and number of passengers. You get your quote on WhatsApp in about 2 minutes.</p>
-          <Link href="https://wa.me/966549100151" className="px-10 py-5 bg-gold-accent text-white font-bold rounded-xl hover:bg-white hover:text-black transition-all flex items-center shadow-lg active:scale-95 group relative" rel="nofollow">
+          <Link href="https://wa.me/966549100151" className="px-10 py-5 bg-gold-accent text-[#0c1320] font-bold rounded-xl hover:bg-white hover:text-black transition-all flex items-center shadow-lg active:scale-95 group relative" rel="nofollow">
             <WhatsAppIcon className="mr-3 group-hover:scale-110" />
             Book Your Ride via WhatsApp
           </Link>

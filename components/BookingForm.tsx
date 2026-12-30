@@ -144,7 +144,7 @@ export default function BookingForm({ dark = false, compact = false, title = "Ge
 
       <button
         type="submit"
-        className={`w-full md:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 bg-[#25D366] text-white font-black text-sm rounded-xl hover:bg-[#128C7E] transition-colors shadow-lg shadow-[#25D366]/20 ${locale === 'ar' ? '' : 'uppercase tracking-widest'}`}
+        className={`w-full md:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 bg-[#25D366] text-[#0c1320] font-black text-sm rounded-xl hover:bg-[#128C7E] transition-colors shadow-lg shadow-[#25D366]/20 ${locale === 'ar' ? '' : 'uppercase tracking-widest'}`}
       >
         <WhatsAppIcon size={18} />
         {t.submit}

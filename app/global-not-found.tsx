@@ -23,7 +23,7 @@ export default function GlobalNotFound() {
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link href="/" className="px-6 py-3 bg-slate-900 text-white font-bold rounded-xl">Home</Link>
             <Link href="/ar/" className="px-6 py-3 bg-slate-100 font-bold rounded-xl" lang="ar">الرئيسية</Link>
-            <a href="https://wa.me/966549100151" className="px-6 py-3 bg-[#25D366] text-white font-bold rounded-xl">WhatsApp</a>
+            <a href="https://wa.me/966549100151" className="px-6 py-3 bg-[#25D366] text-[#0c1320] font-bold rounded-xl">WhatsApp</a>
           </div>
         </main>
       </body>

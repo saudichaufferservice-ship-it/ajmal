@@ -31,12 +31,12 @@ export default function ArFooter() {
           <div className="space-y-4">
             <p className="text-xs font-bold tracking-widest text-[#C49A6C]">تواصل معنا على مدار الساعة</p>
             <a href="tel:+966549100151" className="block text-xl font-black hover:text-[#C49A6C]" dir="ltr">+966 54 910 0151</a>
-            <a href="https://wa.me/966549100151" className="flex items-center justify-center gap-3 w-full py-4 bg-[#25D366] rounded-2xl font-black text-sm hover:bg-[#128C7E]">
+            <a href="https://wa.me/966549100151" className="flex items-center justify-center gap-3 w-full py-4 bg-[#25D366] text-[#0c1320] rounded-2xl font-black text-sm hover:bg-[#128C7E]">
               <WhatsAppIcon size={18} /> تواصل عبر واتساب الآن
             </a>
           </div>
         </div>
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-4 text-xs text-slate-400">
           <p>© {new Date().getFullYear()} Saudi Chauffeur Service. جميع الحقوق محفوظة.</p>
           <div className="flex gap-6">
             <Link href="/privacy-policy/" className="hover:text-white">سياسة الخصوصية</Link>

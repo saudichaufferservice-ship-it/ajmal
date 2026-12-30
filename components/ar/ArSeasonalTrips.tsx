@@ -32,7 +32,7 @@ export default function ArSeasonalTrips({ route }: { route: ArRoute }) {
                     <li key={t} className="flex gap-2 text-sm text-slate-300"><CheckCircle size={16} className="text-[#C49A6C] shrink-0 mt-0.5" />{t}</li>
                   ))}
                 </ul>
-                <Link href={wa} className="mt-auto inline-flex items-center justify-center gap-2 py-4 bg-[#25D366] text-white font-bold rounded-xl hover:bg-[#128C7E] transition-colors">
+                <Link href={wa} className="mt-auto inline-flex items-center justify-center gap-2 py-4 bg-[#25D366] text-[#0c1320] font-bold rounded-xl hover:bg-[#128C7E] transition-colors">
                   <WhatsAppIcon size={18} /> احجز رحلة {e.ar.name} الآن
                 </Link>
               </article>
