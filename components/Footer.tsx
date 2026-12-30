@@ -42,7 +42,7 @@ export default function Footer() {
 
           {/* Service Links */}
           <div className="space-y-8">
-            <h4 className="text-xs font-bold tracking-[0.3em] uppercase text-gold-accent">Our Services</h4>
+            <h2 className="text-xs font-bold tracking-[0.3em] uppercase text-gold-accent">Our Services</h2>
             <ul className="space-y-4">
               {[
                 { name: 'Airport Transfers', href: '/airport-transfer-saudi-arabia/' },
@@ -63,7 +63,7 @@ export default function Footer() {
 
           {/* Regional Hubs */}
           <div className="space-y-8">
-            <h4 className="text-xs font-bold tracking-[0.3em] uppercase text-gold-accent">Regional Hubs</h4>
+            <h2 className="text-xs font-bold tracking-[0.3em] uppercase text-gold-accent">Regional Hubs</h2>
             <ul className="space-y-4">
               {[
                 { name: 'Riyadh Chauffeur', href: '/riyadh-chauffeur-service/' },
@@ -91,7 +91,7 @@ export default function Footer() {
 
           {/* Top Routes */}
           <div className="space-y-8">
-            <h4 className="text-xs font-bold tracking-[0.3em] uppercase text-gold-accent">Top Routes</h4>
+            <h2 className="text-xs font-bold tracking-[0.3em] uppercase text-gold-accent">Top Routes</h2>
             <ul className="space-y-4">
               {[
                 { name: 'Riyadh to Dubai', href: '/routes/riyadh-to-dubai/' },
@@ -118,10 +118,10 @@ export default function Footer() {
 
           {/* Contact & Support */}
           <div className="space-y-8">
-            <h4 className="text-xs font-bold tracking-[0.3em] uppercase text-gold-accent">Concierge Support</h4>
+            <h2 className="text-xs font-bold tracking-[0.3em] uppercase text-gold-accent">Concierge Support</h2>
             <div className="space-y-6">
                <div className="p-6 bg-white/5 rounded-3xl border border-white/5 space-y-3">
-                  <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Available 24/7</p>
+                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Available 24/7</p>
                   <Link href="tel:+966549100151" className="text-lg font-bold block hover:text-gold-accent transition-colors">+966 54 910 0151</Link>
                   <p className="text-xs text-slate-400">Support for Flight Delays & Gate Changes.</p>
                </div>
@@ -138,12 +138,12 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
-          <p className="text-slate-500 text-[10px] font-bold tracking-widest uppercase">
+          <p className="text-slate-400 text-[10px] font-bold tracking-widest uppercase">
             © {new Date().getFullYear()} Saudi Chauffeur Service. All Rights Reserved.
           </p>
           <div className="flex items-center gap-8">
-             <Link href="/privacy-policy/" className="text-slate-500 hover:text-white text-[10px] font-bold tracking-widest uppercase transition-colors">Privacy Policy</Link>
-             <Link href="/terms-and-conditions/" className="text-slate-500 hover:text-white text-[10px] font-bold tracking-widest uppercase transition-colors">Terms of Service</Link>
+             <Link href="/privacy-policy/" className="text-slate-400 hover:text-white text-[10px] font-bold tracking-widest uppercase transition-colors">Privacy Policy</Link>
+             <Link href="/terms-and-conditions/" className="text-slate-400 hover:text-white text-[10px] font-bold tracking-widest uppercase transition-colors">Terms of Service</Link>
              <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-primary" />
                 <span className="text-[10px] font-bold tracking-[0.2em] text-white uppercase">Licensed Operator · Since 2018</span>

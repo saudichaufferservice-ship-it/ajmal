@@ -121,7 +121,7 @@ export default function Home() {
               <a href="tel:+966549100151" className="inline-flex items-center justify-center md:justify-start gap-3 bg-[#C49A6C]/10 border border-[#C49A6C]/30 rounded-xl w-full md:w-auto px-6 py-4 hover:bg-[#C49A6C]/20 transition-colors">
                 <PhoneCall size={18} className="text-[#C49A6C]" />
                 <div>
-                  <p className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Available 24/7</p>
+                  <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Available 24/7</p>
                   <p className="text-white font-black text-lg leading-none">+966 54 910 0151</p>
                 </div>
               </a>
@@ -166,9 +166,7 @@ export default function Home() {
       ═══════════════════════════════════════════ */}
       <section id="services" className="py-24 bg-slate-50 relative overflow-hidden">
         {/* Subtle background text */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 text-[15vw] font-black text-slate-100/50 pointer-events-none select-none uppercase -z-0">
-          Services
-        </div>
+        <div aria-hidden="true" data-text="Services" className="absolute top-0 left-1/2 -translate-x-1/2 text-[15vw] font-black text-slate-100/50 pointer-events-none select-none uppercase -z-0 before:content-[attr(data-text)]" />
 
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
           <div className="text-center mb-20">
@@ -266,7 +264,7 @@ export default function Home() {
                     <a.icon size={18} className="text-[#C49A6C] flex-shrink-0" />
                     <div>
                       <p className="text-sm font-bold text-slate-900">{a.label}</p>
-                      <p className="text-xs text-slate-400">{a.sub}</p>
+                      <p className="text-xs text-slate-500">{a.sub}</p>
                     </div>
                   </div>
                 ))}
@@ -333,7 +331,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="text-center mb-10">
             <h2 className="text-2xl font-black text-slate-900">Available Across the Kingdom</h2>
-            <p className="text-slate-400 text-sm mt-2">Click your city to see our routes and services.</p>
+            <p className="text-slate-500 text-sm mt-2">Click your city to see our routes and services.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
             {cities.map((city) => (

@@ -82,9 +82,14 @@ export default function HeroSlider() {
           {selectedVehicles.map((_, i) => (
             <button
               key={i}
+              type="button"
               onClick={() => setCurrentIndex(i)}
-              className={`h-1 transition-all duration-300 rounded-full ${currentIndex === i ? 'w-8 bg-gold-accent' : 'w-2 bg-white/60'}`}
-            />
+              aria-label={`Show car ${i + 1} of ${selectedVehicles.length}`}
+              aria-current={currentIndex === i ? 'true' : undefined}
+              className="h-6 min-w-6 flex items-center justify-center"
+            >
+              <span className={`block h-1 transition-all duration-300 rounded-full ${currentIndex === i ? 'w-8 bg-gold-accent' : 'w-2 bg-white/60'}`} />
+            </button>
           ))}
         </div>
 

@@ -168,7 +168,7 @@ export const vehicles: Vehicle[] = [
     category: "Premium Sedan",
     description: "Korean luxury redefined. The Genesis surprises with world-class craftsmanship and a serene, library-quiet cabin.",
     badge: "Modern Luxury",
-    badgeColor: "#059669"
+    badgeColor: "#047857"
   },
   {
     name: "Mercedes Vito",

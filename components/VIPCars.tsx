@@ -66,14 +66,14 @@ export default function VIPCars() {
                   <div className="flex items-center gap-3 py-3 px-4 rounded-xl bg-white/5 border border-white/5">
                     <Users size={16} className="text-slate-500" />
                     <div>
-                        <p className="text-[9px] text-zinc-500 uppercase font-bold tracking-tighter">Capacity</p>
+                        <p className="text-[9px] text-zinc-400 uppercase font-bold tracking-tighter">Capacity</p>
                         <p className="text-xs text-zinc-200 font-bold">{car.passengers} Seats</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 py-3 px-4 rounded-xl bg-white/5 border border-white/5">
                     <Briefcase size={16} className="text-slate-500" />
                     <div>
-                        <p className="text-[9px] text-zinc-500 uppercase font-bold tracking-tighter">Storage</p>
+                        <p className="text-[9px] text-zinc-400 uppercase font-bold tracking-tighter">Storage</p>
                         <p className="text-xs text-zinc-200 font-bold">{car.luggage} Bags</p>
                     </div>
                   </div>
@@ -111,7 +111,7 @@ export default function VIPCars() {
               </div>
               <div>
                 <p className="text-white font-black text-lg uppercase tracking-wider">Operational Integrity</p>
-                <p className="text-slate-500 text-sm font-light">Every vehicle is fully insured, professionally maintained and cleaned before every trip.</p>
+                <p className="text-slate-400 text-sm font-light">Every vehicle is fully insured, professionally maintained and cleaned before every trip.</p>
               </div>
             </div>
             <div className="flex justify-between md:justify-end gap-12 lg:gap-20">
@@ -122,7 +122,7 @@ export default function VIPCars() {
               ].map(([val, label]) => (
                 <div key={label} className="text-left md:text-center">
                   <p className="text-[#C49A6C] text-2xl font-black">{val}</p>
-                  <p className="text-slate-500 text-[9px] uppercase tracking-widest mt-1 font-bold">{label}</p>
+                  <p className="text-slate-400 text-[9px] uppercase tracking-widest mt-1 font-bold">{label}</p>
                 </div>
               ))}
             </div>
